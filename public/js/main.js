@@ -112,7 +112,7 @@ async function submitForm() {
         'Content-Type': 'application/json',
         'X-Webhook-Secret': CONTACT_FORM_WEBHOOK_SECRET
       },
-      body: JSON.stringify({ name, email, phone, telegram, contact, task, biz: qz.biz || '', goal: qz.goal || '', budget: qz.budget || '', hot: hot, calc_loss: qz.calc_loss || 0, consent: true, consent_version: '2026-10-31', page: location.href, submitted_at: new Date().toISOString() })
+      body: JSON.stringify({ name, email, phone, telegram, contact, task, biz: qz.biz || '', goal: qz.goal || '', budget: qz.budget || '', hot: hot, calc_loss: qz.calc_loss || 0, consent: true, consent_version: '2026-11-30', page: location.href, submitted_at: new Date().toISOString() })
     });
     if (!response.ok) throw new Error('Request failed with status ' + response.status);
     try { localStorage.setItem('raptorai_form_ts', String(Date.now())); } catch (e) { /* ignore */ }
