@@ -64,7 +64,18 @@ function initCaptcha() {
   const s = document.createElement('script');
   s.src = 'https://smartcaptcha.yandexcloud.net/captcha.js?render=onload&onload=onRaptorCaptchaLoad';
   s.async = true;
+  s.onerror = captchaFailed;
   document.head.appendChild(s);
+  setTimeout(function () { if (captchaWidget === null) captchaFailed(); }, 10000);
+}
+function captchaFailed() {
+  const box = document.getElementById('captcha-box');
+  if (!box || captchaWidget !== null || box.querySelector('.captcha-fail')) return;
+  const d = document.createElement('div');
+  d.className = 'captcha-fail';
+  d.style.cssText = 'padding:12px 14px;border:1px solid rgba(255,255,255,.25);border-radius:10px;font-size:14px;line-height:1.4';
+  d.innerHTML = 'Проверка «Я не робот» не загрузилась. Отключите блокировщик рекламы или строгую защиту от отслеживания для этого сайта и обновите страницу. Либо напишите нам в Телеграм: <a href="https://t.me/Raptorairu" target="_blank" rel="noopener">@Raptorairu</a>.';
+  box.appendChild(d);
 }
 (function () {
   const box = document.getElementById('captcha-box');
@@ -75,6 +86,7 @@ function initCaptcha() {
     }, { rootMargin: '600px' });
     io.observe(box);
   } else { initCaptcha(); }
+  window.addEventListener('load', function () { setTimeout(initCaptcha, 4000); });
 })();
 async function submitForm() {
   const honeypot = document.getElementById('f-website').value.trim();
