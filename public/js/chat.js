@@ -179,11 +179,12 @@ async function sendChatMessage() {
     appendChatMessage('bot', 'Сообщение слишком длинное, сократите его до 2000 символов.');
     return;
   }
-  // Лимит на стороне страницы: не чаще раза в 1,5 с и не больше 20 сообщений за 10 минут
+  // Лимит на стороне страницы: не больше 20 сообщений за 10 минут
+  // (быстрые сообщения подряд склеиваются в один запрос, см. debounce ниже)
   try {
     const now = Date.now();
     const log = JSON.parse(localStorage.getItem('raptorai_chat_rl') || '[]').filter(function (t) { return now - t < 600000; });
-    if (log.length >= 20 || (log.length && now - log[log.length - 1] < 1500)) {
+    if (log.length >= 20) {
       appendChatMessage('bot', 'Слишком много сообщений подряд. Подождите немного и напишите снова.');
       return;
     }
@@ -196,7 +197,50 @@ async function sendChatMessage() {
   textInput.style.height = 'auto';
   removeChatImage();
   updateSendButtonState();
-  showChatTyping();
+  queueChatMessage(text, image);
+}
+
+// ===== Debounce: быстрые сообщения подряд уходят одним запросом =====
+const CHAT_DEBOUNCE_MS = 1800;
+const CHAT_BATCH_SEPARATOR = '\n---\n';
+const CHAT_BATCH_MAX_CHARS = 6000;
+let chatBuffer = [];
+let chatBufferImage = null;
+let chatBufferTimer = null;
+let chatInFlight = false;
+
+function ensureChatTyping() {
+  // Индикатор всегда в конце ленты, под последним сообщением пользователя
+  const el = document.getElementById('chat-typing-indicator');
+  const body = document.getElementById('chat-body');
+  if (el && body) { body.appendChild(el); body.scrollTop = body.scrollHeight; }
+  else if (!el) showChatTyping();
+}
+
+function queueChatMessage(text, image) {
+  // В один запрос уходит максимум одна картинка: если в пачке уже есть другая, отправляем пачку сразу
+  if (image && chatBufferImage && chatBuffer.length) {
+    clearTimeout(chatBufferTimer);
+    flushChatBuffer();
+  }
+  if (text) chatBuffer.push(text);
+  if (image) chatBufferImage = image;
+  ensureChatTyping();
+  clearTimeout(chatBufferTimer);
+  const size = chatBuffer.join(CHAT_BATCH_SEPARATOR).length;
+  chatBufferTimer = setTimeout(flushChatBuffer, size > CHAT_BATCH_MAX_CHARS ? 0 : CHAT_DEBOUNCE_MS);
+}
+
+async function flushChatBuffer() {
+  chatBufferTimer = null;
+  if (chatInFlight) return; // следующая пачка уйдёт, когда придёт ответ на предыдущую
+  if (!chatBuffer.length && !chatBufferImage) return;
+  const message = chatBuffer.join(CHAT_BATCH_SEPARATOR);
+  const image = chatBufferImage;
+  chatBuffer = [];
+  chatBufferImage = null;
+  chatInFlight = true;
+  ensureChatTyping();
 
   try {
     const response = await fetch(CHAT_WEBHOOK_URL, {
@@ -208,7 +252,7 @@ async function sendChatMessage() {
         name: chatUserName,
         email: chatUserEmail,
         session_id: CHAT_SESSION_ID,
-        message: text,
+        message: message,
         image: image || null,
         source: 'raptorai.ru'
       })
@@ -222,6 +266,12 @@ async function sendChatMessage() {
   } catch (err) {
     hideChatTyping();
     appendChatMessage('bot', 'Не получилось отправить сообщение — попробуйте ещё раз чуть позже или напишите нам через форму на сайте.');
+  }
+  chatInFlight = false;
+  // Пока шёл запрос, пользователь мог написать ещё: индикатор остаётся, пачка уходит следом
+  if (chatBuffer.length || chatBufferImage) {
+    ensureChatTyping();
+    if (!chatBufferTimer) chatBufferTimer = setTimeout(flushChatBuffer, 0);
   }
 }
 
