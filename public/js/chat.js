@@ -201,7 +201,7 @@ async function sendChatMessage() {
 }
 
 // ===== Debounce: быстрые сообщения подряд уходят одним запросом =====
-const CHAT_DEBOUNCE_MS = 1800;
+const CHAT_DEBOUNCE_MS = 2500;
 const CHAT_BATCH_SEPARATOR = '\n---\n';
 const CHAT_BATCH_MAX_CHARS = 6000;
 let chatBuffer = [];
