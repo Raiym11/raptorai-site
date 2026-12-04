@@ -910,6 +910,7 @@ html.lite .case-hero::after,html.lite .hn-core .hn-card::after{animation:none !i
 .hx2-b2{display:inline-flex;align-items:center;height:54px;padding:0 24px;border-radius:12px;border:1px solid rgba(234,246,255,.28);color:#eaf6ff;font:600 16px/1 'Manrope',sans-serif;text-decoration:none;background:rgba(255,255,255,.03);transition:background .3s,border-color .3s,transform .3s}
 .hx2-b2:hover{background:rgba(255,255,255,.08);border-color:rgba(0,212,255,.6);transform:translateY(-2px)}
 .hx2-line{margin-top:22px;font:400 14px/1.4 'Inter',sans-serif;color:rgba(234,246,255,.5)}
+.hx2-tg{color:#8FE9FF;text-decoration:none;border-bottom:1px solid rgba(0,212,255,.35);transition:color .3s,border-color .3s}.hx2-tg:hover{color:#00D4FF;border-color:#00D4FF}.hx2-tg i{margin-right:3px}
 .hx2-soc{position:absolute;left:32px;bottom:30px;display:flex;align-items:center;gap:10px;font:500 13px 'Inter',sans-serif;color:rgba(234,246,255,.7)}
 .hx2-soc a{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.9);color:#05121a;text-decoration:none;font-size:14px;transition:background .3s}
 .hx2-soc a:hover{background:#00D4FF}
@@ -927,16 +928,17 @@ html.lite .case-hero::after,html.lite .hn-core .hn-card::after{animation:none !i
   <div class="hx2-beam" aria-hidden="true"></div>
   <canvas id="hx2-stars" aria-hidden="true"></canvas>
   <div aria-hidden="true">
-    <span class="hx2-sk" style="left:7%;top:22%;font-size:26px">24/7</span>
-    <span class="hx2-sk" style="left:5%;top:44%;font-size:34px;animation-delay:-3s">+300</span>
-    <span class="hx2-sk box" style="left:12%;top:63%;font-size:30px;animation-delay:-5s">10 сек</span>
-    <span class="hx2-sk keep" style="left:4%;top:82%;font-size:24px;animation-delay:-2s">CRM</span>
-    <span class="hx2-sk" style="left:27%;top:76%;font-size:22px;animation-delay:-6s">×1,5</span>
-    <span class="hx2-sk" style="right:9%;top:20%;font-size:28px;animation-delay:-4s"><svg width="90" height="70" viewBox="0 0 90 70"><path d="M5 62h80M5 62V6"/><path d="M12 52l18-14 14 8 26-30"/><path d="M62 16h8v8"/></svg></span>
-    <span class="hx2-sk box keep" style="right:10%;top:44%;font-size:30px;animation-delay:-1s">₽</span>
-    <span class="hx2-sk" style="right:21%;top:64%;font-size:26px;animation-delay:-7s">n8n</span>
-    <span class="hx2-sk" style="right:6%;top:74%;animation-delay:-2s"><svg width="80" height="80" viewBox="0 0 80 80"><circle cx="40" cy="40" r="30"/><path d="M40 40V10"/><path d="M40 40l24 18"/></svg></span>
-    <span class="hx2-sk" style="left:30%;top:16%;font-size:20px;animation-delay:-8s">ИИ</span>
+    <span class="hx2-sk" style="left:7%;top:20%;font-size:26px">24/7</span>
+    <span class="hx2-sk" style="left:27%;top:14%;animation-delay:-8s"><svg width="74" height="64" viewBox="0 0 74 64"><path d="M6 58h62"/><path d="M14 58V36M28 58V24M42 58V30M56 58V10"/></svg></span>
+    <span class="hx2-sk" style="left:4%;top:42%;animation-delay:-3s"><svg width="90" height="70" viewBox="0 0 90 70"><path d="M5 62h80M5 62V6"/><path d="M12 52l18-14 14 8 26-30"/><path d="M62 16h8v8"/></svg></span>
+    <span class="hx2-sk box" style="left:12%;top:64%;font-size:30px;animation-delay:-5s">10 сек</span>
+    <span class="hx2-sk keep" style="left:4%;top:84%;animation-delay:-2s"><svg width="70" height="56" viewBox="0 0 70 56"><rect x="4" y="4" width="62" height="40" rx="10"/><path d="M18 44l-6 10 16-10"/><path d="M18 22h34M18 30h20"/></svg></span>
+    <span class="hx2-sk" style="left:27%;top:78%;font-size:22px;animation-delay:-6s">×1,5</span>
+    <span class="hx2-sk" style="right:8%;top:19%;font-size:34px;animation-delay:-4s">+300</span>
+    <span class="hx2-sk box keep" style="right:10%;top:42%;font-size:30px;animation-delay:-1s">₽</span>
+    <span class="hx2-sk" style="right:22%;top:72%;font-size:26px;animation-delay:-7s">n8n</span>
+    <span class="hx2-sk" style="right:5%;top:66%;animation-delay:-2s"><svg width="80" height="80" viewBox="0 0 80 80"><circle cx="40" cy="40" r="30"/><path d="M40 40V10"/><path d="M40 40l24 18"/></svg></span>
+    <span class="hx2-sk" style="right:27%;top:13%;font-size:20px;animation-delay:-9s">CRM</span>
   </div>
   <div class="hx2-in">
     <div class="hx2-chip hx2-anim">Ваш бизнес, наша <b><i class="fa-solid fa-bolt"></i> автоматизация</b></div>
@@ -946,9 +948,8 @@ html.lite .case-hero::after,html.lite .hn-core .hn-card::after{animation:none !i
       <a href="#contact" class="hx2-b1">Получить расчёт за 1 минуту <em><i class="fa-solid fa-arrow-right"></i></em></a>
       <a href="#cases" class="hx2-b2">Смотреть кейсы</a>
     </div>
-    <p class="hx2-line hx2-anim" style="animation-delay:.5s">от 4 990 ₽ · цена и срок до старта · система остаётся вашей</p>
+    <p class="hx2-line hx2-anim" style="animation-delay:.5s">от 4 990 ₽ · цена и срок до старта · <a class="hx2-tg" href="https://t.me/raptorai_official" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> наш Телеграм-канал</a></p>
   </div>
-  <div class="hx2-soc"><span>Мы в Телеграме</span><a href="https://t.me/raptorai_official" target="_blank" rel="noopener" aria-label="Телеграм-канал RaptorAI"><i class="fa-brands fa-telegram"></i></a></div>
   <a class="hx2-scr" href="#services">Листайте <span>вниз</span> <i class="fa-solid fa-arrow-down"></i></a>
 </section>
 <script>
