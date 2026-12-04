@@ -922,6 +922,25 @@ html.lite .case-hero::after,html.lite .hn-core .hn-card::after{animation:none !i
 @keyframes hx2in{to{opacity:1;transform:none}}
 @media (max-width:900px){.hx2-sk{display:none}.hx2-sk.keep{display:block;font-size:20px}.hx2-soc,.hx2-scr{display:none}.hx2{padding:110px 20px 70px;min-height:auto}}
 @media (max-width:600px){.hx2-sk.keep{display:none}.hx2 h1{font-size:clamp(34px,10vw,46px)!important}.hx2 #typing-text{white-space:normal}.hx2-b1,.hx2-b2{width:100%;justify-content:center}.hx2-b1{justify-content:space-between}.hx2-feat{gap:8px 16px;font-size:13px}}
+@media (max-width:600px){
+.hx2{padding:96px 20px 44px}
+.hx2::before{width:520px;height:420px;top:-200px}
+.hx2-chip{display:none}
+.hx2 h1{font-size:clamp(31px,8.8vw,38px)!important;line-height:1.08!important;margin-bottom:18px!important;text-shadow:0 0 24px rgba(0,212,255,.25)}
+.hx2 h1 .hx2-t{font-size:.86em;min-height:1.15em}.hx2 #typing-text{white-space:nowrap}
+.hx2-feat{display:none}
+.hx2-sub{display:block;max-width:320px;margin:0 auto 26px;font:400 15px/1.5 'Inter',sans-serif;color:rgba(234,246,255,.62)}
+.hx2-btns{flex-direction:column;align-items:center;gap:14px}
+.hx2-b1{width:100%;max-width:340px;height:52px;font-size:15.5px}
+.hx2-b2{width:auto;height:auto;padding:4px 0;border:0;background:none;font-size:15px;color:rgba(234,246,255,.8);text-decoration:underline;text-decoration-color:rgba(0,212,255,.4);text-underline-offset:5px}
+.hx2-b2:hover{transform:none;background:none}
+.hx2-line{margin-top:18px;font-size:13px}.hx2-line .hx2-dot,.hx2-line .hx2-tg{display:none}
+.hx2-scr{display:none}
+.stats .stat-item{padding:20px 14px 18px!important}
+.stat-num{font-size:30px!important}
+.stat-label{font-size:13px!important;margin-top:6px!important}
+}
+@media (min-width:601px){.hx2-sub{display:none}}
 @media (prefers-reduced-motion:reduce){.hx2 *,.hx2 .hx2-beam{animation:none!important}.hx2 .hx2-anim{opacity:1;transform:none}}
 </style>
 <section class="hero hx2" id="top-hero">
@@ -941,14 +960,15 @@ html.lite .case-hero::after,html.lite .hn-core .hn-card::after{animation:none !i
     <span class="hx2-sk" style="right:27%;top:13%;font-size:20px;animation-delay:-9s">CRM</span>
   </div>
   <div class="hx2-in">
-    <div class="hx2-chip hx2-anim">Ваш бизнес, наша <b><i class="fa-solid fa-bolt"></i> автоматизация</b></div>
+    <div class="hx2-chip hx2-anim"><span>Ваш бизнес, наша</span> <b><i class="fa-solid fa-bolt"></i> автоматизация</b></div>
     <h1 class="hx2-anim" style="animation-delay:.12s"><span class="hx2-l">Бизнес на автопилоте:</span> <span class="hx2-t"><span class="irid-text" id="typing-text">заявки и продажи</span></span></h1>
+    <p class="hx2-sub hx2-anim" style="animation-delay:.26s">ИИ-агенты отвечают клиентам за 10 секунд и сами передают заявки в CRM. Запуск за 3-7 дней.</p>
     <div class="hx2-feat hx2-anim" style="animation-delay:.26s"><span><i class="fa-solid fa-robot"></i> ИИ-агенты 24/7</span><span><i class="fa-solid fa-bolt"></i> Ответ за 10 секунд</span><span><i class="fa-solid fa-rocket"></i> Запуск за 3-7 дней</span><span><i class="fa-solid fa-shield-halved"></i> 30 дней гарантии</span></div>
     <div class="hx2-btns hx2-anim" style="animation-delay:.4s">
       <a href="#contact" class="hx2-b1">Получить расчёт за 1 минуту <em><i class="fa-solid fa-arrow-right"></i></em></a>
       <a href="#cases" class="hx2-b2">Смотреть кейсы</a>
     </div>
-    <p class="hx2-line hx2-anim" style="animation-delay:.5s">от 4 990 ₽ · цена и срок до старта · <a class="hx2-tg" href="https://t.me/raptorai_official" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> наш Телеграм-канал</a></p>
+    <p class="hx2-line hx2-anim" style="animation-delay:.5s">от 4 990 ₽ · цена и срок до старта<span class="hx2-dot"> ·</span> <a class="hx2-tg" href="https://t.me/raptorai_official" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> наш Телеграм-канал</a></p>
   </div>
   <a class="hx2-scr" href="#services">Листайте <span>вниз</span> <i class="fa-solid fa-arrow-down"></i></a>
 </section>
