@@ -963,6 +963,7 @@ requestAnimationFrame(f)})();
           <li>Любые дополнения внутри проекта до 5 000 ₽ - бесплатно</li>
         </ul>
         <a href="#contact" class="rg-btn">Подключить Lite</a>
+        <button type="button" class="rg-more" data-plan="lite">Подробнее о пакете <i class="fa-solid fa-arrow-right"></i></button>
       </div>
       <div class="rg-plan rg-hit reveal">
         <div class="rg-tag">Популярный</div>
@@ -977,6 +978,7 @@ requestAnimationFrame(f)})();
           <li>Любые дополнения внутри проекта до 9 000 ₽ - бесплатно</li>
         </ul>
         <a href="#contact" class="rg-btn">Подключить Pro</a>
+        <button type="button" class="rg-more" data-plan="pro">Подробнее о пакете <i class="fa-solid fa-arrow-right"></i></button>
       </div>
       <div class="rg-plan reveal">
         <div class="rg-name">Raptor Guard <b>Business</b></div>
@@ -992,12 +994,50 @@ requestAnimationFrame(f)})();
           <li>Бот в Telegram с регулярными отчётами</li>
         </ul>
         <a href="#contact" class="rg-btn">Подключить Business</a>
+        <button type="button" class="rg-more" data-plan="business">Подробнее о пакете <i class="fa-solid fa-arrow-right"></i></button>
       </div>
     </div>
     <div class="rg-year reveal"><i class="fa-solid fa-calendar-check"></i><div><b>Оплата за год - скидка 30%.</b> Это почти 4 месяца сопровождения в подарок. Первый месяц после сдачи проекта - Raptor Guard бесплатно по гарантии.</div></div>
   </div>
 </section>
 
+<style>
+.rg-more{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;padding:8px;background:none;border:0;color:#8FE9FF;font:600 14px 'Manrope',sans-serif;cursor:pointer;transition:color .25s}
+.rg-more i{font-size:12px;transition:transform .25s}.rg-more:hover{color:#00D4FF}.rg-more:hover i{transform:translateX(3px)}
+.rgm{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:20px;background:rgba(3,6,10,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.rgm.on{opacity:1;visibility:visible}
+.rgm-box{position:relative;width:min(620px,100%);max-height:min(86vh,860px);overflow:auto;padding:34px 34px 28px;border-radius:22px;background:linear-gradient(170deg,#0f1c26,#080d13 60%);border:1px solid rgba(0,212,255,.35);box-shadow:0 0 0 1px rgba(0,212,255,.12),0 40px 120px -30px rgba(0,212,255,.45);transform:translateY(20px) scale(.98);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.rgm.on .rgm-box{transform:none}
+.rgm-x{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#eaf6ff;font-size:16px;cursor:pointer}
+.rgm-x:hover{border-color:#00D4FF;color:#00D4FF}
+.rgm-k{font:500 14px 'Inter',sans-serif;color:rgba(234,246,255,.6)}
+.rgm-head h3{font:800 32px/1.1 'Manrope',sans-serif;margin:4px 0 12px;color:#fff}
+.rgm-price b{font:800 40px/1 Unbounded,sans-serif;background:linear-gradient(100deg,#fff,#8FE9FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rgm-price small{color:rgba(234,246,255,.6);font-size:15px;margin-left:4px}
+.rgm-year{margin:10px 0 0;font-size:14px;color:#8FE9FF}
+.rgm-fit{margin:18px 0 0;padding:12px 14px;border-radius:12px;background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.25);font-size:14px;line-height:1.5;color:#dbeef7}
+.rgm-fit i{color:#00D4FF;margin-right:6px}
+.rgm-list{list-style:none;margin:22px 0 18px;padding:0;display:grid;gap:14px}
+.rgm-list li{position:relative;padding-left:32px}
+.rgm-list li::before{content:"\f00c";font-family:"Font Awesome 6 Free";font-weight:900;position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;color:#00D4FF;background:rgba(0,212,255,.12)}
+.rgm-list b{display:block;font:700 16px/1.35 'Manrope',sans-serif;color:#fff;margin-bottom:3px}
+.rgm-list span{font-size:14.5px;line-height:1.55;color:rgba(234,246,255,.68)}
+.rgm-note{font-size:13px;line-height:1.55;color:rgba(234,246,255,.5);margin:0 0 10px}
+.rgm-cta{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:18px;padding:15px;border-radius:14px;background:linear-gradient(110deg,#00A8D8,#00D4FF);color:#04131d;font:800 16px 'Manrope',sans-serif;text-decoration:none}
+@media (max-width:600px){.rgm{padding:0;align-items:end}.rgm-box{border-radius:22px 22px 0 0;max-height:90vh;padding:28px 20px 22px}.rgm-head h3{font-size:26px}.rgm-price b{font-size:32px}}
+</style>
+<div class="rgm" id="rgm" role="dialog" aria-modal="true" aria-label="Подробнее о пакете" hidden><div class="rgm-box"><button type="button" class="rgm-x" aria-label="Закрыть" data-close><i class="fa-solid fa-xmark"></i></button><div id="rgm-body"></div></div></div>
+<template id="rgm-lite"><div class="rgm-head"><span class="rgm-k">Raptor Guard</span><h3>Lite</h3><div class="rgm-price"><b>3 000 ₽</b><small>/мес</small></div><p class="rgm-year">При оплате за год: 2 100 ₽/мес · 25 200 ₽ за год вместо 36 000 ₽</p></div><ul class="rgm-list"><li><b>Приоритетное обслуживание</b><span>Ваши задачи идут вне общей очереди - берём в работу как можно скорее.</span></li><li><b>Контроль системы раз в неделю</b><span>Регулярно проверяем, что всё работает, и замечаем сбои раньше, чем вы - по пропавшим заявкам.</span></li><li><b>Бесплатные доработки до 5 000 ₽</b><span>Небольшие правки и доработки внутри проекта - без отдельного счёта.</span></li></ul><p class="rgm-note">Лимит бесплатных доработок (5 000 ₽ в месяц) действует только внутри уже существующего проекта и не предназначен для разработки нового. При оплате за год лимит не суммируется - он действует помесячно. Если доработка выходит за лимит, называем цену заранее, до начала работы.</p><p class="rgm-note">Первый месяц после сдачи проекта Raptor Guard уже включён бесплатно, по гарантии. Пакет можно сменить в любой момент.</p><a href="#contact" class="rgm-cta" data-close>Подключить Lite <i class="fa-solid fa-arrow-right"></i></a></template>
+<template id="rgm-pro"><div class="rgm-head"><span class="rgm-k">Raptor Guard</span><h3>Pro</h3><div class="rgm-price"><b>6 000 ₽</b><small>/мес</small></div><p class="rgm-year">При оплате за год: 4 200 ₽/мес · 50 400 ₽ за год вместо 72 000 ₽</p></div><ul class="rgm-list"><li><b>Приоритетное обслуживание</b><span>Ваши задачи и вопросы идут вне общей очереди.</span></li><li><b>Контроль системы раз в 3 дня</b><span>Чаще проверяем систему - сбои ловим раньше.</span></li><li><b>Регулярная оптимизация</b><span>Донастраиваем промпты ИИ-агентов, логику сценариев и расход токенов - система работает быстрее и дешевле со временем.</span></li><li><b>Скидка 5% на новые заказы</b><span>Действует на новые модули, интеграции и доработки, пока активен Raptor Guard.</span></li><li><b>Бесплатные доработки до 9 000 ₽</b><span>Более ощутимые правки внутри проекта - без отдельного счёта.</span></li></ul><p class="rgm-note">Лимит бесплатных доработок (9 000 ₽ в месяц) действует только внутри уже существующего проекта и не предназначен для разработки нового. При оплате за год лимит не суммируется - он действует помесячно. Если доработка выходит за лимит, называем цену заранее, до начала работы.</p><p class="rgm-note">Первый месяц после сдачи проекта Raptor Guard уже включён бесплатно, по гарантии. Пакет можно сменить в любой момент.</p><a href="#contact" class="rgm-cta" data-close>Подключить Pro <i class="fa-solid fa-arrow-right"></i></a></template>
+<template id="rgm-business"><div class="rgm-head"><span class="rgm-k">Raptor Guard</span><h3>Business</h3><div class="rgm-price"><b>9 000 ₽</b><small>/мес</small></div><p class="rgm-year">При оплате за год: 6 300 ₽/мес · 75 600 ₽ за год вместо 108 000 ₽ - почти 4 месяца в подарок</p></div><p class="rgm-fit"><i class="fa-solid fa-star"></i> Подходит системам с большим числом интеграций и финансовых данных - там, где ежедневный контроль и повышенная безопасность особенно важны.</p><ul class="rgm-list"><li><b>Приоритетное обслуживание</b><span>Ваши задачи и вопросы идут вне общей очереди - берём в работу как можно скорее.</span></li><li><b>Ежедневный контроль системы</b><span>Каждый день проверяем интеграции, сценарии и обращения к внешним сервисам. Сбой замечаем мы, а не вы по пропавшим заявкам.</span></li><li><b>Регулярная оптимизация</b><span>Донастраиваем промпты ИИ-агентов, логику сценариев и расход токенов - чтобы система работала быстрее и дешевле со временем, а не только в момент сдачи.</span></li><li><b>Дополнительная безопасность системы</b><span>Расширенный присмотр за доступами, токенами и конфигурацией - снижаем риск простоя или утечки данных по мере роста системы.</span></li><li><b>Скидка 10% на новые заказы</b><span>Новый модуль, интеграция или этап развития системы - скидка действует, пока активен Raptor Guard.</span></li><li><b>Бесплатные доработки до 15 000 ₽</b><span>Новая кнопка, поле, сценарий или небольшая интеграция внутри проекта - без отдельного счёта, в пределах лимита пакета.</span></li><li><b>Бот в Телеграме с регулярными отчётами</b><span>Статус системы и ключевые метрики приходят вам в Телеграм - не нужно самому спрашивать, всё ли в порядке.</span></li></ul><p class="rgm-note">Лимит бесплатных доработок (15 000 ₽ в месяц) действует только внутри уже существующего проекта и не предназначен для разработки нового. При оплате за год лимит не суммируется - он действует помесячно. Если доработка выходит за лимит, называем цену заранее, до начала работы.</p><p class="rgm-note">Первый месяц после сдачи проекта Raptor Guard уже включён бесплатно, по гарантии. Пакет можно сменить в любой момент.</p><a href="#contact" class="rgm-cta" data-close>Подключить Business <i class="fa-solid fa-arrow-right"></i></a></template>
+<script>
+(function(){var m=document.getElementById('rgm'),b=document.getElementById('rgm-body'),last=null;if(!m)return;
+function open(k){var t=document.getElementById('rgm-'+k);if(!t)return;b.innerHTML='';b.appendChild(t.content.cloneNode(true));m.hidden=false;requestAnimationFrame(function(){m.classList.add('on')});document.documentElement.style.overflow='hidden';m.querySelector('.rgm-x').focus();try{ym(112281876,'reachGoal','guard_more')}catch(e){}}
+function close(){m.classList.remove('on');document.documentElement.style.overflow='';setTimeout(function(){m.hidden=true},300);if(last)last.focus()}
+document.querySelectorAll('.rg-more').forEach(function(x){x.addEventListener('click',function(){last=x;open(x.getAttribute('data-plan'))})});
+m.addEventListener('click',function(e){if(e.target===m||e.target.closest('[data-close]'))close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('on'))close()});})();
+</script>
 <section id="testimonials" class="rg-sec">
   <div class="container">
     <div class="section-label">Отзывы</div>
