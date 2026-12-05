@@ -279,3 +279,93 @@ restoreChatHistory();
 if (!chatGatePassed) openChatWithoutGate();
 else { const lg = document.getElementById('chat-legal'); if (lg) lg.style.display = 'block'; }
 
+
+/* Контекстное меню чата: правая кнопка по сообщению -> фирменная кнопка "Копировать" */
+(function () {
+  var body = document.getElementById('chat-body');
+  if (!body || window.__chatCtx) return;
+  window.__chatCtx = true;
+
+  var st = document.createElement('style');
+  st.textContent =
+    '.rai-ctx{position:fixed;z-index:2147483000;min-width:168px;padding:6px;border-radius:14px;' +
+    'background:linear-gradient(170deg,rgba(18,32,44,.96),rgba(8,13,19,.97));border:1px solid rgba(0,212,255,.4);' +
+    'box-shadow:0 0 0 1px rgba(0,212,255,.12),0 18px 50px -12px rgba(0,212,255,.45);' +
+    '-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);' +
+    'opacity:0;transform:scale(.94) translateY(-4px);transform-origin:top left;pointer-events:none;' +
+    'transition:opacity .16s ease,transform .18s cubic-bezier(.2,.9,.3,1.2)}' +
+    '.rai-ctx.on{opacity:1;transform:none;pointer-events:auto}' +
+    '.rai-ctx button{display:flex;align-items:center;gap:10px;width:100%;padding:10px 14px;border:0;border-radius:9px;' +
+    'background:transparent;color:#eaf8ff;font:600 14px/1 Manrope,Inter,sans-serif;cursor:pointer;text-align:left}' +
+    '.rai-ctx button:hover,.rai-ctx button:focus-visible{background:rgba(0,212,255,.16);outline:0;color:#fff}' +
+    '.rai-ctx svg{width:16px;height:16px;flex:none;stroke:#00d4ff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}' +
+    '.rai-ctx.ok button{color:#00d4ff}';
+  document.head.appendChild(st);
+
+  var menu = document.createElement('div');
+  menu.className = 'rai-ctx';
+  menu.setAttribute('role', 'menu');
+  menu.innerHTML = '<button type="button" role="menuitem"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Копировать</span></button>';
+  document.body.appendChild(menu);
+  var btn = menu.querySelector('button'), label = menu.querySelector('span');
+  var current = '', timer = null;
+
+  function hide() {
+    menu.classList.remove('on', 'ok');
+    label.textContent = 'Копировать';
+    clearTimeout(timer);
+  }
+
+  function msgText(el) {
+    var out = '';
+    el.childNodes.forEach(function (n) { if (n.nodeType === 3) out += n.nodeValue; });
+    return out.trim();
+  }
+
+  function copy(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (res, rej) {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      ok ? res() : rej();
+    });
+  }
+
+  body.addEventListener('contextmenu', function (e) {
+    var el = e.target.closest ? e.target.closest('.chat-msg') : null;
+    if (!el) return;
+    var sel = window.getSelection ? String(window.getSelection()) : '';
+    var text = sel && sel.trim() && el.contains(window.getSelection().anchorNode) ? sel.trim() : msgText(el);
+    if (!text) return;
+    e.preventDefault();
+    current = text;
+    hide();
+    menu.style.left = '0px'; menu.style.top = '0px';
+    var w = menu.offsetWidth, h = menu.offsetHeight;
+    var x = Math.min(e.clientX, window.innerWidth - w - 8);
+    var y = Math.min(e.clientY, window.innerHeight - h - 8);
+    menu.style.left = Math.max(8, x) + 'px';
+    menu.style.top = Math.max(8, y) + 'px';
+    requestAnimationFrame(function () { menu.classList.add('on'); btn.focus({ preventScroll: true }); });
+  });
+
+  btn.addEventListener('click', function () {
+    copy(current).then(function () {
+      menu.classList.add('ok'); label.textContent = 'Скопировано';
+      try { if (window.ym) ym(112281876, 'reachGoal', 'chat_copy'); } catch (e) {}
+    }, function () { label.textContent = 'Не удалось'; });
+    timer = setTimeout(hide, 900);
+  });
+
+  document.addEventListener('mousedown', function (e) { if (!menu.contains(e.target)) hide(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+  window.addEventListener('blur', hide);
+  window.addEventListener('resize', hide);
+  body.addEventListener('scroll', hide);
+})();
