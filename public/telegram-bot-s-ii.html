@@ -895,6 +895,7 @@ html.lite .case-hero::after,html.lite .hn-core .hn-card::after{animation:none !i
 @media (prefers-reduced-motion:reduce){.hx2 *,.hx2 .hx2-beam{animation:none!important}.hx2 .hx2-anim{opacity:1;transform:none}}
 </style>
 <style>#rg-typing::after{content:"|";margin-left:2px;-webkit-text-fill-color:#2AABEE;color:#2AABEE;animation:rgblink 1s infinite}@keyframes rgblink{50%{opacity:0}}@media (prefers-reduced-motion:reduce){#rg-typing::after{display:none}}@media (max-width:600px){.hx2 .hx2-chip{display:inline-flex;font-size:12.5px;margin-bottom:16px}}</style>
+<style id="hx2-brand">.hx2 h1 .hx2-brand{display:inline-block;background:linear-gradient(100deg,#229ED9,#7FD4FF,#2AABEE,#229ED9);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:hx2sh 4.5s linear infinite;padding-bottom:.04em}@keyframes hx2sh{to{background-position:-200% 0}}@media (prefers-reduced-motion:reduce){.hx2 h1 .hx2-brand{animation:none}}</style>
 <section class="hero hx2" id="top-hero">
   <div class="hx2-beam" aria-hidden="true"></div>
   <canvas id="hx2-stars" aria-hidden="true"></canvas>
@@ -913,7 +914,7 @@ html.lite .case-hero::after,html.lite .hn-core .hn-card::after{animation:none !i
   </div>
   <div class="hx2-in">
     <div class="hx2-chip hx2-anim"><span><a href="/" style="color:inherit;text-decoration:none">RaptorAI</a> /</span> <b><i class="fa-solid fa-paper-plane"></i> Telegram</b></div>
-    <h1 class="hx2-anim" style="animation-delay:.12s"><span class="hx2-l">Telegram-бот с ИИ</span> <span class="hx2-t"><span class="hx2-g" id="rg-typing">консультирует клиентов</span></span></h1>
+    <h1 class="hx2-anim" style="animation-delay:.12s"><span class="hx2-l"><span class="hx2-brand">Telegram</span>-бот с ИИ</span> <span class="hx2-t"><span class="hx2-g" id="rg-typing">консультирует</span></span></h1>
     <p class="hx2-sub hx2-anim" style="animation-delay:.26s">Отвечает 24/7 и сразу присылает вам горячую заявку.</p>
     <div class="hx2-feat hx2-anim" style="animation-delay:.26s"><span><i class="fa-solid fa-clock"></i> Отвечает 24/7</span><span><i class="fa-solid fa-calendar-check"></i> Записывает клиентов</span><span><i class="fa-solid fa-fire"></i> Горячие заявки сразу вам</span><span><i class="fa-solid fa-shield-halved"></i> 30 дней гарантии</span></div>
     <div class="hx2-btns hx2-anim" style="animation-delay:.4s">
@@ -926,7 +927,7 @@ html.lite .case-hero::after,html.lite .hn-core .hn-card::after{animation:none !i
 </section>
 <script>
 (function(){var el=document.getElementById('rg-typing');if(!el||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;
-var P=['консультирует клиентов', 'записывает на услуги', 'присылает горячие заявки', 'отвечает 24/7'],pi=0,ci=P[0].length,del=true;
+var P=['консультирует', 'записывает клиентов', 'шлёт горячие заявки', 'отвечает 24/7'],pi=0,ci=P[0].length,del=true;
 function t(){var w=P[pi];if(!del){ci++;el.textContent=w.slice(0,ci);if(ci===w.length){del=true;setTimeout(t,2000);return}setTimeout(t,60)}else{ci--;el.textContent=w.slice(0,ci);if(ci===0){del=false;pi=(pi+1)%P.length;setTimeout(t,400);return}setTimeout(t,30)}}
 setTimeout(t,2200)})();
 </script>
