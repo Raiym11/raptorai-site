@@ -1472,27 +1472,21 @@ html.lite #chat-panel::before,html.lite #chat-panel::after,html.fx-off #chat-pan
  new IntersectionObserver(function(es){if(es[0].isIntersecting){if(!tm){go();tm=setInterval(function(){if(!hov)go()},2200)}}else{clearInterval(tm);tm=null}}).observe(pw);}})();</script>
 <script>(function(){var b=document.querySelectorAll('.rg-toggle button');b.forEach(function(x){x.onclick=function(){b.forEach(function(y){y.classList.toggle('on',y===x)});var p=x.dataset.p;document.querySelectorAll('.rg-price span,.rg-note').forEach(function(e){e.textContent=e.dataset[p]})}})})();</script>
 <script>
-/* Надёжный переход к якорям (#contact, #rg-prices): и по клику, и при открытии ссылки с # */
+/* Ссылка на страницу всегда открывает её сверху: #contact в адресе убираем, кнопки скроллят плавно без хвоста в URL */
 (function(){
-  var touched=false;
-  ['wheel','touchstart','keydown','mousedown'].forEach(function(ev){addEventListener(ev,function(){touched=true},{passive:true,once:true})});
-  if('scrollRestoration' in history && location.hash.length>1) history.scrollRestoration='manual';
-  function go(id,smooth){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:smooth?'smooth':'instant',block:'start'});}
+  var clean=location.pathname+location.search;
+  if(location.hash==='#contact'){
+    if('scrollRestoration' in history) history.scrollRestoration='manual';
+    history.replaceState(null,'',clean);
+    var top=function(){scrollTo({top:0,behavior:'instant'})};
+    top();addEventListener('load',function(){top();setTimeout(top,150)});
+  }
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
-    var id=a.getAttribute('href').slice(1);if(!id||!document.getElementById(id))return;
-    e.preventDefault();history.replaceState(null,'','#'+id);go(id,true);
+    var id=a.getAttribute('href').slice(1);var el=id&&document.getElementById(id);if(!el)return;
+    e.preventDefault();history.replaceState(null,'',clean);
+    el.scrollIntoView({behavior:'smooth',block:'start'});
   });
-  function initial(){
-    if(location.hash.length<2)return;
-    var id;try{id=decodeURIComponent(location.hash.slice(1));}catch(e){return;}
-    go(id,false);
-    [500,1500].forEach(function(t){setTimeout(function(){
-      var el=document.getElementById(id);
-      if(!touched&&el&&Math.abs(el.getBoundingClientRect().top)>40)go(id,false);
-    },t)});
-  }
-  if(document.readyState==='complete')initial();else addEventListener('load',initial);
 })();
 </script>
 </body>
