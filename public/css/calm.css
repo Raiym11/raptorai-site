@@ -170,3 +170,17 @@ section:nth-of-type(odd):not(.hx2){background:#0E1116!important}
 .hx2-art::before{content:"";position:absolute;inset:6% 8%;border:1px solid #232A33;border-radius:50%;z-index:0}
 .hx2-art::after{content:"";position:absolute;inset:-2% 0%;border:1px solid #1A2028;border-radius:50%;z-index:0}
 .hx2-art svg{position:relative;z-index:1}
+/* hero: раптор по центру, орбита с метками */
+.hx2-orb{aspect-ratio:1/1;max-width:540px}
+.hx2-orb::before{inset:6%!important}
+.hx2-orb::after{inset:24%!important;border-color:#232A33!important}
+.hx2-orb .orb-core{position:absolute;left:50%;top:50%;width:46%;aspect-ratio:1/1;transform:translate(-50%,-50%);background:#151A21;border:1px solid #2A313B;border-radius:50%;display:grid;place-items:center;z-index:2}
+.hx2-orb .orb-core::before{content:"";position:absolute;inset:-9px;border:1px solid var(--brand);border-radius:50%;opacity:.55}
+.hx2-orb .orb-core img{width:66%;height:auto}
+.hx2-orb .orb-c{position:absolute;z-index:3;background:#0E1116;border:1px solid #333B46;color:#E8EBEF;font-size:14px;font-weight:600;padding:9px 15px;border-radius:999px;white-space:nowrap}
+.hx2-orb .o1{left:50%;top:3%;transform:translateX(-50%);background:var(--brand);border-color:var(--brand);color:#04141A}
+.hx2-orb .o2{right:-1%;top:30%}
+.hx2-orb .o3{right:6%;bottom:12%}
+.hx2-orb .o4{left:2%;bottom:15%}
+.hx2-orb .o5{left:-2%;top:33%}
+@media (max-width:560px){.hx2-orb .orb-c{font-size:12px;padding:7px 11px}}
