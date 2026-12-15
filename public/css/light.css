@@ -1,0 +1,65 @@
+/* светлое тело сайта; шапка, первый экран и подвал остаются тёмными (логотип с белой надписью) */
+section:not(.hx2){
+  --bg:#F6F4F0;--bg2:#EFEBE4;--bg3:#FFFFFF;--card:#FFFFFF;--border:#DDD8CF;
+  --white:#0E1116;--gray:#5B636D;--cyan:#0E1116;--pacc:#0E1116;--pacc2:#5B636D;
+  color:#0E1116;
+}
+section:not(.hx2){border-top:1px solid #E2DDD4!important}
+section:nth-of-type(odd):not(.hx2){background:#F6F4F0!important}
+section:nth-of-type(even):not(.hx2){background:#EFEBE4!important}
+section:not(.hx2) h1,section:not(.hx2) h2,section:not(.hx2) h3,section:not(.hx2) h4,section:not(.hx2) strong,section:not(.hx2) b{color:#0E1116}
+section:not(.hx2) p,section:not(.hx2) li,section:not(.hx2) small,section:not(.hx2) span{color:inherit}
+section:not(.hx2) .section-title{color:#0E1116!important}
+section:not(.hx2) .section-label{color:#6A7480!important}
+section:not(.hx2) .section-sub,section:not(.hx2) .section-desc{color:#5B636D!important}
+/* карточки */
+section:not(.hx2) [class*="card"],section:not(.hx2) .pw-step,section:not(.hx2) .faq-item,section:not(.hx2) details,section:not(.hx2) .cx-tab,section:not(.hx2) .cl-box{
+  background:#FFFFFF!important;border:1px solid #DDD8CF!important;color:#0E1116!important;box-shadow:none!important}
+section:not(.hx2) [class*="card"] *{color:inherit}
+section:not(.hx2) [class*="card"] p,section:not(.hx2) [class*="card"] li{color:#4A525C!important}
+section:not(.hx2) .pk-card.pk-hot{border:2px solid #0E1116!important}
+/* цены и акценты - чернилами, не циан (на белом циан плохо читается) */
+section:not(.hx2) .service-price,section:not(.hx2) .pk-price,section:not(.hx2) .pk-price *,section:not(.hx2) .service-price *,section:not(.hx2) .why-big,section:not(.hx2) .gs-big{color:#0E1116!important;-webkit-text-fill-color:#0E1116!important}
+/* кнопки в светлых секциях - чёрные с белым текстом; циан остаётся в шапке и первом экране */
+section:not(.hx2) .btn-primary,section:not(.hx2) .svc-btn,section:not(.hx2) .cl-btn,section:not(.hx2) #form-submit-btn,section:not(.hx2) button[type=submit]{
+  background:#0E1116!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+section:not(.hx2) .btn-primary:hover,section:not(.hx2) .svc-btn:hover,section:not(.hx2) .cl-btn:hover,section:not(.hx2) #form-submit-btn:hover{background:#2A313A!important}
+section:not(.hx2) .btn-primary *,section:not(.hx2) .svc-btn *,section:not(.hx2) .cl-btn *{color:#fff!important}
+section:not(.hx2) .btn-secondary,section:not(.hx2) .btn-outline{background:transparent!important;color:#0E1116!important;border:1px solid #0E1116!important}
+/* поля формы */
+section:not(.hx2) input,section:not(.hx2) textarea,section:not(.hx2) select{background:#fff!important;color:#0E1116!important;border:1px solid #CFC9BE!important}
+section:not(.hx2) ::placeholder{color:#8A9099!important}
+/* таблицы, линии */
+section:not(.hx2) table,section:not(.hx2) th,section:not(.hx2) td{background:transparent!important;color:#0E1116!important;border-color:#DDD8CF!important}
+section:not(.hx2) hr,section:not(.hx2) [class*="line"]{border-color:#DDD8CF}
+/* иконки-плитки и теги */
+section:not(.hx2) [class*="icon"],section:not(.hx2) [class*="tag"],section:not(.hx2) [class*="chip"],section:not(.hx2) [class*="badge"]{background:#EFEBE4!important;color:#0E1116!important;border-color:#DDD8CF!important}
+/* ссылки */
+section:not(.hx2) a:not(.btn-primary):not(.svc-btn):not(.cl-btn){color:#0E1116}
+/* тёмная акцентная секция для контраста: финальный призыв */
+#final-cta,#contact{--bg:#0E1116;--bg2:#12171E;--card:#151A21;--border:#262C35;--white:#F0F4F8;--gray:#9AA1AB;background:#0E1116!important;color:#F0F4F8}
+#final-cta h1,#final-cta h2,#final-cta h3,#final-cta p,#contact h2,#contact h3,#contact p,#contact label,#contact .section-title{color:#F0F4F8!important}
+#contact .section-label{color:#9AA1AB!important}
+#contact [class*="card"],#contact .form-box{background:#151A21!important;border-color:#262C35!important;color:#F0F4F8!important}
+#contact input,#contact textarea,#contact select{background:#0E1116!important;color:#F0F4F8!important;border:1px solid #333A44!important}
+#final-cta .btn-primary,#final-cta a,#contact #form-submit-btn,#contact button[type=submit]{background:#03D9FB!important;color:#04141A!important;-webkit-text-fill-color:#04141A!important}
+
+/* тёмные панели внутри светлых секций - возвращаем светлый текст */
+section:not(.hx2) :is(.premium,.all-auto,.pkc,.pk-sup,.pk-for,.cw,.calc-in,.calc-out,.contact-form,.cl-paper){
+  --white:#F0F4F8;--gray:#A4ABB5;--card:#1A2028;--border:#2C333D;
+  background:#0E1116!important;color:#F0F4F8!important;border:1px solid #262C35!important}
+section:not(.hx2) :is(.premium,.all-auto,.pkc,.pk-sup,.pk-for,.cw,.calc-in,.calc-out,.contact-form,.cl-paper) :is(h1,h2,h3,h4,p,li,span,strong,b,small,label,div,em,td,th){color:#F0F4F8!important;-webkit-text-fill-color:#F0F4F8!important}
+section:not(.hx2) :is(.premium,.all-auto,.pkc,.pk-sup,.pk-for,.cw,.calc-in,.calc-out,.contact-form,.cl-paper) :is(p,small,li){color:#B4BAC3!important;-webkit-text-fill-color:#B4BAC3!important}
+section:not(.hx2) :is(.premium,.all-auto,.pkc,.pk-sup,.cw,.calc-in,.calc-out,.contact-form,.cl-paper) :is([class*="card"],[class*="tag"],[class*="chip"],[class*="icon"]){background:#1A2028!important;border-color:#2C333D!important}
+section:not(.hx2) :is(.premium,.all-auto,.pkc,.pk-sup,.cw,.calc-in,.calc-out,.contact-form,.cl-paper) :is(input,textarea,select){background:#0E1116!important;color:#F0F4F8!important;border:1px solid #333A44!important}
+/* кнопки внутри тёмных панелей - циан */
+section:not(.hx2) :is(.premium,.all-auto,.pkc,.pk-sup,.cw,.calc-in,.calc-out,.contact-form,.cl-paper) :is(.btn-primary,.svc-btn,.cl-btn,#form-submit-btn,button[type=submit],.btn-primary *){background:#03D9FB!important;color:#04141A!important;-webkit-text-fill-color:#04141A!important}
+/* кнопки в светлых карточках услуг - чёрные, текст белый */
+section:not(.hx2) .svc-btn{background:#0E1116!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+section:not(.hx2) .svc-btn *{color:#fff!important}
+/* призрачный «30 дней» и шаги процесса */
+section:not(.hx2) .why-big,section:not(.hx2) .gs-big{color:#0E1116!important;opacity:1!important}
+section:not(.hx2) .pw-step :is(h3,h4,p,span){color:#0E1116!important}
+section:not(.hx2) .pw-step p{color:#4A525C!important}
+/* шапка поверх светлых секций */
+nav,header{background:#0E1116!important}
