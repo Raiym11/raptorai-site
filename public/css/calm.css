@@ -1,0 +1,96 @@
+/* calm.css - спокойная версия оформления: без свечения, градиентов и декоративных эффектов */
+:root{--bg:#0E1116;--bg2:#12161C;--bg3:#171C23;--card:#151A21;--border:#262C35;--gray:#9AA1AB}
+html,body{background:#0E1116!important}
+
+/* декор: звёзды, лучи, плавающие иконки, свечение */
+#fx-canvas,#particles-canvas,#hx2-stars,.hx2-beam,.hx2-sk,.hx2 canvas,.hx2-soc{display:none!important}
+.hx2::before,.hero::before,.hero::after,.hx2::after{display:none!important}
+.hx2-drops::before,.hx-drops::before{display:none!important}
+*,*::before,*::after{text-shadow:none!important}
+.hx2 h1,.hx2 h1 span,.hx2 #typing-text{filter:none!important}
+
+/* заголовок: без градиентной заливки и мигающего курсора */
+.irid-text,.hx2 #typing-text,.hx2 h1 .hx2-t{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:#8F98A3!important;color:#8F98A3!important;animation:none!important}
+#typing-text::after{display:none!important}
+.hx2 h1{font-weight:700!important;letter-spacing:-.035em!important}
+.hx2 h1 span{font-weight:700!important}
+
+/* акцентные слова в заголовках секций - обычным цветом */
+.section-title span,h2 span{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:currentColor!important;color:inherit!important;animation:none!important}
+.section-title{letter-spacing:-.03em}
+.section-label{color:#9AA1AB!important;letter-spacing:.14em}
+
+/* плашка "автоматизация" над заголовком */
+.hx2-chip b{background:transparent!important;border:1px solid #3A424D!important;color:#E8EBEF!important}
+
+/* кнопки: плоские */
+.btn-primary,.hx2-b1,.svc-btn,.cl-btn,button.btn-primary,#form-submit-btn,.nav-cta{background:#F2F3F5!important;background-image:none!important;color:#0E1116!important;box-shadow:none!important;animation:none!important;border:0!important}
+.btn-primary:hover,.hx2-b1:hover,.svc-btn:hover,.cl-btn:hover,.nav-cta:hover{background:#FFFFFF!important}
+.hx2-b1 em{background:#0E1116!important;color:#fff!important;box-shadow:none!important}
+.hx2-b1:hover{transform:none!important}
+.btn-secondary,.hx2-b2{background:transparent!important;border:1px solid #3A424D!important;box-shadow:none!important;backdrop-filter:none!important}
+
+/* карточки: плоские, без стекла и свечения */
+.pain-card,.service-card,.service-card.featured,.pk-card,.testimonial-card,.why-card,.co-card,.gs-card,.cl-card,.contact-form,.premium,.all-auto,.pkc,.stats,.calc-out,.cw,.pw-step,.cx-tab,.rai-ctx,.cl-paper{background:#151A21!important;background-image:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-color:#262C35!important;animation:none!important}
+.pk-card.pk-hot,.pk-card.is-pick,.pw-step.on,.cx-tab.on,.service-card.featured{border-color:#E8EBEF!important}
+.service-card.featured .badge,.pk-hot .badge{background:#F2F3F5!important;color:#0E1116!important}
+
+/* иконки в плитках: без цветных градиентов */
+.service-icon,.pw-ic,.pain-card i,.co-card i,.gs-card i,.why-card i:not(.fa-check){background:#1F252D!important;background-image:none!important;box-shadow:none!important;color:#DDE1E6!important}
+.pain-card i,.co-card i{background:transparent!important}
+
+/* огромные призрачные цифры и бегущие рамки */
+.pain-card::before,.pain-card::after,.co-card::after,.pw-n,.pw-step::before,.pw-step::after{display:none!important}
+.pain-card:hover,.service-card:hover,.pk-card:hover,.co-card:hover{transform:none!important;box-shadow:none!important;border-color:#3A424D!important}
+
+/* 3D-объекты в кейсах */
+.sa3d,.ig3d,.ig3c,.sa3c{display:none!important}
+
+/* таблица сравнения и калькулятор */
+th.cmp-us,td.cmp-us{background:#1B2129!important;background-image:none!important;box-shadow:none!important}
+.stat-num,.gs-big{background:none!important;-webkit-text-fill-color:#F2F3F5!important;color:#F2F3F5!important;filter:none!important}
+
+/* плавающие кнопки и чат */
+.chat-ring,.chat-ring.r2,.ok-ring,#chat-unread-dot{display:none!important}
+#chat-launcher,#tg-float,.chat-avatar{animation:none!important;box-shadow:none!important;background-image:none!important}
+#chat-launcher{background:#F2F3F5!important;color:#0E1116!important}
+#tg-float{background:#1B2129!important}
+#chat-panel{box-shadow:0 12px 40px rgba(0,0,0,.45)!important;backdrop-filter:none!important}
+
+/* поля формы */
+input,textarea{backdrop-filter:none!important;box-shadow:none!important}
+
+/* общие вечные анимации */
+.cl-paper,.hx2 i.fa-arrow-down{animation:none!important}
+
+/* цвета: бирюзу оставляем только в логотипе */
+.service-price,.pkc-price,.pk-price,.pk-price b,.service-price b,.pk-card .pk-price *,.service-card .service-price *{color:#F2F3F5!important;-webkit-text-fill-color:#F2F3F5!important;background:none!important}
+.fa-check,.fa-circle-check,.hx2-feat i,.pk-card li i,.co-card i,.pain-card i,.why-card i,.cl-card i{color:#AEB6C0!important}
+.pk-sup,.pk-sup-l a,.pk-note,a.pk-example{background:#151A21!important;border-color:#262C35!important;box-shadow:none!important;color:#DDE1E6!important}
+.badge,.tag,.pk-badge,.pk-card .badge,[class*="badge"]{background:#262C35!important;color:#E8EBEF!important;border:0!important;box-shadow:none!important}
+.section-label,.micro a,.hx2-line a{color:#9AA1AB!important}
+a.hx2-tg,.hx2-line a{color:#DDE1E6!important}
+
+/* бирюзовые переменные и остаточные акценты */
+:root{--cyan:#C9D1D9;--cyan-dim:#FFFFFF10;--cyan-mid:#FFFFFF2E;--pacc:#E8EBEF;--pacc2:#9AA1AB}
+.sx,.pkc-pk,.pk-sup-p,.pw-chip,.cl-pt,.cl-more,a.tg-link,.pk-for,.premium-tag,.cl-tag,.ld-yes,summary,output,.calc-out b,.quiz-calc{color:#E8EBEF!important;-webkit-text-fill-color:#E8EBEF!important}
+.premium-tag,.pw-chip,.pk-for,.pk-conn,.cl-tag,.ld-o,.quiz-calc,.ld-yes{background:#1F252D!important;background-image:none!important;border-color:#2C333D!important;box-shadow:none!important}
+details.faq-item,.calc-in,.why-icon,.chat-header,.chat-send-btn,.author-avatar,div.calc-big{background:#151A21!important;background-image:none!important;box-shadow:none!important;border-color:#262C35!important}
+.chat-send-btn,.author-avatar{background:#F2F3F5!important;color:#0E1116!important}
+.chat-header{background:#12161C!important}
+.calc-big{background:none!important;-webkit-text-fill-color:#F2F3F5!important;color:#F2F3F5!important}
+.ph,.ld,.dx,.tw-ch,.cw,.cx-tab,.pk-hot,.calc-out,.contact-form,#chat-panel{box-shadow:none!important}
+.cx-tab.on,.pk-hot{box-shadow:none!important}
+input[type=range]{accent-color:#E8EBEF}
+.ig-grad{background:none!important;-webkit-text-fill-color:#F2F3F5!important;color:#F2F3F5!important}
+
+/* последние следы: цветные полоски и градиентные плитки */
+.gs-card::before,.gs-card::after,.co-card::before,.cmp-us::before,.pk-card::before,.service-card::before,.service-card::after,.why-card::before,.why-card::after,.testimonial-card::before{display:none!important}
+th.cmp-us,td.cmp-us{border-top:0!important;border-color:#262C35!important}
+i.c1,i.c2,i.c3,.cl-card i[class*="fa-"],.cx-tab i,.cl-card li i{background:#1F252D!important;background-image:none!important;color:#DDE1E6!important;box-shadow:none!important}
+.gs-card{background:#151A21!important}
+.gs-big{-webkit-text-fill-color:#F2F3F5!important}
+
+.why-big,.why-big *,.why-card b{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:#F2F3F5!important;color:#F2F3F5!important;filter:none!important;animation:none!important}
+.cookie-btns button:first-child,.cookie-btns .accept,#cookie-accept{background:#F2F3F5!important;color:#0E1116!important;box-shadow:none!important}
+#chat-launcher{border:0!important;outline:0!important}
