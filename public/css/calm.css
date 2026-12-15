@@ -148,3 +148,19 @@ section:nth-of-type(odd):not(.hx2){background:#0E1116!important}
 .hx2-chat .cb-done span{width:30px;height:30px;border-radius:50%;background:var(--brand);color:#04141A;display:grid;place-items:center;font-weight:800;flex:none}
 .hx2-chat .cb-done strong{display:block;font-weight:600}
 .hx2-chat .cb-done small{color:#8E96A0;font-size:13px}
+/* hero: схема */
+.hx2-flow{padding:26px!important}
+.hx2-flow .hf-top{display:grid;grid-template-columns:1fr 172px 1fr;gap:18px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6F7681;margin-bottom:14px}
+.hx2-flow .hf-top span:nth-child(2){text-align:center;color:var(--brand)}
+.hx2-flow .hf-top span:nth-child(3){text-align:right}
+.hx2-flow .hf-grid{display:grid;grid-template-columns:1fr 172px 1fr;gap:18px;align-items:stretch}
+.hx2-flow .hf-col{display:flex;flex-direction:column;gap:12px}
+.hx2-flow .hf-n{flex:1;display:flex;align-items:center;padding:0 14px;min-height:58px;background:#1D232B;border:1px solid #2A313B;border-radius:12px;font-size:14.5px;font-weight:500;position:relative}
+.hx2-flow .hf-col:first-child .hf-n::after{content:"";position:absolute;right:-19px;top:50%;width:18px;border-top:1px solid #3A424D}
+.hx2-flow .hf-col:last-child .hf-n::before{content:"";position:absolute;left:-19px;top:50%;width:18px;border-top:1px solid #3A424D}
+.hx2-flow .hf-y{background:#0E1116;border-color:var(--brand)}
+.hx2-flow .hf-mid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#0E1116;border:2px solid var(--brand);border-radius:16px;text-align:center;padding:16px 10px}
+.hx2-flow .hf-mid img{width:136px;height:auto}
+.hx2-flow .hf-mid b{font-size:17px;letter-spacing:-.01em}
+.hx2-flow .hf-mid small{color:#8E96A0;font-size:12.5px}
+@media (max-width:560px){.hx2-flow .hf-top,.hx2-flow .hf-grid{grid-template-columns:1fr 96px 1fr;gap:10px}.hx2-flow .hf-n{font-size:12.5px;padding:0 8px}.hx2-flow .hf-mid img{width:60px}.hx2-flow .hf-col:first-child .hf-n::after,.hx2-flow .hf-col:last-child .hf-n::before{display:none}}
