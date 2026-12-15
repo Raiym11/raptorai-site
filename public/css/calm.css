@@ -94,3 +94,49 @@ i.c1,i.c2,i.c3,.cl-card i[class*="fa-"],.cx-tab i,.cl-card li i{background:#1F25
 .why-big,.why-big *,.why-card b{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:#F2F3F5!important;color:#F2F3F5!important;filter:none!important;animation:none!important}
 .cookie-btns button:first-child,.cookie-btns .accept,#cookie-accept{background:#F2F3F5!important;color:#0E1116!important;box-shadow:none!important}
 #chat-launcher{border:0!important;outline:0!important}
+
+/* ===== v2: живее - фирменный цвет плоской заливкой, крупная типографика, ритм секций ===== */
+:root{--brand:#03D9FB}
+/* главные кнопки - плоский фирменный цвет */
+.btn-primary,.hx2-b1,.svc-btn,.cl-btn,button.btn-primary,#form-submit-btn,.nav-cta{background:var(--brand)!important;color:#04141A!important}
+.btn-primary:hover,.hx2-b1:hover,.svc-btn:hover,.cl-btn:hover,.nav-cta:hover{background:#4CE6FF!important}
+.hx2-b1 em{background:#04141A!important;color:var(--brand)!important}
+.pk-card.pk-hot .btn-primary,.pk-card.pk-hot a.btn,.chat-send-btn,.author-avatar,#chat-launcher{background:var(--brand)!important;color:#04141A!important}
+.cookie-btns button:first-child,.cookie-btns .accept,#cookie-accept{background:var(--brand)!important;color:#04141A!important}
+/* цены и маленькие метки */
+.service-price,.pkc-price,.pk-price,.pk-price b,.service-price b,.pk-card .pk-price *,.service-card .service-price *{color:var(--brand)!important;-webkit-text-fill-color:var(--brand)!important}
+.section-label{color:var(--brand)!important}
+/* заголовок: вторая строка фирменным цветом, без градиента */
+.irid-text,.hx2 #typing-text,.hx2 h1 .hx2-t{-webkit-text-fill-color:var(--brand)!important;color:var(--brand)!important}
+/* типографика */
+.section-title{font-size:clamp(36px,4.6vw,64px)!important;line-height:1.04!important;letter-spacing:-.04em!important;font-weight:800!important}
+.hx2 h1{font-size:clamp(44px,5.6vw,84px)!important;line-height:1.02!important;letter-spacing:-.045em!important;font-weight:800!important}
+/* ритм: секции чередуют тон и разделены линией */
+section{border-top:1px solid #1D232B}
+section:nth-of-type(even):not(.hx2){background:#12171E!important}
+section:nth-of-type(odd):not(.hx2){background:#0E1116!important}
+/* первый экран: текст слева, живая карточка справа */
+.hx2{display:grid!important;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;max-width:1320px;margin:0 auto;padding:110px 40px 90px!important;text-align:left}
+.hx2 .hx2-in{text-align:left!important;align-items:flex-start!important;margin:0!important;max-width:none!important}
+.hx2 .hx2-feat,.hx2 .hx2-btns{justify-content:flex-start!important}
+.hx2 .hx2-btns{width:auto!important}
+.hx2 .hx2-b1{width:auto!important;min-width:330px}
+.hx2-scr{display:none!important}
+.hx2-card{background:#151A21;border:1px solid #262C35;border-radius:20px;padding:22px;font-size:15px;color:#E8EBEF}
+.hx2-card .hc-h{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid #262C35;color:#8E96A0;font-size:13.5px}
+.hx2-card .hc-h b{color:#fff;display:flex;align-items:center;gap:9px;font-size:15px}
+.hx2-card .hc-h i{width:8px;height:8px;border-radius:50%;background:var(--brand);display:inline-block}
+.hx2-card .hc-m{margin:16px 0 14px;background:#1D232B;border-radius:14px;padding:15px 17px;line-height:1.5}
+.hx2-card .hc-a{display:flex;gap:10px;margin-bottom:16px}
+.hx2-card .hc-a span{flex:1;text-align:center;padding:12px;border-radius:10px;font-weight:600;font-size:14.5px}
+.hx2-card .hc-a .y{background:var(--brand);color:#04141A}
+.hx2-card .hc-a .n{border:1px solid #333A44;color:#C9CED5}
+.hx2-card .hc-r{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-top:1px solid #262C35}
+.hx2-card .hc-r strong{display:block;font-weight:600}
+.hx2-card .hc-r small{color:#8E96A0;font-size:13px}
+.hx2-card .hc-r em{font-style:normal;font-weight:700;font-size:21px;letter-spacing:-.02em;align-self:center;color:var(--brand)}
+.hx2-card .hc-c{margin:12px 0 0;font-size:12.5px;color:#6F7681}
+@media (max-width:960px){.hx2{grid-template-columns:1fr;padding:70px 20px 56px!important}.hx2 .hx2-b1{min-width:0;width:100%!important}}
+.hx2>div[aria-hidden="true"]:not(.hx2-card){display:none!important}
+.hx2 h1{font-size:clamp(40px,4.6vw,70px)!important}
+.hx2-card{max-width:520px;justify-self:end;width:100%}
