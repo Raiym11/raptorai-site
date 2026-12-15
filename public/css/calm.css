@@ -184,3 +184,7 @@ section:nth-of-type(odd):not(.hx2){background:#0E1116!important}
 .hx2-orb .o4{left:2%;bottom:15%}
 .hx2-orb .o5{left:-2%;top:33%}
 @media (max-width:560px){.hx2-orb .orb-c{font-size:12px;padding:7px 11px}}
+.hx2-orb .orb-core{flex-direction:column;gap:6px;text-align:center}
+.hx2-orb .orb-core{display:flex!important;align-items:center;justify-content:center}
+.hx2-orb .orb-core b{font-size:clamp(44px,5.2vw,76px);font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--brand)}
+.hx2-orb .orb-core small{font-size:14px;line-height:1.3;color:#9AA1AB}
