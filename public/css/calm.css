@@ -188,3 +188,8 @@ section:nth-of-type(odd):not(.hx2){background:#0E1116!important}
 .hx2-orb .orb-core{display:flex!important;align-items:center;justify-content:center}
 .hx2-orb .orb-core b{font-size:clamp(44px,5.2vw,76px);font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--brand)}
 .hx2-orb .orb-core small{font-size:14px;line-height:1.3;color:#9AA1AB}
+/* hero 3D: канвас + метки, которые плывут по орбите */
+.hx2-orb::before,.hx2-orb::after{display:none!important}
+.hx2-orb canvas{position:absolute;inset:0;z-index:2;pointer-events:none}
+.hx2-orb .orb-c{left:0!important;top:0!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%);will-change:transform,opacity;z-index:1}
+.hx2 .hx2-orb canvas{display:block!important}
