@@ -63,3 +63,23 @@ section:not(.hx2) .pw-step :is(h3,h4,p,span){color:#0E1116!important}
 section:not(.hx2) .pw-step p{color:#4A525C!important}
 /* шапка поверх светлых секций */
 nav,header{background:#0E1116!important}
+
+/* контраст: тексты, которые в светлой теме пропадали */
+section:not(.hx2) #pain p,section#pain p,section#pain .section-cta p{color:#4A525C!important}
+section:not(.hx2) summary,section:not(.hx2) details>summary{color:#0E1116!important;-webkit-text-fill-color:#0E1116!important}
+section#faq summary,section#faq summary *{color:#0E1116!important;-webkit-text-fill-color:#0E1116!important}
+section#faq details{background:#fff!important}
+section#faq details>div,section#faq details>p{color:#4A525C!important}
+section:not(.hx2) .pw-chip{background:#EFEBE4!important;color:#0E1116!important;border:1px solid #DDD8CF!important;-webkit-text-fill-color:#0E1116!important}
+section:not(.hx2) .smeta-m,section:not(.hx2) .smeta-m *{color:#4A525C!important}
+section:not(.hx2) .why-card b,section:not(.hx2) .why-card span,section:not(.hx2) .why-big,section:not(.hx2) .why-big *{color:#0E1116!important;-webkit-text-fill-color:#0E1116!important;opacity:1!important}
+section#why .why-card span{color:#4A525C!important}
+/* сравнение: переключатель */
+section#compare button{background:#fff!important;color:#0E1116!important;border:1px solid #CFC9BE!important;-webkit-text-fill-color:#0E1116!important}
+section#compare button.on{background:#0E1116!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:#0E1116!important}
+/* форма в тёмной секции: варианты ответа */
+section#contact button:not(.btn-primary):not(#form-submit-btn),section#contact [class*="opt"],section#contact [class*="choice"]{background:#1A2028!important;color:#F0F4F8!important;border:1px solid #333A44!important;-webkit-text-fill-color:#F0F4F8!important}
+section#contact button:not(.btn-primary):not(#form-submit-btn):hover,section#contact button.on,section#contact button.sel,section#contact button.active{border-color:#03D9FB!important}
+section#contact .cl-tag,section#checklist .cl-tag{background:#EFEBE4!important;color:#0E1116!important}
+section:not(.hx2) a[href*="guard"],section:not(.hx2) #companies a:not(.btn-primary){color:#0E1116!important;text-decoration:underline}
+section:not(.hx2) .pk-card.pk-hot .btn-primary,section:not(.hx2) .pk-card.pk-hot .btn-primary *{background:#03D9FB!important;color:#04141A!important;-webkit-text-fill-color:#04141A!important}
