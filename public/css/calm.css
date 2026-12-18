@@ -253,3 +253,8 @@ html #chat-launcher i{color:#E8EBEF!important;filter:none!important}
 html #chat-launcher .unread-dot{background:#03D9FB!important;border-color:#1A2028!important;animation:none!important}
 #tg-float{background:#1A2028!important;border:1px solid #2F3843!important;box-shadow:0 10px 26px -10px rgba(0,0,0,.6)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;animation:none!important}
 #tg-float i{color:#E8EBEF!important;filter:none!important}
+
+/* Кейсы: иконки без плашек, ровные */
+.cx-tab b i{background:none!important;box-shadow:none!important;color:#0E1116!important;padding:0!important;width:auto!important;height:auto!important;border-radius:0!important;font-size:26px}
+.cx-tab.on b i{color:#0E1116!important}
+.cx-p i[class*="fa-"]{background:#232A33!important;background-image:none!important;color:#DDE1E6!important;box-shadow:none!important}
