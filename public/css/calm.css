@@ -293,3 +293,10 @@ section#contact .quiz-opts button.sel{border-color:#03D9FB!important;background:
 }
 html body section#contact .quiz-opts{background:none!important;border:0!important;padding:0!important;box-shadow:none!important;border-radius:0!important}
 @media (max-width:900px){.hx2-phone .ph-chat{min-height:0!important;padding-bottom:18px}}
+
+/* Чип над заголовком: по центру и ниже от шапки */
+@media (max-width:900px){
+ .hx2-chip{display:flex!important;width:fit-content!important;margin:30px auto 24px!important;justify-content:center!important}
+}
+/* Контакты: меньше лишнего вокруг формы */
+#contact .consult-badge,#contact .data-plate,#contact .contact-links{display:none!important}
