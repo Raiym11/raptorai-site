@@ -221,9 +221,35 @@ section:nth-of-type(odd):not(.hx2){background:#0E1116!important}
 /* Короткая версия: скрыты повторяющиеся блоки (данные не удалены, только спрятаны) */
 #compare,#why,#final-cta,#checklist{display:none!important}
 #blog{display:none!important}
-@media (max-width:700px){
- .services-grid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:4px 0 14px;margin:0;-webkit-overflow-scrolling:touch}
- .services-grid>.service-card{flex:0 0 82%;scroll-snap-align:start;min-width:0}
- .co-grid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:4px 0 14px;margin:0}
- .co-grid>.co-card{flex:0 0 82%;scroll-snap-align:start;min-width:0}
-}
+
+/* ===== Hero: телефон с диалогом ===== */
+.hx2-phone::before,.hx2-phone::after{display:none!important}
+.hx2-phone{max-width:540px!important;min-height:580px;display:block!important;position:relative}
+.hx2-phone .ph{width:290px;margin:0 0 0 40px;background:#0A0D11;border:1px solid #2A313B;border-radius:40px;padding:14px 12px 18px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8);position:relative}
+.hx2-phone .ph-notch{width:84px;height:22px;background:#000;border-radius:14px;margin:0 auto 10px}
+.hx2-phone .ph-bar{padding:8px 10px 12px;border-bottom:1px solid #1D232B;color:#E8EBEF;font-size:14px;text-align:center}
+.hx2-phone .ph-chat{padding:14px 4px 6px;display:flex;flex-direction:column;gap:9px;min-height:330px;background:#0A0D11}
+.hx2-phone .cb{max-width:84%;padding:9px 12px;border-radius:16px;font-size:13px;line-height:1.4;color:#E8EBEF}
+.hx2-phone .cb.in{align-self:flex-end;background:#2A3340;border-bottom-right-radius:5px}
+.hx2-phone .cb.out{align-self:flex-start;background:#171C23;border:1px solid #232A33;border-bottom-left-radius:5px}
+.hx2-phone .pc{position:absolute;background:#151A21;border:1px solid #2A313B;border-radius:16px;padding:14px 16px;color:#E8EBEF;box-shadow:0 24px 50px -20px rgba(0,0,0,.8)}
+.hx2-phone .pc-lead{right:0;top:110px;width:190px}
+.hx2-phone .pc-lead b{display:block;font-size:17px;margin-top:2px}
+.hx2-phone .pc-lead small,.hx2-phone .pc-stat small{display:block;color:#9AA3AE;font-size:12px;line-height:1.35}
+.hx2-phone .pc-lead .st{margin-top:8px;font-size:12.5px;display:flex;align-items:center;gap:7px}
+.hx2-phone .pc-lead .st2{color:#9AA3AE}
+.hx2-phone .pc-lead .dot{width:7px;height:7px;border-radius:50%;background:#03D9FB}
+.hx2-phone .pc-stat{left:0;bottom:60px;width:180px}
+.hx2-phone .pc-stat strong{display:block;font-size:30px;color:#03D9FB;line-height:1.1}
+.hx2-phone .bt-note{position:absolute;left:0;right:0;bottom:-30px;text-align:center;font-size:12px;color:#7B8490;margin:0}
+.hx2-phone .bt-h{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#7B8490;margin-bottom:6px}
+@media (max-width:900px){.hx2-phone{min-height:540px;max-width:400px!important;margin:0 auto}.hx2-phone .ph{margin:0 auto}}
+@media (max-width:420px){.hx2-phone .ph{width:240px}.hx2-phone .pc-lead{width:150px;top:300px;right:0;padding:10px 12px}.hx2-phone .pc-stat{width:150px;bottom:40px;left:0;padding:10px 12px}.hx2-phone .pc-stat strong{font-size:24px}}
+
+/* ===== Плавающие кнопки: спокойные, без свечения ===== */
+html #chat-launcher{background:#1A2028!important;border:1px solid #2F3843!important;color:#E8EBEF!important;box-shadow:0 10px 26px -10px rgba(0,0,0,.6)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;animation:none!important}
+html #chat-launcher::before,html #chat-launcher::after,.chat-ring{display:none!important}
+html #chat-launcher i{color:#E8EBEF!important;filter:none!important}
+html #chat-launcher .unread-dot{background:#03D9FB!important;border-color:#1A2028!important;animation:none!important}
+#tg-float{background:#1A2028!important;border:1px solid #2F3843!important;box-shadow:0 10px 26px -10px rgba(0,0,0,.6)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;animation:none!important}
+#tg-float i{color:#E8EBEF!important;filter:none!important}
