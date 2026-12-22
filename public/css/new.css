@@ -550,3 +550,7 @@ html #chat-launcher .chat-icon,html #chat-launcher svg,html #chat-launcher i{col
 .srow-ic{width:40px;height:40px;border-radius:12px;background:var(--paper);padding:7px;object-fit:contain}
 .rev-pause{width:auto!important;border-radius:999px!important;padding:0 18px;font:600 14px/1 var(--f-body)!important;margin-left:6px}
 @media(max-width:560px){.srow-ic{width:34px;height:34px;padding:6px}.srow{gap:4px 12px}}
+
+/* значки в чипах «Автоматизируем всё» */
+.allauto li{display:inline-flex;align-items:center;gap:10px;padding:9px 18px 9px 12px}
+.aa-ic{flex:0 0 auto;width:22px;height:22px;border-radius:6px;object-fit:cover}
