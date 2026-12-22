@@ -554,3 +554,18 @@ html #chat-launcher .chat-icon,html #chat-launcher svg,html #chat-launcher i{col
 /* значки в чипах «Автоматизируем всё» */
 .allauto li{display:inline-flex;align-items:center;gap:10px;padding:9px 18px 9px 12px}
 .aa-ic{flex:0 0 auto;width:22px;height:22px;border-radius:6px;object-fit:cover}
+
+/* факты: иконки и мягкая анимация */
+.facts li{display:flex;align-items:center;gap:14px;white-space:normal;opacity:0;transform:translateY(14px);animation:factIn .6s var(--ease) forwards;animation-delay:calc(.15s + var(--i,0)*.12s)}
+.f-ic{position:relative;flex:0 0 auto;width:44px;height:44px;border-radius:14px;background:var(--sage);color:var(--accent);display:grid;place-items:center}
+.f-ic::after{content:"";position:absolute;inset:0;border-radius:14px;border:2px solid var(--accent);opacity:0;animation:factPulse 3.2s ease-out infinite;animation-delay:calc(1s + var(--i,0)*.7s)}
+.f-ic svg{animation:factFloat 3.6s ease-in-out infinite;animation-delay:calc(var(--i,0)*.5s)}
+.f-t{font:800 clamp(15px,1.5vw,19px)/1.2 var(--f-head);letter-spacing:-.015em}
+@keyframes factIn{to{opacity:1;transform:none}}
+@keyframes factPulse{0%{opacity:.5;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.45)}}
+@keyframes factFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){.facts li{opacity:1;transform:none;animation:none}.f-ic::after,.f-ic svg{animation:none}}
+@media(max-width:1024px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts li{padding:16px 18px;border-right:1px solid var(--line)!important}}
+@media(max-width:560px){.facts{grid-template-columns:1fr 1fr;gap:10px}.facts li{flex-direction:column;align-items:flex-start;gap:10px;padding:16px;border:1px solid var(--line)!important;font-size:inherit}.f-t{font-size:16px}.f-ic{width:40px;height:40px}}
+.facts li,.facts li:first-child{padding:16px 16px 16px 16px!important}
+@media(min-width:1025px){.f-t{font-size:clamp(15px,1.3vw,18px)}.facts li{gap:12px}.f-ic{width:40px;height:40px}}
