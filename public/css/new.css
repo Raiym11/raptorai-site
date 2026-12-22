@@ -681,3 +681,4 @@ html #tg-float{background:none!important;border:0!important;padding:0!important;
 html #tg-float span{display:none!important}
 html #tg-float .tg-logo{width:56px;height:56px;display:block}
 html #chat-launcher{background:var(--ink-2)!important;border:1.5px solid #3A424C!important;color:#fff!important;box-shadow:0 8px 24px rgba(16,19,23,.3)!important}
+.pk-card li.all{font-weight:700;padding-bottom:12px;margin-bottom:2px;border-bottom:1px dashed var(--line)}
