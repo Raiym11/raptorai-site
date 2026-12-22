@@ -606,3 +606,30 @@ html #chat-launcher .chat-icon,html #chat-launcher svg,html #chat-launcher i{col
  #packages .pk-card{padding:32px 30px}
  #packages .pk-card .btn{padding:16px 22px;font-size:16px}
 }
+
+/* обложки кейсов */
+.cm{padding:0;display:block;overflow:hidden;background:var(--sage);border-radius:16px;line-height:0}
+.cm-svg{display:block;width:100%;height:auto}
+
+/* отзывы: непрерывная лента на всю ширину */
+#testimonials{overflow-x:clip}
+.revs-wrap{margin-bottom:28px}
+.revs{scroll-snap-type:none;margin-bottom:0;padding-bottom:6px;gap:16px;cursor:grab}
+.rev,.rev:nth-child(4),.rev:nth-child(5){flex:0 0 min(380px,84%);scroll-snap-align:none}
+@media(min-width:1025px){
+ #testimonials>.wrap{display:block}
+ #testimonials>.wrap>.sh{position:static;display:grid;grid-template-columns:72px minmax(0,1.15fr) minmax(0,1fr);gap:0 32px;align-items:end;margin:0 0 40px}
+ #testimonials>.wrap>.sh h2{font-size:clamp(34px,4.2vw,56px)}
+ #testimonials>.wrap>.sh p{margin-top:0;font-size:17px}
+ #testimonials .revs-wrap{width:100vw;margin-left:calc(50% - 50vw);padding:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+ #testimonials .revs{padding-left:max(24px,calc(50vw - 568px))}
+ #testimonials .rev{padding:28px}
+}
+
+/* контакт: текст и форма в одну линию, тёмный блок без белых краёв */
+#contact.s-ink{margin:0;border-radius:0;padding:72px 0}
+@media(min-width:1025px){
+ #contact>.wrap.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
+ #contact>.wrap.ct>*{grid-column:auto!important;grid-row:auto!important;position:static}
+ #contact .ct-info h2{font-size:clamp(34px,3.6vw,52px)}
+}
