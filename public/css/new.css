@@ -443,3 +443,69 @@ html #chat-launcher .chat-icon,html #chat-launcher svg,html #chat-launcher i{col
 @media(hover:hover){.srow:hover,.case:hover,.pk-card:hover{box-shadow:var(--shadow)}}
 @media(max-width:560px){.s-ink{margin:0 8px;border-radius:26px}}
 @media(max-width:560px){.chip.c1{display:none}}
+
+/* ===== компактная компоновка: заголовок слева, контент справа ===== */
+@media(min-width:1025px){
+ .s{padding:72px 0}
+ .s>.wrap:not(.ct){display:grid;grid-template-columns:300px minmax(0,1fr);column-gap:56px;align-items:start}
+ .s>.wrap>.sh{display:block;grid-column:1;grid-row:1/span 40;position:sticky;top:104px;margin:0}
+ .s>.wrap>:not(.sh){grid-column:2}
+ .sh-n{padding:0;margin-bottom:14px;font-size:15px}
+ .sh h2{font-size:clamp(26px,2.5vw,34px);line-height:1.12}
+ .sh p{font-size:15px;line-height:1.5;margin-top:14px}
+}
+@media(max-width:1024px){.s{padding:56px 0}.sh{display:block;margin-bottom:28px}.sh h2{font-size:clamp(28px,6vw,40px)}.sh p{margin-top:12px;font-size:16px}}
+.s-ink{padding:56px 0}
+.s-ink>.wrap>.sh h2{color:var(--paper)}
+/* боли: карточки 2x2 */
+.pain{border-top:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pain li{display:flex;flex-direction:column;gap:8px;padding:22px;background:var(--ink-2);border:1px solid var(--line-dk);border-radius:20px}
+.pain li b,.pain li span{grid-column:auto}
+.pain b{font-size:19px}
+.pain-cta{margin-top:24px}
+/* услуги */
+.svc{grid-template-columns:1fr;gap:12px}
+.svc-feat{padding:30px;border-radius:24px}
+.svc-feat b{font-size:clamp(24px,2.4vw,30px)}
+.svc-pr{font-size:clamp(28px,3vw,38px);padding-top:4px}
+.svc-list{border-top:0;display:grid;gap:8px}
+.srow{padding:18px 22px;background:#fff;border:1px solid var(--line);border-radius:18px}
+.srow:hover{padding-left:22px;background:#fff}
+.srow-n b{font-size:18px}.srow-n span{font-size:14.5px}
+.srow-p{font-size:18px}
+.turnkey{grid-template-columns:1fr;gap:18px;padding:28px;border:1px solid var(--line);background:var(--sage)}
+.turnkey .tk-li{columns:2;column-gap:28px}
+.allauto{margin-top:32px}
+.allauto li{background:#fff;border:1px solid var(--line);font-size:14.5px}
+/* кейсы с мини-макетами */
+.cases{gap:14px}
+.case{padding:22px;gap:12px}
+.cm{background:var(--sage);border-radius:16px;padding:14px;display:grid;gap:7px;margin-bottom:4px}
+.cm .b{display:block;width:72%;padding:9px 11px;border-radius:12px;background:#fff;font-style:normal}
+.cm .b.out{justify-self:end;background:var(--accent)}
+.cm .b.s{width:46%}
+.cm u{display:block;height:6px;border-radius:3px;background:var(--line);margin:3px 0;text-decoration:none}
+.cm .b.out u{background:rgba(255,255,255,.65)}
+.cm .b u:last-child{width:70%}
+.case-n{display:none}
+.case h3{font-size:20px}.case p{font-size:15px}
+/* шаги */
+.steps{border-top:0;gap:10px}
+.steps li,.steps li:first-child{padding:18px;border:1px solid var(--line);border-radius:18px;background:#fff}
+.steps li:last-child{border-right:1px solid var(--line)}
+.steps b{font-size:19px}
+/* остальное */
+.rev{padding:22px}
+.faq details{border-radius:16px}
+.facts li{padding:18px 22px;font-size:clamp(15px,1.5vw,19px)}
+.facts{margin-top:20px}
+@media(max-width:560px){.pain{grid-template-columns:1fr}.turnkey .tk-li{columns:1}.steps{grid-template-columns:1fr 1fr}}
+@media(min-width:1025px){
+ .pk-card{padding:22px 20px}
+ .pk-card .btn{padding:12px 14px;font-size:14.5px;min-height:48px}
+ .steps li b:first-child{font-size:inherit}
+ .steps li>*:first-child{font-size:clamp(28px,2.4vw,34px)!important;line-height:1}
+ .steps li p{font-size:14.5px}
+}
+.pain li:last-child:nth-child(odd){grid-column:1/-1}
+.case:nth-child(2) .cm .b.in{width:58%}.case:nth-child(3) .cm .b.out{width:60%}.case:nth-child(4) .cm .b.s{width:62%}
