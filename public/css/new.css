@@ -337,6 +337,45 @@ html .chat-send-btn{background:var(--paper)!important;color:var(--ink)!important
 html .chat-ring,html #chat-launcher::before{display:none!important;animation:none!important}
 html #chat-launcher .chat-icon,html #chat-launcher svg,html #chat-launcher i{color:#fff!important;fill:currentColor}
 
+
+/* визуальная версия: плашка-меню, hero-панель с телефоном, мягкие карточки */
+:root{--sage:#E2EAE3;--shadow:0 18px 40px -18px rgba(16,19,23,.28)}
+.nav{background:transparent;border:0;top:12px;padding:0 12px;position:sticky}
+.nav-in{background:var(--ink);border-radius:999px;height:64px;padding:0 10px 0 26px;box-shadow:var(--shadow)}
+.nav-cta{border-radius:999px;padding:14px 22px}
+.btn{border-radius:999px}
+.hero{padding:28px 0 56px}
+.hero-panel{background:var(--sage);border-radius:36px;padding:56px 56px 48px;overflow:hidden}
+.hero-grid{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:32px}
+.hero-chip{display:inline-block;background:#fff;color:var(--accent);padding:8px 16px;border-radius:999px;font-size:15px}
+.hero-vis{position:relative;min-height:560px;display:flex;justify-content:center;align-items:center}
+.phone{position:relative;width:290px;height:560px;background:var(--ink);border-radius:46px;padding:12px;box-shadow:0 40px 60px -30px rgba(16,19,23,.5);display:flex;flex-direction:column}
+.phone>*{position:relative}
+.ph-notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:84px;height:22px;background:var(--ink);border-radius:0 0 14px 14px;z-index:2}
+.phone::after{content:"";position:absolute;inset:12px;border-radius:34px;background:var(--paper);z-index:0}
+.ph-top,.ph-chat,.ph-in{z-index:1;margin-left:12px;margin-right:12px}
+.ph-top{display:flex;gap:10px;align-items:center;margin-top:38px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.ph-top i{width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font:800 16px/34px var(--f-head);text-align:center;font-style:normal}
+.ph-top b{display:block;font:700 14px/1.2 var(--f-head);color:var(--ink)}.ph-top small{font-size:12px;color:var(--accent)}
+.ph-chat{flex:1;display:flex;flex-direction:column;gap:8px;padding:14px 0;overflow:hidden}
+.ph-chat .m{font-size:12.5px;line-height:1.35;padding:9px 12px;border-radius:16px;max-width:82%;margin:0}
+.ph-chat .m.in{background:var(--paper-2);color:var(--ink);align-self:flex-start;border-bottom-left-radius:4px}
+.ph-chat .m.out{background:var(--accent);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.ph-in{margin-bottom:14px;border:1px solid var(--line);border-radius:999px;padding:10px 14px;font-size:12.5px;color:var(--muted);background:#fff}
+.chip{position:absolute;background:#fff;border-radius:18px;padding:14px 18px;box-shadow:var(--shadow);display:grid;gap:3px;z-index:3}
+.chip b{font:800 20px/1.1 var(--f-head);color:var(--ink)}.chip span{font-size:13px;color:var(--muted)}
+.chip.c1{top:60px;left:-64px}.chip.c2{top:300px;right:-56px}.chip.c3{bottom:60px;left:-40px}
+.facts{margin-top:28px;border-top:0;gap:14px;background:none}
+.facts li:first-child{padding-left:24px}.facts li{background:#fff;border:1px solid var(--line)!important;border-radius:20px;padding:22px 24px}
+@media(max-width:1024px){.hero-panel{padding:36px 28px}.hero-vis{min-height:520px}}
+@media(max-width:560px){
+ .nav{padding:0 8px}.nav-in{height:56px;padding:0 6px 0 18px}
+ .hero-panel{border-radius:26px;padding:28px 18px 20px}
+ .hero-vis{min-height:480px;margin-top:12px}.phone{width:250px;height:480px}
+ .chip{padding:10px 14px}.chip b{font-size:17px}.chip.c1{top:20px;left:-8px}.chip.c2{top:250px;right:-8px}.chip.c3{bottom:40px;left:-8px}
+ .facts li{border-top:1px solid var(--line)!important;padding:16px 18px}
+}
+
 /* адаптив */
 @media (max-width:1024px){
   :root{--gut:24px}
@@ -396,3 +435,11 @@ html #chat-launcher .chat-icon,html #chat-launcher svg,html #chat-launcher i{col
   .ft-links{flex-direction:column;gap:0}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* тёмные секции - скруглённые панели, как hero */
+.s-ink{margin:0 12px;border-radius:36px}
+.srow,.svc-feat,.turnkey,.pk-card,.case,.rev,.co,.gs,.smeta,.ct-info{border-radius:24px}
+.svc-feat,.srow{transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+@media(hover:hover){.srow:hover,.case:hover,.pk-card:hover{box-shadow:var(--shadow)}}
+@media(max-width:560px){.s-ink{margin:0 8px;border-radius:26px}}
+@media(max-width:560px){.chip.c1{display:none}}
