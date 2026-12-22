@@ -569,3 +569,19 @@ html #chat-launcher .chat-icon,html #chat-launcher svg,html #chat-launcher i{col
 @media(max-width:560px){.facts{grid-template-columns:1fr 1fr;gap:10px}.facts li{flex-direction:column;align-items:flex-start;gap:10px;padding:16px;border:1px solid var(--line)!important;font-size:inherit}.f-t{font-size:16px}.f-ic{width:40px;height:40px}}
 .facts li,.facts li:first-child{padding:16px 16px 16px 16px!important}
 @media(min-width:1025px){.f-t{font-size:clamp(15px,1.3vw,18px)}.facts li{gap:12px}.f-ic{width:40px;height:40px}}
+
+/* цифры: прокрутка разрядов */
+.stats-band{padding:8px 0 40px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border:1px solid var(--line);border-radius:28px;overflow:hidden}
+.stat-item{padding:30px 26px 28px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.stat-item:last-child{border-right:0}
+.stat-num{display:flex;align-items:flex-start;font:800 clamp(38px,4.4vw,60px)/1.1 var(--f-head);letter-spacing:-.035em;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.stat-num .dg{display:inline-block;height:1.1em;overflow:hidden;vertical-align:top}
+.stat-num .dgi{display:block;transition:transform 1.5s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.stat-num .dgi i{display:block;height:1.1em;line-height:1.1em;font-style:normal;text-align:center}
+.stat-num .sx{display:inline-block;line-height:1.1em;color:var(--accent)}
+.stat-num .sx.u{font-size:.42em;align-self:flex-end;line-height:1.5;margin-left:.08em;color:var(--muted);font-weight:700}
+.stat-label{font-size:15px;line-height:1.4;color:var(--muted);max-width:20ch;opacity:0;transform:translateY(8px);transition:opacity .7s ease .3s,transform .7s var(--ease) .3s}
+.stats.go .stat-label{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.stat-label{opacity:1;transform:none;transition:none}}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr;border-radius:22px}.stat-item{padding:22px 18px}.stat-item:nth-child(2){border-right:0}.stat-item:nth-child(n+3){border-top:1px solid var(--line)}.stat-num{font-size:clamp(34px,10vw,44px)}}
