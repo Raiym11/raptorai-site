@@ -633,3 +633,40 @@ html #chat-launcher .chat-icon,html #chat-launcher svg,html #chat-launcher i{col
  #contact>.wrap.ct>*{grid-column:auto!important;grid-row:auto!important;position:static}
  #contact .ct-info h2{font-size:clamp(34px,3.6vw,52px)}
 }
+
+/* тире перед именем в отзывах */
+.rev figcaption b::before{content:"— ";font-weight:600;color:var(--muted)}
+
+/* заголовки секций: номер сверху, заголовок и подпись ровно по сетке */
+@media(min-width:1025px){
+ #packages>.wrap>.sh,#testimonials>.wrap>.sh{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px 48px;align-items:end}
+ #packages>.wrap>.sh .sh-n,#testimonials>.wrap>.sh .sh-n{grid-column:1/-1;padding-top:0}
+}
+
+/* hero на всю ширину */
+.hero{padding:0 0 48px;margin-top:-104px;overflow-x:clip}
+.hero>.wrap{max-width:none;padding:0}
+.hero-panel{border-radius:0 0 40px 40px;padding:152px max(24px,calc(50vw - 568px)) 56px}
+@media(max-width:1024px){.hero{margin-top:-84px}.hero-panel{padding-top:112px;padding-left:20px;padding-right:20px}}
+@media(max-width:560px){.hero-panel{border-radius:0 0 28px 28px;padding:104px 18px 24px}}
+.hero+*{margin-top:0}
+.facts{width:min(1136px,calc(100% - 48px));margin-inline:auto}
+.hero-price a{display:inline-flex;align-items:center;gap:7px}
+.hero-tg-ic{color:var(--accent);flex:0 0 auto}
+
+/* факты: плоская строка без плиток и «пульса» */
+.facts{gap:0!important;border-top:2px solid var(--ink)!important;margin-top:28px}
+.facts li{background:none!important;border:0!important;border-right:1px solid var(--line)!important;border-radius:0!important;padding:20px 22px!important;box-shadow:none!important}
+.facts li:last-child{border-right:0!important}
+.facts li:first-child{padding-left:0!important}
+.f-ic{width:auto;height:auto;border-radius:0;background:none}
+.f-ic::after{display:none}.f-ic svg{animation:none;width:26px;height:26px}
+@media(max-width:1024px){.facts li:nth-child(2){border-right:0!important}.facts li:nth-child(n+3){border-top:1px solid var(--line)!important}.facts li:nth-child(odd){padding-left:0!important}}
+@media(max-width:560px){.facts li{padding:14px 10px!important}.facts li:nth-child(odd){padding-left:0!important}}
+
+/* плавающие кнопки: новые иконки */
+html #tg-float{background:#fff!important;border:1px solid var(--line)!important;color:var(--accent)!important;box-shadow:0 8px 24px rgba(16,19,23,.16)!important}
+html #tg-float span{color:var(--ink)!important}
+html #tg-float svg,html #chat-launcher svg{fill:none!important;stroke:currentColor!important;filter:none!important;width:28px;height:28px}
+html #tg-float i,html #chat-launcher i{display:none}
+html #chat-launcher{background:var(--accent)!important;border:0!important;color:#fff!important;box-shadow:0 8px 24px rgba(14,111,100,.35)!important}

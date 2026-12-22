@@ -103,7 +103,7 @@ async function submitForm() {
   }
   const name = document.getElementById('f-name').value.trim().slice(0, 100);
   const contact = document.getElementById('f-contact').value.trim().slice(0, 200);
-  const userTask = document.getElementById('f-task').value.trim().slice(0, 3000);
+  const userTask = ((document.getElementById('f-task')||{}).value||'').trim().slice(0, 3000);
   const qz = (window.__quiz && window.__quiz.get()) || {};
   const hot = !!qz.hot;
   const lines = [];
@@ -120,7 +120,7 @@ async function submitForm() {
     return;
   }
   if (!name || !contact) {
-    formFail(!name && !contact ? 'Укажите имя и как с вами связаться.' : (!name ? 'Подскажите, как вас зовут.' : 'Оставьте Телеграм, телефон или почту, чтобы мы могли ответить.'), [!name ? 'f-name' : null, !contact ? 'f-contact' : null].filter(Boolean));
+    formFail(!name && !contact ? 'Укажите имя и как с вами связаться.' : (!name ? 'Подскажите, как вас зовут.' : 'Оставьте Телеграм или телефон, чтобы мы могли ответить.'), [!name ? 'f-name' : null, !contact ? 'f-contact' : null].filter(Boolean));
     return;
   }
   // Определяем тип контакта, чтобы заявка попала в нужное поле
