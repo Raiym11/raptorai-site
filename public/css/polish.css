@@ -1,0 +1,42 @@
+/* Polish: правила из Apple HIG, better-ui, Emil Kowalski, design-review */
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1)}
+
+/* Типографика: баланс заголовков, аккуратные хвосты, табличные цифры, мера строки */
+h1,h2,h3,.section-title,.hx2 h1{text-wrap:balance;letter-spacing:-.02em}
+p,li,.section-sub,.hx2-sub{text-wrap:pretty}
+.section-sub,.pk-after,.smeta-sub,.hx2-sub{max-width:62ch;margin-left:auto;margin-right:auto}
+details p,.faq-a,.faq-a p,.faq-answer p{max-width:68ch}
+.price,[class*="price"],.gs-num,.stat-num,[class*="count"],[class*="calc"] output,.pc-stat strong{font-variant-numeric:tabular-nums}
+.section-label,.pk-badge,.premium-tag,.tag,.bt-h{letter-spacing:.06em;text-transform:uppercase}
+
+/* Минимальный размер текста 12px (на телефоне читаемость) */
+.bt-h,.premium-tag,.tag,.pk-badge,.pw-chip,.gs-unit,.author-company,.calc-lbl,.quiz-count span,.bt-note{font-size:max(12px,1em)!important}
+.hx2-phone .pc small{font-size:12.5px!important}
+.bt-h,.premium-tag,.tag{font-size:12px!important}
+
+/* Зоны нажатия не меньше 44px на телефоне */
+@media (max-width:900px){
+ .nav-hamburger{min-width:44px;min-height:44px}
+ .hx2-b2,.hx2-tg{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding-left:8px;padding-right:8px}
+ .quiz-back,.quiz-opts button{min-height:48px}
+ button[class*="copy"],#cookie-banner button,.cookie button,[class*="cookie"] button{min-height:44px}
+ summary{min-height:48px}
+}
+
+/* Состояния: фокус, нажатие, плавность */
+:is(a,button,summary,input,select,textarea,[role=button]):focus-visible{outline:2px solid #03D9FB!important;outline-offset:3px!important;border-radius:8px}
+:is(a,button,summary,[class*="card"],[class*="btn"],.quiz-opts button){transition-property:color,background-color,border-color,box-shadow,transform,opacity!important;transition-duration:.2s!important;transition-timing-function:var(--ease-out)!important}
+:is(.btn-primary,.hx2-b1,.hx2-b2,.svc-btn,.cl-btn,.nav-cta,#form-submit-btn,.quiz-opts button,.pk-card .btn-primary):active{transform:scale(.97)}
+@media (hover:none){:is(a,button,[class*="card"]):hover{transform:none}}
+
+/* Hero: мягкое появление диалога (редкий показ, можно позволить) */
+@media (prefers-reduced-motion:no-preference){
+ .hx2-phone .cb,.hx2-phone .pc{opacity:0;transform:translateY(10px);animation:phIn .5s var(--ease-out) forwards}
+ .hx2-phone .cb:nth-child(1){animation-delay:.35s}.hx2-phone .cb:nth-child(2){animation-delay:.75s}
+ .hx2-phone .cb:nth-child(3){animation-delay:1.2s}.hx2-phone .cb:nth-child(4){animation-delay:1.6s}
+ .hx2-phone .pc-lead{animation-delay:2s}.hx2-phone .pc-stat{animation-delay:2.3s}
+}
+@keyframes phIn{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.hx2-phone .ph{height:auto!important;min-height:520px!important;aspect-ratio:auto!important}
+@media (max-width:900px){.hx2-phone .ph{min-height:0!important}}
