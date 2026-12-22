@@ -7,7 +7,8 @@ p,li,.section-sub,.hx2-sub{text-wrap:pretty}
 .section-sub,.pk-after,.smeta-sub,.hx2-sub{max-width:62ch;margin-left:auto;margin-right:auto}
 details p,.faq-a,.faq-a p,.faq-answer p{max-width:68ch}
 .price,[class*="price"],.gs-num,.stat-num,[class*="count"],[class*="calc"] output,.pc-stat strong{font-variant-numeric:tabular-nums}
-.section-label,.pk-badge,.premium-tag,.tag,.bt-h{letter-spacing:.06em;text-transform:uppercase}
+.section-label,.pk-badge,.premium-tag,.tag,.bt-h{letter-spacing:0!important;text-transform:none!important}
+.hx2-phone .pc-lead .dot{display:none!important}
 
 /* Минимальный размер текста 12px (на телефоне читаемость) */
 .bt-h,.premium-tag,.tag,.pk-badge,.pw-chip,.gs-unit,.author-company,.calc-lbl,.quiz-count span,.bt-note{font-size:max(12px,1em)!important}
