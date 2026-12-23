@@ -756,3 +756,5 @@ html body .mobile-nav-panel li:last-child a:not(.nav-cta){border-bottom:0}
 html body .mobile-nav-panel a.nav-cta{border-radius:999px;margin-top:12px}
 @media(max-width:560px){html body .mobile-nav-panel{top:80px;left:8px;right:8px;border-radius:26px;padding:4px 20px 18px;max-height:calc(100vh - 92px)}
 html body .mobile-nav-panel a{font-size:19px;padding:15px 0}}
+html body .pk-card li .lg-link{color:var(--ink)!important;font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;text-decoration-color:var(--accent-dk,var(--accent))}
+html body .pk-card li .lg-link:hover{text-decoration-color:var(--ink)}
