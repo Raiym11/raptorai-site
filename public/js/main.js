@@ -312,7 +312,7 @@ function applyNewYearTheme() {
   document.querySelectorAll('img[src="assets/logo.png"]').forEach(img => {
     img.src = 'assets/logo-newyear.png';
   });
-  document.getElementById('seasonal-style').textContent = `
+  (document.getElementById('seasonal-style') || {}).textContent = `
     :root {
       --bg: #060C14;
       --bg2: #081018;
@@ -358,6 +358,7 @@ function applyNewYearTheme() {
 
   // Continuous falling snow across the whole site
   const overlay = document.getElementById('seasonal-overlay');
+  if (!overlay) return;
   overlay.innerHTML = '';
   const flakes = ['❄', '❅', '❆'];
   const count = window.innerWidth < 768 ? 35 : 60;
