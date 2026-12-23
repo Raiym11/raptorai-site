@@ -703,3 +703,14 @@ html body .case .cm{border:2px solid var(--ink)!important;box-shadow:0 10px 24px
 .pk-sup-ic{width:32px;height:32px;border-radius:9px;flex:0 0 auto}
 .case-more{align-self:flex-start;margin-top:auto}
 .rev-pause,.rev-nav{display:none!important}
+
+/* Raptor Guard: иконка и текст на одной строке */
+html body .pk-sup .pk-sup-h{flex-wrap:nowrap;align-items:center;min-width:0}
+@media(max-width:700px){
+html body .pk-sup .pk-sup-l{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;gap:4px;width:100%}
+html body .pk-sup .pk-sup-h{font-size:15px;line-height:1.25;gap:10px}
+html body .pk-sup .pk-sup-h .pk-sup-ic{width:30px;height:30px}
+html body .pk-sup .pk-sup-p{padding-left:40px;margin:0}
+}
+html body .pk-sup .pk-sup-p{display:block}
+html body .pk-sup .pk-sup-p a{color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important}
