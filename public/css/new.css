@@ -694,3 +694,6 @@ html body #chat-launcher svg{width:29px!important;height:29px!important}
 html body #tg-float{width:58px!important;min-width:58px!important;height:58px!important;right:18px!important;bottom:92px!important;padding:0!important;border-radius:50%!important}
 html body #tg-float .tg-logo{width:58px!important;height:58px!important}
 }
+
+/* обложки кейсов: тёмная обводка и мягкая тень */
+html body .case .cm{border:2px solid var(--ink)!important;box-shadow:0 10px 24px rgba(16,19,23,.16)!important;box-sizing:border-box}
