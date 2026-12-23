@@ -682,3 +682,15 @@ html #tg-float span{display:none!important}
 html #tg-float .tg-logo{width:56px;height:56px;display:block}
 html #chat-launcher{background:var(--ink-2)!important;border:1.5px solid #3A424C!important;color:#fff!important;box-shadow:0 8px 24px rgba(16,19,23,.3)!important}
 .pk-card li.all{font-weight:700;padding-bottom:12px;margin-bottom:2px;border-bottom:1px dashed var(--line)}
+
+/* плавающие кнопки: крупнее, ровные круги, одна ось */
+html body #chat-launcher{width:68px!important;height:68px!important;right:24px!important;bottom:24px!important}
+html body #chat-launcher svg{width:32px!important;height:32px!important}
+html body #tg-float{width:64px!important;min-width:64px!important;height:64px!important;right:26px!important;bottom:106px!important;padding:0!important;border-radius:50%!important}
+html body #tg-float .tg-logo{width:64px!important;height:64px!important;object-fit:contain}
+@media(max-width:600px){
+html body #chat-launcher{width:62px!important;height:62px!important;right:16px!important;bottom:16px!important}
+html body #chat-launcher svg{width:29px!important;height:29px!important}
+html body #tg-float{width:58px!important;min-width:58px!important;height:58px!important;right:18px!important;bottom:92px!important;padding:0!important;border-radius:50%!important}
+html body #tg-float .tg-logo{width:58px!important;height:58px!important}
+}
