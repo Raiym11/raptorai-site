@@ -749,3 +749,10 @@ html body .ft .ft-col:nth-of-type(3){grid-column:auto}
 }
 html body .ft .ft-brand{--lh:88px}
 @media(max-width:820px){html body .ft .ft-brand{--lh:96px}}
+/* Мобильное меню: отдельная скруглённая карточка под плашкой */
+html body .mobile-nav-panel{top:84px;left:12px;right:12px;border:1px solid var(--line-dk);border-radius:28px;padding:6px 22px 20px;box-shadow:0 18px 40px rgba(0,0,0,.35);max-height:calc(100vh - 100px);overflow-y:auto;overflow-x:hidden;background:var(--ink)}
+html body .mobile-nav-panel ul{padding:0;margin:0;list-style:none}
+html body .mobile-nav-panel li:last-child a:not(.nav-cta){border-bottom:0}
+html body .mobile-nav-panel a.nav-cta{border-radius:999px;margin-top:12px}
+@media(max-width:560px){html body .mobile-nav-panel{top:80px;left:8px;right:8px;border-radius:26px;padding:4px 20px 18px;max-height:calc(100vh - 92px)}
+html body .mobile-nav-panel a{font-size:19px;padding:15px 0}}
