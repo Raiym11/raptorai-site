@@ -732,3 +732,8 @@ html body .ft .ft-brand{grid-column:1/-1}
 html body .ft .ft-col:nth-of-type(3){grid-column:1/-1}
 html body .ft .ft-col a{padding:8px 0}
 }
+html body .ft .ft-brand{--lh:60px;gap:14px}
+html body .ft .ft-brand img{height:var(--lh);margin-left:calc(var(--lh) * -0.62)}
+html body .ft .ft-mail{color:#fff;font-weight:700;font-size:17px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35);padding:2px 0}
+html body .ft .ft-mail:hover{border-bottom-color:#fff}
+@media(max-width:820px){html body .ft .ft-brand{--lh:64px}}
