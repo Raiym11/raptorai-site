@@ -737,3 +737,15 @@ html body .ft .ft-brand img{height:var(--lh);margin-left:calc(var(--lh) * -0.62)
 html body .ft .ft-mail{color:#fff;font-weight:700;font-size:17px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35);padding:2px 0}
 html body .ft .ft-mail:hover{border-bottom-color:#fff}
 @media(max-width:820px){html body .ft .ft-brand{--lh:64px}}
+/* Подвал v3: логотип сверху, 4 колонки ссылок */
+html body .ft .ft-in{grid-template-columns:1.1fr 1fr 1fr 1.2fr 1.1fr}
+html body .ft .ft-brand{grid-column:auto}
+html body .ft .ft-brand img{width:auto;max-width:none}
+html body .ft .ft-mail,html body .ft .ft-tg{all:unset}
+@media(max-width:820px){
+html body .ft .ft-in{grid-template-columns:1fr 1fr;gap:30px 24px}
+html body .ft .ft-brand{grid-column:1/-1}
+html body .ft .ft-col:nth-of-type(3){grid-column:auto}
+}
+html body .ft .ft-brand{--lh:88px}
+@media(max-width:820px){html body .ft .ft-brand{--lh:96px}}
