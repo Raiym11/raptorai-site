@@ -171,3 +171,9 @@ html.lite #chat-panel::before,html.lite #chat-panel::after,html.fx-off #chat-pan
 .tw-chat{position:absolute;right:10px;bottom:10px;width:250px;border-radius:16px;background:#fff;box-shadow:0 18px 40px -14px rgba(0,40,80,.45);overflow:hidden;opacity:0;transform:translateY(16px) scale(.96);transform-origin:bottom right;transition:all .45s cubic-bezier(.2,.8,.2,1.15)}
 .tw.s1 .tw-chat,.tw.s2 .tw-chat,.tw.s3 .tw-chat,.tw.s4 .tw-chat{opacity:1;transform:none}
 @media(max-width:600px){.tw-chat{width:auto;left:10px}}
+/* Телефон: без приближения при вводе, окно чата под клавиатуру */
+@media(max-width:600px){
+html .chat-input-row textarea,html #chat-gate input{font-size:16px!important}
+html #chat-panel{width:calc(100vw - 16px);right:8px;left:8px;max-width:none}
+body:has(#chat-panel.open) #chat-launcher{opacity:0;pointer-events:none}
+}

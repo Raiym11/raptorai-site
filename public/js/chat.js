@@ -369,3 +369,25 @@ else { const lg = document.getElementById('chat-legal'); if (lg) lg.style.displa
   window.addEventListener('resize', hide);
   body.addEventListener('scroll', hide);
 })();
+
+/* Мобильный чат: окно держится в видимой области, когда открыта клавиатура */
+(function () {
+  var vv = window.visualViewport;
+  if (!vv) return;
+  function fit() {
+    var p = document.getElementById('chat-panel');
+    if (!p) return;
+    if (window.innerWidth > 600 || !p.classList.contains('open')) {
+      p.style.top = ''; p.style.bottom = ''; p.style.height = ''; p.style.maxHeight = '';
+      return;
+    }
+    p.style.top = (vv.offsetTop + 8) + 'px';
+    p.style.bottom = 'auto';
+    p.style.height = (vv.height - 16) + 'px';
+    p.style.maxHeight = 'none';
+  }
+  vv.addEventListener('resize', fit);
+  vv.addEventListener('scroll', fit);
+  document.addEventListener('focusin', function () { setTimeout(fit, 50); setTimeout(fit, 350); });
+  document.addEventListener('click', function () { setTimeout(fit, 60); });
+})();
