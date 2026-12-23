@@ -697,3 +697,9 @@ html body #tg-float .tg-logo{width:58px!important;height:58px!important}
 
 /* обложки кейсов: тёмная обводка и мягкая тень */
 html body .case .cm{border:2px solid var(--ink)!important;box-shadow:0 10px 24px rgba(16,19,23,.16)!important;box-sizing:border-box}
+
+/* логотип у Raptor Guard, кнопка Подробнее в кейсах */
+.pk-sup-h{display:flex;align-items:center;gap:12px}
+.pk-sup-ic{width:32px;height:32px;border-radius:9px;flex:0 0 auto}
+.case-more{align-self:flex-start;margin-top:auto}
+.rev-pause,.rev-nav{display:none!important}
