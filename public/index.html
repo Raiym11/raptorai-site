@@ -151,7 +151,7 @@ try { if (localStorage.getItem('cookie_consent') === 'yes') { window.loadMetrika
 </div></section>
 <section class="s" id="testimonials"><div class="wrap">
 <header class="sh"><div class="sh-n">07</div><h2>Что говорят клиенты</h2><p>Настоящие отзывы клиентов, с которыми мы работали. Всего у нас 41 положительный отзыв.</p></header>
-<div class="revs-wrap"><div class="revs" id="revs" tabindex="0" aria-label="Отзывы клиентов"><figure class="rev"><blockquote>«Была задача создать ИИ портал для работы на маркетплейсах, пока что начали с ОЗОН. Разбили задачу на части, команда RaptorAI сделала все оперативно и четко. Коммуникацией, сроками и качеством доволен, рекомендую!»</blockquote><figcaption><b>Артем К.</b><span>ИИ-портал для маркетплейсов (Ozon)</span></figcaption></figure><figure class="rev"><blockquote>«Спасибо за работу! Задача была непростая, но выполнена отлично, и все правки были сделаны очень оперативно. Спасибо, RaptorAI!»</blockquote><figcaption><b>Артем М.</b><span>ИИ-агент для AmoCRM</span></figcaption></figure><figure class="rev"><blockquote>«Отличная работа! Команда RaptorAI терпеливо выслушала наши дополнительные пожелания (в том числе те, которые не попали в ТЗ) и сделала работу в срок и без доплаты. Рекомендую!»</blockquote><figcaption><b>Алексей В.</b><span>Автоматизация бизнеса с помощью Claude</span></figcaption></figure><figure class="rev"><blockquote>«Очень помогли с технической настройкой ИИ-агента Claude. Самая сложная часть для меня всегда разобраться с техническими моментами. Все сделали оперативно, плюс дали инструкцию, как пользоваться. ИИ-агент работает. Спасибо!»</blockquote><figcaption><b>Елена А.</b><span>Настройка Claude</span></figcaption></figure><figure class="rev"><blockquote>«Задача была очень сложной, но справились на отлично! Результатом доволен, ИИ-агент экономит кучу времени.»</blockquote><figcaption><b>Константин И.</b><span>ИИ-агент для бизнеса</span></figcaption></figure></div>
+<div class="revs-wrap"><div class="revs" id="revs" tabindex="0" aria-label="Отзывы клиентов"><figure class="rev"><blockquote>«Была задача создать ИИ портал для работы на маркетплейсах, пока что начали с ОЗОН. Разбили задачу на части, команда RaptorAI сделала все оперативно и четко. Коммуникацией, сроками и качеством доволен, рекомендую!»</blockquote><figcaption><b>Артем К.</b><span>ИИ-портал для маркетплейсов (Ozon)</span></figcaption></figure><figure class="rev"><blockquote>«Спасибо за работу! Задача была непростая, но выполнена отлично, и все правки были сделаны очень оперативно. Спасибо, RaptorAI!»</blockquote><figcaption><b>Артем М.</b><span>ИИ-агент для AmoCRM</span></figcaption></figure><figure class="rev"><blockquote>«Отличная работа! Команда RaptorAI терпеливо выслушала наши дополнительные пожелания (в том числе те, которые не попали в ТЗ) и сделала работу в срок и без доплаты. Рекомендую!»</blockquote><figcaption><b>Алексей В.</b><span>Автоматизация бизнеса с помощью Claude</span></figcaption></figure><figure class="rev"><blockquote>«Очень помогли с технической настройкой ИИ-агента Claude. Самая сложная часть для меня всегда разобраться с техническими моментами. Все сделали оперативно, плюс дали инструкцию, как пользоваться. ИИ-агент работает. Спасибо!»</blockquote><figcaption><b>Елена А.</b><span>Настройка Claude</span></figcaption></figure><figure class="rev"><blockquote>«Задача была очень сложной, но справились на отлично! Результатом доволен, ИИ-агент экономит кучу времени.»</blockquote><figcaption><b>Константин И.</b><span>ИИ-агент для бизнеса</span></figcaption></figure></div><div class="rev-nav"><button class="rev-pause" id="rev-pause" type="button" aria-pressed="false">Пауза</button></div>
 </div>
 <a href="#contact" class="btn btn-ink">Получить расчёт за 1 минуту</a>
 </div></section>
@@ -282,8 +282,7 @@ if(rm){nums.forEach(function(el){[].forEach.call(el.querySelectorAll('.dgi'),fun
 else if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();go();}},{threshold:.5});o.observe(st);}else go();})();
 (function(){var r=document.getElementById('revs');if(!r)return;
 [].slice.call(r.children).forEach(function(c){var k=c.cloneNode(true);k.setAttribute('aria-hidden','true');r.appendChild(k);});
-if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-var pos=0,last=0,hold=false,vis=true,speed=38,tm=null;
+var pos=0,last=0,hold=false,vis=true,speed=44,tm=null,paused=false;
 function sync(){pos=r.scrollLeft;}
 function on(){hold=true;clearTimeout(tm);} function off(d){clearTimeout(tm);tm=setTimeout(function(){sync();hold=false;},d||0);}
 r.addEventListener('mouseenter',on);r.addEventListener('mouseleave',function(){off(0)});
@@ -291,9 +290,10 @@ r.addEventListener('focusin',on);r.addEventListener('focusout',function(){off(0)
 r.addEventListener('touchstart',on,{passive:true});r.addEventListener('touchend',function(){off(2500)},{passive:true});
 if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting},{threshold:0.1}).observe(r);
 function tick(t){var dt=Math.min(t-last,64)/1000;last=t;
- if(!hold&&vis&&!document.hidden){var p=(r.scrollWidth+16)/2;pos+=speed*dt;if(pos>=p)pos-=p;r.scrollLeft=pos;}
+ if(!hold&&!paused&&vis&&!document.hidden){var p=(r.scrollWidth+16)/2;pos+=speed*dt;if(pos>=p)pos-=p;r.scrollLeft=pos;}
  requestAnimationFrame(tick);}
 requestAnimationFrame(function(t){last=t;tick(t)});
+var pb=document.getElementById('rev-pause');if(pb)pb.addEventListener('click',function(){paused=!paused;sync();pb.textContent=paused?'Включить':'Пауза';pb.setAttribute('aria-pressed',paused?'true':'false');});
 })();
 (function(){
 var n=document.getElementById('cookie-note'); if(n){
