@@ -672,9 +672,9 @@ html #tg-float i,html #chat-launcher i{display:none}
 html #chat-launcher{background:var(--accent)!important;border:0!important;color:#fff!important;box-shadow:0 8px 24px rgba(14,111,100,.35)!important}
 
 /* логотипы в пунктах пакетов */
-.pk-card li.lg{padding-left:32px}
-.pk-card li.lg::before{display:none}
-.pk-card li.lg img{position:absolute;left:0;top:.05em;width:22px;height:22px;border-radius:6px}
+.pk-card li.lg{padding-left:54px}
+.pk-card li.lg::before{display:block}
+.pk-card li.lg img{position:absolute;left:22px;top:.05em;width:22px;height:22px;border-radius:6px}
 
 /* кнопки: настоящий логотип Телеграма и обычный чат без зелёного */
 html #tg-float{background:none!important;border:0!important;padding:0!important;width:56px;min-width:56px;box-shadow:0 8px 22px rgba(16,19,23,.28)!important;border-radius:50%!important;overflow:hidden}
