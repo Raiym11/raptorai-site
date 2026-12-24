@@ -814,3 +814,5 @@ html body .pk-sup li{line-height:1.35;margin:0}
 /* Реквизиты ИП в подвале */
 html body .ft .ft-copy .ft-req{display:block;margin-top:8px;font-size:13px;opacity:.75;line-height:1.5}
 @media (max-width:600px){html body footer.ft{padding-bottom:170px}}
+/* Подвал: добавлена колонка «Кейсы» */
+@media (min-width:821px){html body .ft .ft-in{grid-template-columns:1fr .9fr 1.1fr 1.1fr 1fr 1fr}}

@@ -24,3 +24,10 @@ for s in due:  # от старых к новым, новая карточка о
         smap = smap.replace('</urlset>', url + '</urlset>')
     print('опубликовано:', s['file'])
 open(blog_p, 'w', encoding='utf-8').write(blog); open(map_p, 'w', encoding='utf-8').write(smap)
+
+# Блок «Читайте также» во всех статьях (новые статьи сразу получают ссылки)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import related
+related.rebuild()
+import footer_links
+footer_links.run()

@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+"""Строка «Услуги / Кейсы» в подвале всех страниц, кроме главной и юр. страниц. Запуск: python3 tools/footer_links.py"""
+import glob, os, re
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SVC = [('ai-agent-dlya-biznesa.html','ИИ-агент для бизнеса'),('telegram-bot-s-ii.html','Телеграм-бот с ии'),('avtomatizaciya-n8n.html','Автоматизация на n8n'),
+ ('ii-agent-chatgpt.html','ИИ-агент на ChatGPT'),('ii-agent-claude.html','ИИ-агент на Claude'),('ii-agent-gemini.html','ИИ-агент на Gemini'),
+ ('ii-agent-dlya-kliniki.html','ИИ-агент для клиники'),('ii-agent-dlya-avtoservisa.html','ИИ-агент для автосервиса'),('ii-agent-dlya-opta.html','ИИ-агент для опта'),('raptor-guard.html','Поддержка Raptor Guard')]
+CASES = [('case-katalog.html','Кейс: агент по каталогу магазина'),('case-nakladnye-1c.html','Кейс: накладные в 1С'),('case-tehnostroy.html','Кейс: в 6 раз больше клиентов')]
+STY = ('<style>.footer-svc{max-width:1100px;margin:18px auto 0;padding:0 20px;font-size:13px;line-height:1.9;text-align:center;opacity:.8}'
+       '.footer-svc a{color:inherit;margin:0 10px;white-space:nowrap}.footer-svc b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-top:6px}</style>')
+SKIP = ('index.html', 'privacy.html', 'consent.html')
+def apply(files):
+    n = 0
+    for p in files:
+        f = os.path.basename(p)
+        if f in SKIP or f.startswith(('google', 'yandex_')): continue
+        s = open(p, encoding='utf-8').read()
+        s = re.sub(r'<!--fsvc-->.*?<!--/fsvc-->', '', s, flags=re.S)
+        m = re.search(r'<div class="footer-links">.*?</div>', s, re.S)
+        if not m: continue
+        L = lambda xs: ''.join(f'<a href="/{u}">{t}</a>' for u, t in xs if u != f)
+        blk = f'<!--fsvc-->{STY}<nav class="footer-svc" aria-label="Услуги и кейсы"><b>Услуги</b>{L(SVC)}<b>Кейсы</b>{L(CASES)}</nav><!--/fsvc-->'
+        open(p, 'w', encoding='utf-8').write(s[:m.end()] + blk + s[m.end():]); n += 1
+    print('footer_links: страниц', n)
+def run():
+    apply(glob.glob(os.path.join(ROOT, 'public', '*.html')) + glob.glob(os.path.join(ROOT, 'queue', '*.html')) + [os.path.join(ROOT, 'tools', 'blog_tpl.html')])
+if __name__ == '__main__': run()
