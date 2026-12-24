@@ -6,6 +6,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUB, Q = os.path.join(ROOT, 'public'), os.path.join(ROOT, 'queue')
 
 SERVICES = {
+    'vnedrenie-ii-v-biznes.html': 'Внедрение ИИ в бизнес',
+    'razrabotka-chat-botov.html': 'Разработка чат-ботов',
+    'avtomatizaciya-socsetej.html': 'Автоматизация соцсетей',
+    'ii-dlya-1c.html': 'ИИ для 1С',
     'ai-agent-dlya-biznesa.html': 'ИИ-агент для бизнеса',
     'avtomatizaciya-n8n.html': 'Автоматизация на n8n',
     'telegram-bot-s-ii.html': 'Телеграм-бот с ии',
@@ -28,6 +32,8 @@ SERVICES = {
 }
 # ключевое слово в имени файла -> услуги (по порядку важности)
 RULES = [
+    ('s-chego-nachat', ['vnedrenie-ii-v-biznes.html', 'ai-agent-dlya-biznesa.html']),
+    ('chat-bot', ['razrabotka-chat-botov.html', 'ii-konsultant-dlya-sajta.html']),
     ('kliniki', ['ii-agent-dlya-kliniki.html', 'ai-agent-dlya-biznesa.html']),
     ('telegram', ['telegram-bot-s-ii.html', 'avtomatizaciya-n8n.html']),
     ('n8n', ['avtomatizaciya-n8n.html', 'ii-agent-dlya-amocrm.html']),
@@ -45,7 +51,7 @@ RULES = [
     ('rag', ['ai-agent-dlya-biznesa.html', 'ii-agent-chatgpt.html']),
     ('hr', ['ai-agent-dlya-biznesa.html', 'telegram-bot-s-ii.html']),
 ]
-DEFAULT_SVC = ['ai-agent-dlya-biznesa.html', 'avtomatizaciya-n8n.html']
+DEFAULT_SVC = ['vnedrenie-ii-v-biznes.html', 'ai-agent-dlya-biznesa.html']
 STYLE = ('<style>.post-rel{margin:40px 0 0}.post-rel h2{font-size:22px;margin:0 0 14px}'
          '.post-rel-list{display:grid;gap:10px;margin:0 0 18px;padding:0;list-style:none}'
          '.post-rel-list a{display:block;padding:14px 16px;border:1px solid rgba(255,255,255,.12);border-radius:14px;color:inherit;text-decoration:none;font-weight:600;line-height:1.4}'

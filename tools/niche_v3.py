@@ -13,6 +13,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 PUB = ROOT / "public"
 SITE = "https://www.raptorai.ru/"
 ALL = NP.NICHES + NEW
+PARENT = ("ai-agent-dlya-biznesa.html", "ИИ-агент для бизнеса")
 
 RELATED = [("ai-agent-dlya-biznesa.html", "ИИ-агент для бизнеса")] + [(n["slug"], n["crumb"]) for n in ALL] + [
     ("telegram-bot-s-ii.html", "Телеграм-бот с ии"), ("avtomatizaciya-n8n.html", "Автоматизация на n8n")]
@@ -78,7 +79,7 @@ def head(src, n):
          "areaServed": ["RU", "KZ"], "offers": {"@type": "Offer", "price": "4990", "priceCurrency": "RUB", "url": url}},
         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "RaptorAI", "item": SITE},
-            {"@type": "ListItem", "position": 2, "name": "ИИ-агент для бизнеса", "item": SITE + "ai-agent-dlya-biznesa.html"},
+            {"@type": "ListItem", "position": 2, "name": n.get("parent", PARENT)[1], "item": SITE + n.get("parent", PARENT)[0]},
             {"@type": "ListItem", "position": 3, "name": n["crumb"], "item": url}]},
         {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
@@ -106,7 +107,7 @@ def build(n, src):
     h1 = strip_tags(n["h1"])
     hero_pane = n["panes"][0]
     hero = (f'<section class="hero" id="top-hero"><div class="wrap"><div class="hero-panel"><div class="hero-grid">'
-            f'<div class="hero-txt"><p class="hero-chip nx-crumb"><a href="/ai-agent-dlya-biznesa.html">ИИ-агент для бизнеса</a> / {html.escape(n["crumb"])}</p>'
+            f'<div class="hero-txt"><p class="hero-chip nx-crumb"><a href="/{n.get("parent", PARENT)[0]}">{n.get("parent", PARENT)[1]}</a> / {html.escape(n["crumb"])}</p>'
             f'<h1>{html.escape(h1)}</h1><p class="hero-sub">{html.escape(n["sub"])}</p>'
             f'<ul class="nx-ben">{"".join(f"<li>{html.escape(b)}</li>" for b in n["benefits"])}</ul>'
             f'<div class="hero-btns"><a href="#contact" class="btn btn-ink">Получить расчёт за 1 минуту</a>'
@@ -143,7 +144,7 @@ def build(n, src):
     for (icon, tname, tsmall), p in zip(n["tabs"], n["panes"]):
         lines = []
         for role, text, voice in p["msgs"]:
-            sp = html.escape(who if role == "u" else "Агент")
+            sp = html.escape(p.get("who", who) if role == "u" else "Агент")
             if voice:
                 lines.append(f'<p><b>{sp}:</b> <i class="fa-solid fa-microphone"></i> голосовое {voice}<small>{html.escape(text)}</small></p>')
             else:
@@ -166,8 +167,8 @@ def build(n, src):
     s_price = (f'<section class="s s-2" id="price"><div class="wrap">'
                f'{sh(num, "Сколько стоит", "Цену и срок называем до начала работы и фиксируем в смете.")}'
                f'<div class="nx-price"><div><p class="p">от 4 990 ₽<small>/ проект</small></p>'
-               f'<p>Стартовый вариант: {html.escape(n["name"])} на одном канале с вашей базой знаний. '
-               f'Когда увидите результат, добавим CRM и другие каналы.</p>'
+               f'<p>{html.escape(n.get("start") or ("Стартовый вариант: " + n["name"] + " на одном канале с вашей базой знаний."))} '
+               f'Когда увидите результат, расширим систему под остальные задачи.</p>'
                f'<div class="btns"><a href="#contact" class="btn btn-ink">Получить расчёт</a><a href="/#packages" class="btn btn-line">Все пакеты</a></div></div>'
                f'<ul><li>Запуск за 3-7 дней</li><li>Цена фиксируется в смете до старта</li><li>Работает без VPN, данные под защитой</li>'
                f'<li>30 дней гарантии после запуска</li><li>Поддержка Raptor Guard по желанию</li></ul></div></div></section>')

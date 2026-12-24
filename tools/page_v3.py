@@ -168,10 +168,55 @@ def strip(x):
     return html.unescape(re.sub(r"<[^>]+>", "", x)).strip()
 
 
+def vnedrenie(src):
+    areas = [
+        ("fa-solid fa-robot", "ИИ-агенты для клиентов", "Отвечают на сайте и в мессенджерах, квалифицируют заявки и передают их в CRM.", "ai-agent-dlya-biznesa.html"),
+        ("fa-solid fa-handshake", "Продажи и CRM", "ИИ ведёт сделки в amoCRM и Битрикс24, напоминает менеджерам и дожимает клиентов.", "ii-agent-dlya-prodazh.html"),
+        ("fa-brands fa-telegram", "Чат-боты", "Боты с ии для Телеграма, ВКонтакте, Max и сайта: заявки, запись, оплата.", "razrabotka-chat-botov.html"),
+        ("fa-solid fa-hashtag", "Соцсети и контент", "Посты по контент-плану, автопостинг и ответы подписчикам.", "avtomatizaciya-socsetej.html"),
+        ("fa-solid fa-file-invoice", "Документы и 1С", "Распознавание накладных и счетов, документы в 1С без ручного ввода.", "ii-dlya-1c.html"),
+        ("fa-solid fa-diagram-project", "Процессы и отчёты", "Связываем сервисы на n8n: заявки, таблицы, отчёты и уведомления сами.", "avtomatizaciya-n8n.html"),
+    ]
+    cards = "".join(f'<a class="vn-card" href="/{u}"><i class="{ic}"></i><b>{html.escape(t)}</b><span>{html.escape(d)}</span></a>' for ic, t, d, u in areas)
+    s1 = (f'<section class="s" id="chto"><div class="wrap">{sh(1, "Что мы внедряем", "Начинаем с задачи, которая быстрее всего окупится, и расширяем систему дальше.")}'
+          f'<div class="vn-grid">{cards}</div></div></section>')
+    steps = [("Разбор процессов", "Созваниваемся на 30 минут, смотрим, где теряются деньги и время, и выбираем задачи для ии.", "бесплатно"),
+             ("План и смета", "Описываем решение, называем цену и срок. Они фиксируются и потом не меняются.", "цена до старта"),
+             ("Разработка", "Собираем систему, подключаем ваши сервисы и тестируем на реальных данных.", "от 3 дней"),
+             ("Запуск и обучение", "Запускаем, показываем команде, как пользоваться, и передаём управление.", "без простоя"),
+             ("Гарантия и развитие", "30 дней исправляем ошибки бесплатно, дальше по желанию поддержка Raptor Guard.", "30 дней гарантии")]
+    st = "".join(f'<li><span class="st-n">{i + 1:02d}</span><b>{html.escape(a)}</b><p>{html.escape(b)}</p><span class="st-t">{html.escape(c)}</span></li>' for i, (a, b, c) in enumerate(steps))
+    s2 = (f'<section class="s s-2" id="how"><div class="wrap">{sh(2, "Как проходит внедрение ИИ", "Пять шагов от первого разговора до работающей системы.")}'
+          f'<ol class="steps">{st}</ol></div></section>')
+    s3 = V.renumber(V.section(src, "cases"), 3)
+    s4 = (f'<section class="s s-2" id="price"><div class="wrap">{sh(4, "Сколько стоит внедрение ИИ", "Цена зависит от сложности задачи и фиксируется в смете до старта.")}'
+          f'<div class="pg-tiers"><div class="pg-tier"><b>Lite</b><p class="pr">от 4 990 ₽</p><span>Одна задача по понятному сценарию: например, ИИ-агент в Телеграме.</span></div>'
+          f'<div class="pg-tier hot"><b>Pro</b><p class="pr">от 25 000 ₽</p><span>Несколько связанных процессов: сайт, мессенджеры, CRM и ии-оценка заявок.</span></div>'
+          f'<div class="pg-tier"><b>Business</b><p class="pr">от 50 000 ₽</p><span>Сложная логика, 1С и большие системы, расширенная защита данных.</span></div></div>'
+          f'<p class="pg-more"><a href="/ceny.html">Подробнее о ценах и пример сметы →</a></p></div></section>')
+    faq = [("С чего начать внедрение ИИ в бизнес?", "С одной задачи, которая отнимает больше всего времени или денег: обычно это ответы клиентам, обработка заявок или ручной ввод данных. Мы поможем её найти на бесплатном разборе."),
+           ("Сколько времени занимает внедрение?", "Простые решения запускаем за 3-7 дней, комплексные проекты за 2-4 недели. Срок фиксируем в смете до старта."),
+           ("Нужно ли менять наши программы?", "Нет. Ии подключается к тому, что у вас уже есть: CRM, 1С, таблицам, мессенджерам и сайту."),
+           ("Это безопасно для данных?", "Мы запрашиваем только нужные доступы, подписываем NDA по запросу и можем развернуть систему на вашем сервере."),
+           ("Когда окупится?", "Обычно первые результаты видны в первый месяц: меньше потерянных заявок и меньше ручной работы. Точнее посчитаем на разборе вашей задачи.")]
+    s5 = (f'<section class="s" id="faq"><div class="wrap">{sh(5, "Частые вопросы", "Коротко о внедрении ИИ.")}'
+          f'<div class="faq">{"".join(f"<details class=\"faq-item\"><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>" for q, a in faq)}</div></div></section>')
+    ld = [{"@context": "https://schema.org", "@type": "Service", "name": "Внедрение ИИ в бизнес", "serviceType": "Внедрение искусственного интеллекта в бизнес",
+           "url": SITE + "vnedrenie-ii-v-biznes.html", "provider": {"@id": SITE + "#organization"}, "areaServed": ["RU", "KZ"],
+           "offers": {"@type": "Offer", "price": "4990", "priceCurrency": "RUB"}},
+          {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+              {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]
+    return shell(src, "vnedrenie-ii-v-biznes.html", "Внедрение ИИ в бизнес под ключ: с чего начать и сколько стоит | RaptorAI",
+                 "Внедрение искусственного интеллекта в бизнес под ключ: ИИ-агенты, чат-боты, CRM, соцсети, 1С и отчёты. Бесплатный разбор, цена в смете до старта, запуск от 3 дней.",
+                 "Внедрение ИИ в бизнес", "Внедрение ИИ в&nbsp;бизнес под&nbsp;ключ",
+                 "Находим, где бизнес теряет время и деньги, и внедряем ии именно туда. Начинаем с одной задачи, которая окупится быстрее всего.",
+                 [s1, s2, s3, s4, s5], ld)
+
+
 def main():
     src = (PUB / "index.html").read_text(encoding="utf-8")
     src = re.sub(r"<!--fsvc-->.*?<!--/fsvc-->", "", src, flags=re.S)
-    for slug, fn in (("kontakty.html", contacts), ("o-kompanii.html", about), ("ceny.html", prices)):
+    for slug, fn in (("kontakty.html", contacts), ("o-kompanii.html", about), ("ceny.html", prices), ("vnedrenie-ii-v-biznes.html", vnedrenie)):
         (PUB / slug).write_text(fn(src), encoding="utf-8")
         print("ok", slug)
     for slug, idx, title, desc, rel in CASES:
