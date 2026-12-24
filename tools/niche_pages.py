@@ -363,8 +363,14 @@ def build(n, tpl):
 
 
 def main():
+    import re
     tpl = TEMPLATE.read_text(encoding="utf-8")
+    # подвал со ссылками на услуги добавляется отдельно (tools/footer_links.py)
+    tpl = re.sub(r"<!--fsvc-->.*?<!--/fsvc-->", "", tpl, flags=re.S)
+    only = set(sys.argv[1:])  # можно указать, какие страницы собрать: python3 tools/niche_pages.py slug.html
     for n in NICHES:
+        if only and n["slug"] not in only:
+            continue
         (ROOT / "public" / n["slug"]).write_text(build(n, tpl), encoding="utf-8")
         print("ok", n["slug"], SITE + n["slug"])
 

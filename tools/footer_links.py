@@ -4,7 +4,7 @@ import glob, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SVC = [('ai-agent-dlya-biznesa.html','ИИ-агент для бизнеса'),('telegram-bot-s-ii.html','Телеграм-бот с ии'),('avtomatizaciya-n8n.html','Автоматизация на n8n'),
  ('ii-agent-chatgpt.html','ИИ-агент на ChatGPT'),('ii-agent-claude.html','ИИ-агент на Claude'),('ii-agent-gemini.html','ИИ-агент на Gemini'),
- ('ii-agent-dlya-kliniki.html','ИИ-агент для клиники'),('ii-agent-dlya-avtoservisa.html','ИИ-агент для автосервиса'),('ii-agent-dlya-opta.html','ИИ-агент для опта'),('raptor-guard.html','Поддержка Raptor Guard')]
+ ('ii-agent-dlya-kliniki.html','ИИ-агент для клиники'),('ii-agent-dlya-avtoservisa.html','ИИ-агент для автосервиса'),('ii-agent-dlya-opta.html','ИИ-агент для опта'),('ii-agent-dlya-prodazh.html','ИИ-агент для продаж'),('ii-agent-dlya-internet-magazina.html','ИИ-агент для интернет-магазина'),('ii-agent-dlya-marketplejsov.html','ИИ-агент для Ozon и Wildberries'),('ii-konsultant-dlya-sajta.html','ИИ-консультант для сайта'),('raptor-guard.html','Поддержка Raptor Guard')]
 CASES = [('case-katalog.html','Кейс: агент по каталогу магазина'),('case-nakladnye-1c.html','Кейс: накладные в 1С'),('case-tehnostroy.html','Кейс: в 6 раз больше клиентов')]
 STY = ('<style>.footer-svc{display:block;width:100%;max-width:1100px;flex:1 1 100%;box-sizing:border-box;margin:18px auto 0;padding:0 16px;font-size:13px;line-height:1.6;text-align:center;opacity:.8;overflow-wrap:anywhere}'
        '.footer-svc a{display:inline-block;color:inherit;margin:4px 9px}.footer-svc b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-top:8px}</style>')
