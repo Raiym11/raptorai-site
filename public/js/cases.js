@@ -8,6 +8,12 @@
     dlg.innerHTML = '<button type="button" class="cd-x" aria-label="Закрыть">&times;</button><div class="cd-body"></div>';
     document.body.appendChild(dlg);
     dlg.addEventListener('click', function (e) {
+      if (e.target.closest('.cd-try')) {
+        dlg.close();
+        var l = document.getElementById('chat-launcher');
+        if (l) setTimeout(function () { l.click(); }, 150);
+        return;
+      }
       if (e.target === dlg || e.target.closest('.cd-x') || e.target.closest('.cd-go')) dlg.close();
     });
     dlg.addEventListener('close', function () { document.documentElement.classList.remove('cd-lock'); });

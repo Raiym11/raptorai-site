@@ -784,3 +784,5 @@ html body .pk-sup li{line-height:1.35;margin:0}
 .case-dlg .cd-note{font-size:14.5px;color:var(--muted);font-style:italic;margin-top:2px}
 .case-dlg .cd-tall{max-width:440px;margin-left:auto;margin-right:auto}
 .case-dlg .cd-tall+.cd-note{text-align:center}
+.case-dlg .cd-try{all:unset;cursor:pointer;color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px;font-style:normal}
+.case-dlg .cd-tall+.cd-note{text-align:left}
