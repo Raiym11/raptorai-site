@@ -782,3 +782,5 @@ html body .pk-sup li{line-height:1.35;margin:0}
 .case-dlg.cd-wide{width:min(840px,calc(100vw - 24px))}
 .case-dlg .cd-shot{width:100%;height:auto;border-radius:14px;border:1.5px solid var(--ink);display:block;margin-top:4px}
 .case-dlg .cd-note{font-size:14.5px;color:var(--muted);font-style:italic;margin-top:2px}
+.case-dlg .cd-tall{max-width:440px;margin-left:auto;margin-right:auto}
+.case-dlg .cd-tall+.cd-note{text-align:center}
