@@ -9,7 +9,7 @@
 <title>ИИ-агент на ChatGPT для бизнеса под ключ | RaptorAI</title>
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="stylesheet" href="/vendor/fonts/fonts.css?v=3">
-<link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css">
+<link rel="preload" as="style" href="/vendor/fontawesome/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css"></noscript>
 <link rel="stylesheet" href="/hero3d/hero3d.css?v=10">
 <link rel="stylesheet" href="/hero3d/blocks.css?v=40">
 <style>
@@ -1943,7 +1943,7 @@ var UT='Плед XL продаётся в 2 раза чаще, чем в окт�
 scene(uc,[[600],[2600],[4600,function(){return typer(um,UT)}]],function(){um.innerHTML=''});
 })();
 </script>
-<script src="/js/ig3d.js?v=18" defer></script>
+<script>(function(){var t=document.querySelectorAll('.ig3d,.sa3d');if(!t.length)return;var done=false;function load(){if(done)return;done=true;var s=document.createElement('script');s.src='/js/ig3d.js?v=18';s.defer=true;document.body.appendChild(s);}if(!('IntersectionObserver' in window)){load();return;}var io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++){if(es[i].isIntersecting){io.disconnect();load();break;}}},{rootMargin:'600px 0px'});t.forEach(function(el){io.observe(el)});})();</script>
 <script>(function(){var t=document.querySelectorAll('#alt-compare .cmp-tabs button'),tb=document.querySelector('#alt-compare .cmp-table');t.forEach(function(b){b.onclick=function(){t.forEach(function(x){x.classList.toggle('on',x===b)});tb.classList.remove('cmp-show3','cmp-show4');tb.classList.add('cmp-show'+b.dataset.c)}})})();</script>
 </body>
 </html>
