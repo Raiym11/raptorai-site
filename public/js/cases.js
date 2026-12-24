@@ -70,4 +70,11 @@
       location.hash = 'contact';
     }
   });
+  // плееры прямо на странице (страницы кейсов), не внутри скрытых описаний
+  document.querySelectorAll('.pg-case').forEach(function (r) { initPlayers(r); });
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('.pg-case .cd-try');
+    if (!t) return;
+    var l = document.getElementById('chat-launcher'); if (l) l.click();
+  });
 })();

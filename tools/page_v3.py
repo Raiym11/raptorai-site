@@ -129,11 +129,53 @@ def prices(src):
                  "Три пакета под разную сложность задачи. Точную цену называем до старта и фиксируем в смете.", [pk, guard, s3], ld)
 
 
+CASES = [
+    ("case-ozon-optovye-zakazy.html", 0, "Кейс: ИИ-панель для продавца Ozon находит оптовые заказы | RaptorAI",
+     "Кейс RaptorAI: ИИ-агент для продавца Ozon каждый день находит оптовые заказы и тендеры, сверяет их со складом, считает маржу и советует, за какие браться.",
+     [("ii-agent-dlya-marketplejsov.html", "ИИ-агент для Ozon и Wildberries"), ("ii-agent-dlya-opta.html", "ИИ-агент для опта"), ("ai-agent-dlya-biznesa.html", "ИИ-агент для бизнеса")]),
+    ("case-ii-konsultant-turfirma.html", 1, "Кейс: ИИ-консультант на сайте турфирмы отвечает 24/7 | RaptorAI",
+     "Кейс RaptorAI: ИИ-консультант на сайте отвечает клиентам за секунды, уточняет даты и бюджет, подбирает варианты и передаёт менеджеру готовую заявку.",
+     [("ii-konsultant-dlya-sajta.html", "ИИ-консультант для сайта"), ("telegram-bot-s-ii.html", "Телеграм-бот с ии"), ("ii-agent-dlya-prodazh.html", "ИИ-агент для продаж")]),
+    ("case-ii-analitik-reklamy.html", 2, "Кейс: ИИ-аналитик подсказывает, куда вливать рекламу в Директе | RaptorAI",
+     "Кейс RaptorAI: ИИ-агент каждый день собирает продажи, остатки и расходы на рекламу и советует, куда добавить бюджет в Яндекс Директе, а что остановить.",
+     [("ai-agent-dlya-biznesa.html", "ИИ-агент для бизнеса"), ("avtomatizaciya-n8n.html", "Автоматизация на n8n"), ("ii-agent-dlya-internet-magazina.html", "ИИ-агент для интернет-магазина")]),
+    ("case-amocrm-poryadok.html", 3, "Кейс: ИИ-агент наводит порядок в amoCRM | RaptorAI",
+     "Кейс RaptorAI: ИИ-агент в amoCRM находит дубли, заполняет пустые поля, напоминает менеджерам о зависших сделках и присылает сводку руководителю.",
+     [("ii-agent-dlya-amocrm.html", "ИИ-агент для amoCRM"), ("ii-agent-dlya-prodazh.html", "ИИ-агент для продаж"), ("ii-agent-dlya-bitrix24.html", "ИИ-агент для Битрикс24")]),
+]
+
+
+def case_page(src, slug, idx, title, desc, rel):
+    arts = re.findall(r'<article class="case">(.*?)</article>', src, re.S)
+    c = arts[idx]
+    h = strip(re.search(r"<h3>(.*?)</h3>", c, re.S).group(1))
+    lead = strip(re.search(r"</h3>\s*<p>(.*?)</p>", c, re.S).group(1))
+    cover = re.search(r'<img class="cm-svg" src="([^"]+)"', c).group(1)
+    det = re.search(r'<div class="case-det"[^>]*>(.*?)</div>\s*<button', c, re.S).group(1)
+    det = re.sub(r'<p class="cd-note case-link-p">.*?</p>', "", det, flags=re.S)
+    det = det.replace("<h4>", "<h2>").replace("</h4>", "</h2>")
+    cover_html = f'<img class="pg-cover" src="{cover}" alt="{html.escape(h)}" width="840" height="380">'
+    s1 = (f'<section class="s" id="case"><div class="wrap pg-case-wrap"><div class="pg-case">{cover_html}{det}</div></div></section>')
+    s2 = (f'<section class="s s-2" id="related"><div class="wrap">{sh(1, "Похожие решения", "Такую же систему настроим под ваш бизнес.")}'
+          f'<div class="nx-rel">{"".join(f"<a href=\"/{u}\">{html.escape(t)}</a>" for u, t in rel)}</div></div></section>')
+    ld = [{"@context": "https://schema.org", "@type": "Article", "headline": h, "description": desc, "url": SITE + slug,
+           "image": SITE + cover, "author": {"@type": "Organization", "name": "RaptorAI", "url": SITE},
+           "publisher": {"@id": SITE + "#organization"}, "datePublished": "2026-12-25", "inLanguage": "ru"}]
+    return shell(src, slug, title, desc, "Кейсы", html.escape(h), html.escape(lead), [s1, s2], ld)
+
+
+def strip(x):
+    return html.unescape(re.sub(r"<[^>]+>", "", x)).strip()
+
+
 def main():
     src = (PUB / "index.html").read_text(encoding="utf-8")
     src = re.sub(r"<!--fsvc-->.*?<!--/fsvc-->", "", src, flags=re.S)
     for slug, fn in (("kontakty.html", contacts), ("o-kompanii.html", about), ("ceny.html", prices)):
         (PUB / slug).write_text(fn(src), encoding="utf-8")
+        print("ok", slug)
+    for slug, idx, title, desc, rel in CASES:
+        (PUB / slug).write_text(case_page(src, slug, idx, title, desc, rel), encoding="utf-8")
         print("ok", slug)
 
 
