@@ -6,8 +6,8 @@ SVC = [('ai-agent-dlya-biznesa.html','ИИ-агент для бизнеса'),('
  ('ii-agent-chatgpt.html','ИИ-агент на ChatGPT'),('ii-agent-claude.html','ИИ-агент на Claude'),('ii-agent-gemini.html','ИИ-агент на Gemini'),
  ('ii-agent-dlya-kliniki.html','ИИ-агент для клиники'),('ii-agent-dlya-avtoservisa.html','ИИ-агент для автосервиса'),('ii-agent-dlya-opta.html','ИИ-агент для опта'),('raptor-guard.html','Поддержка Raptor Guard')]
 CASES = [('case-katalog.html','Кейс: агент по каталогу магазина'),('case-nakladnye-1c.html','Кейс: накладные в 1С'),('case-tehnostroy.html','Кейс: в 6 раз больше клиентов')]
-STY = ('<style>.footer-svc{max-width:1100px;margin:18px auto 0;padding:0 20px;font-size:13px;line-height:1.9;text-align:center;opacity:.8}'
-       '.footer-svc a{color:inherit;margin:0 10px;white-space:nowrap}.footer-svc b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-top:6px}</style>')
+STY = ('<style>.footer-svc{display:block;width:100%;max-width:1100px;flex:1 1 100%;box-sizing:border-box;margin:18px auto 0;padding:0 16px;font-size:13px;line-height:1.6;text-align:center;opacity:.8;overflow-wrap:anywhere}'
+       '.footer-svc a{display:inline-block;color:inherit;margin:4px 9px}.footer-svc b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-top:8px}</style>')
 SKIP = ('index.html', 'privacy.html', 'consent.html')
 def apply(files):
     n = 0
@@ -19,7 +19,7 @@ def apply(files):
         m = re.search(r'<div class="footer-links">.*?</div>', s, re.S)
         if not m: continue
         L = lambda xs: ''.join(f'<a href="/{u}">{t}</a>' for u, t in xs if u != f)
-        blk = f'<!--fsvc-->{STY}<nav class="footer-svc" aria-label="Услуги и кейсы"><b>Услуги</b>{L(SVC)}<b>Кейсы</b>{L(CASES)}</nav><!--/fsvc-->'
+        blk = f'<!--fsvc-->{STY}<div class="footer-svc" role="navigation" aria-label="Услуги и кейсы"><b>Услуги</b>{L(SVC)}<b>Кейсы</b>{L(CASES)}</div><!--/fsvc-->'
         open(p, 'w', encoding='utf-8').write(s[:m.end()] + blk + s[m.end():]); n += 1
     print('footer_links: страниц', n)
 def run():
