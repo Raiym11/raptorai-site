@@ -23,6 +23,13 @@
       else n.classList.add('in');
     });
   }
+  // чат на первом экране: сообщения появляются по очереди
+  var hb = document.querySelector('.nx-hero-chat .nx-msgs');
+  if (hb) {
+    var hk = [].slice.call(hb.children);
+    if (reduce) hk.forEach(function (x) { x.classList.add('in'); });
+    else hk.forEach(function (x, i) { setTimeout(function () { x.classList.add('in'); }, 400 + i * 900); });
+  }
   // статичные чаты (сравнение «бот и агент»)
   document.querySelectorAll('[data-nx-scene]').forEach(function (c) { play(c, c.getAttribute('data-nx-scene'), false); });
 

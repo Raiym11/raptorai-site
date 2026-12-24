@@ -94,3 +94,8 @@
 .hero-vis{display:flex;align-items:center}
 .hero-txt .hero-sub+.nx-ben{margin-top:16px}
 @media (max-width:900px){.nx-cap-demo{order:-1}}
+.nx-tools{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:22px}
+.nx-tools span{font:600 13px/1 var(--f-body);color:var(--muted);margin-right:4px}
+.nx-tools img{width:28px;height:28px;object-fit:contain;padding:5px;box-sizing:content-box;border-radius:10px;background:var(--paper-3);border:1px solid var(--line)}
+html body .hero .hero-vis .nx-chat-h img{margin:0!important;-webkit-mask-image:none!important;mask-image:none!important;height:36px!important;pointer-events:auto}
+html body .hero .nx-hero-chat{min-height:0}

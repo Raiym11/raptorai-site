@@ -18,6 +18,10 @@ RELATED = [("ai-agent-dlya-biznesa.html", "ИИ-агент для бизнеса
     ("telegram-bot-s-ii.html", "Телеграм-бот с ии"), ("avtomatizaciya-n8n.html", "Автоматизация на n8n")]
 
 
+TOOLS = "".join(f'<img src="assets/logos/{f}" alt="{a}" title="{a}" width="28" height="28" loading="lazy">' for f, a in (
+    ("telegram.png", "Телеграм"), ("max.webp", "Max"), ("n8n.png", "n8n"), ("chatgpt.png", "ChatGPT"), ("claude.png", "Claude"), ("gemini.png", "Gemini")))
+
+
 def strip_tags(s):
     return html.unescape(re.sub(r"<[^>]+>", "", s)).strip()
 
@@ -87,10 +91,9 @@ def head(src, n):
 def build(n, src):
     body_start = src[src.index("<body"):src.index('<main id="main">')]
     # якоря главной, которых нет на этой странице, ведут на главную
-    for a in ("services", "cases", "packages", "pain", "calc", "companies"):
+    for a in ("services", "packages", "pain", "calc", "companies"):
         body_start = body_start.replace(f'href="#{a}"', f'href="/#{a}"')
     tail = src[src.index("</main>"):]
-    tail = re.sub(r'<script src="/js/cases\.js[^"]*" defer></script>\s*', "", tail)
     tail = tail.replace("</body>", '<script src="/js/niche.js?v=1" defer></script>\n</body>', 1)
 
     who, staff = n["who"], n["staff"]
@@ -102,11 +105,14 @@ def build(n, src):
             f'<ul class="nx-ben">{"".join(f"<li>{html.escape(b)}</li>" for b in n["benefits"])}</ul>'
             f'<div class="hero-btns"><a href="#contact" class="btn btn-ink">Получить расчёт за 1 минуту</a>'
             f'<a href="#examples" class="btn btn-line">Примеры диалогов</a></div>'
-            f'<p class="hero-price"><b>от 4 990 ₽</b><span>цена и срок до старта</span></p></div>'
-            f'<div class="hero-vis">{chat_card(n["agent_name"], msgs_html(hero_pane["msgs"], who))}</div>'
+            f'<p class="hero-price"><b>от 4 990 ₽</b><span>цена и срок до старта</span></p>'
+            f'<div class="nx-tools"><span>Работаем с</span>{TOOLS}</div></div>'
+            f'<div class="hero-vis nx-anim nx-hero-chat">{chat_card(n["agent_name"], msgs_html(hero_pane["msgs"], who))}</div>'
             f'</div></div></div>')
     facts = re.search(r'<div class="wrap"><ul class="facts">.*?</ul></div>', src, re.S).group(0)
     hero += facts + "</section>"
+    stats = re.search(r'<section class="stats-band".*?</section>', src, re.S).group(0)
+    hero += "\n" + stats
 
     num = 1
     caps = "".join(
@@ -147,6 +153,8 @@ def build(n, src):
             f'{sh(num, "Как это выглядит в работе", "Примеры диалогов агента и то, что получает ваша команда. Переписка показана для примера, под ваш бизнес настраиваем отдельно.")}'
             f'<div class="nx-ex">{"".join(cards)}</div>{fun}</div></section>')
     num += 1
+    s_cases = renumber(section(src, "cases"), num)
+    num += 1
     s_how = renumber(section(src, "how"), num)
     num += 1
     s_price = (f'<section class="s s-2" id="price"><div class="wrap">'
@@ -174,7 +182,7 @@ def build(n, src):
     s_ct = renumber(section(src, "contact").replace('<div class="sh-n">', '<div class="sh-n">', 1), num)
     s_ct = re.sub(r'(<div class="ct-info"><div class="sh-n">)\d+', r"\g<1>%02d" % num, s_ct)
 
-    main = '<main id="main">\n' + "\n".join([hero, s_caps, s_ba, s_ex, s_how, s_price, s_rev, s_faq, s_rel, s_ct]) + "\n"
+    main = '<main id="main">\n' + "\n".join([hero, s_caps, s_ba, s_ex, s_cases, s_how, s_price, s_rev, s_faq, s_rel, s_ct]) + "\n"
     return head(src, n) + "\n" + body_start + main + tail
 
 
