@@ -88,7 +88,13 @@ def head(src, n):
     return h + "</head>"
 
 
+DEFAULTS = {"ba_metric": ("Клиент ушёл", "не дождался ответа", "Заявка", "в CRM в том же диалоге"),
+            "funnel": ("Все обращения", "Целевые", "Готовы купить", "Менеджер получает только готовых"),
+            "night": "Отвечает, когда менеджеры спят"}
+
+
 def build(n, src):
+    n = {**n, **{k: v for k, v in DEFAULTS.items() if not n.get(k)}}
     body_start = src[src.index("<body"):src.index('<main id="main">')]
     # якоря главной, которых нет на этой странице, ведут на главную
     for a in ("services", "packages", "pain", "calc", "companies"):
