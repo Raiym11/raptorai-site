@@ -19,15 +19,20 @@ SERVICES = {
     'ii-agent-dlya-internet-magazina.html': 'ИИ-агент для интернет-магазина',
     'ii-agent-dlya-marketplejsov.html': 'ИИ-агент для Ozon и Wildberries',
     'ii-konsultant-dlya-sajta.html': 'ИИ-консультант для сайта',
+    'ii-agent-dlya-amocrm.html': 'ИИ-агент для amoCRM',
+    'ii-agent-dlya-bitrix24.html': 'ИИ-агент для Битрикс24',
+    'ii-agent-dlya-nedvizhimosti.html': 'ИИ-агент для недвижимости',
+    'ii-agent-dlya-salona-krasoty.html': 'ИИ-агент для салона красоты',
+    'ii-agent-dlya-onlajn-shkoly.html': 'ИИ-агент для онлайн-школы',
     'raptor-guard.html': 'Поддержка Raptor Guard',
 }
 # ключевое слово в имени файла -> услуги (по порядку важности)
 RULES = [
     ('kliniki', ['ii-agent-dlya-kliniki.html', 'ai-agent-dlya-biznesa.html']),
     ('telegram', ['telegram-bot-s-ii.html', 'avtomatizaciya-n8n.html']),
-    ('n8n', ['avtomatizaciya-n8n.html', 'ai-agent-dlya-biznesa.html']),
-    ('amocrm', ['avtomatizaciya-n8n.html', 'ii-agent-dlya-prodazh.html']),
-    ('bitrix', ['avtomatizaciya-n8n.html', 'ai-agent-dlya-biznesa.html']),
+    ('n8n', ['avtomatizaciya-n8n.html', 'ii-agent-dlya-amocrm.html']),
+    ('amocrm', ['ii-agent-dlya-amocrm.html', 'avtomatizaciya-n8n.html']),
+    ('bitrix', ['ii-agent-dlya-bitrix24.html', 'avtomatizaciya-n8n.html']),
     ('llm', ['ii-agent-chatgpt.html', 'ii-agent-claude.html', 'ii-agent-gemini.html']),
     ('marketplejs', ['ii-agent-dlya-marketplejsov.html', 'ii-agent-dlya-internet-magazina.html']),
     ('magazina', ['ii-agent-dlya-internet-magazina.html', 'ii-konsultant-dlya-sajta.html']),
