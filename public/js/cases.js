@@ -1,6 +1,31 @@
 /* Кейсы: кнопка «Подробнее» открывает мини-окно */
 (function () {
   var dlg;
+  function fmt(t) { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2); }
+  function initPlayers(root) {
+    root.querySelectorAll('.cd-player').forEach(function (pl) {
+      var v = pl.querySelector('video'), tr = pl.querySelector('.cp-track'), fill = pl.querySelector('.cp-fill'), tm = pl.querySelector('.cp-time');
+      function toggle() { if (v.paused) { v.play(); } else { v.pause(); } }
+      function ui() { pl.classList.toggle('is-playing', !v.paused && !v.ended); pl.classList.toggle('is-muted', v.muted); }
+      function prog() { var d = v.duration || 0; fill.style.width = (d ? v.currentTime / d * 100 : 0) + '%'; tm.textContent = fmt(v.currentTime) + (d ? ' / ' + fmt(d) : ''); }
+      pl.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+      pl.querySelector('.cp-big').addEventListener('click', toggle);
+      pl.querySelector('.cp-play').addEventListener('click', toggle);
+      v.addEventListener('click', toggle);
+      ['play', 'pause', 'ended', 'volumechange'].forEach(function (ev) { v.addEventListener(ev, ui); });
+      ['timeupdate', 'loadedmetadata', 'durationchange'].forEach(function (ev) { v.addEventListener(ev, prog); });
+      pl.querySelector('.cp-mute').addEventListener('click', function () { v.muted = !v.muted; });
+      pl.querySelector('.cp-full').addEventListener('click', function () {
+        if (pl.requestFullscreen) { pl.requestFullscreen(); } else if (v.webkitEnterFullscreen) { v.webkitEnterFullscreen(); }
+      });
+      function seek(e) { var r = tr.getBoundingClientRect(), k = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); if (v.duration) { v.currentTime = k * v.duration; } }
+      tr.addEventListener('pointerdown', function (e) { tr.setPointerCapture(e.pointerId); seek(e); tr._d = true; });
+      tr.addEventListener('pointermove', function (e) { if (tr._d) { seek(e); } });
+      tr.addEventListener('pointerup', function () { tr._d = false; });
+      tr.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { v.currentTime += 5; } if (e.key === 'ArrowLeft') { v.currentTime -= 5; } });
+      ui(); prog();
+    });
+  }
   function build() {
     dlg = document.createElement('dialog');
     dlg.className = 'case-dlg';
@@ -36,6 +61,7 @@
       det.innerHTML +
       '<a href="#contact" class="btn btn-ink cd-go">Обсудить такое же</a></div>';
     dlg.classList.toggle('cd-wide', det.hasAttribute('data-wide'));
+    initPlayers(body);
     if (typeof dlg.showModal === 'function') {
       dlg.showModal();
       document.documentElement.classList.add('cd-lock');
