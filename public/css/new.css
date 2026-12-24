@@ -810,3 +810,7 @@ html body .pk-sup li{line-height:1.35;margin:0}
 .cd-player:fullscreen{border-radius:0;border:0;aspect-ratio:auto}
 .cd-player:fullscreen .cd-video{object-fit:contain}
 @media(max-width:520px){.cd-player .cp-time{font-size:12px}.cd-player .cp-bar{gap:8px;padding:26px 10px 10px}.cd-player .cp-big{width:64px;height:64px;margin:-32px 0 0 -32px;padding:18px 16px 18px 20px}}
+
+/* Реквизиты ИП в подвале */
+html body .ft .ft-copy .ft-req{display:block;margin-top:8px;font-size:13px;opacity:.75;line-height:1.5}
+@media (max-width:600px){html body footer.ft{padding-bottom:170px}}
