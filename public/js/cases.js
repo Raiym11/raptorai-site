@@ -28,6 +28,7 @@
       '<div class="cd-in"><span class="case-n">' + (n ? n.textContent : '') + '</span><h3>' + (t ? t.innerHTML : '') + '</h3>' +
       det.innerHTML +
       '<a href="#contact" class="btn btn-ink cd-go">Обсудить такое же</a></div>';
+    dlg.classList.toggle('cd-wide', det.hasAttribute('data-wide'));
     if (typeof dlg.showModal === 'function') {
       dlg.showModal();
       document.documentElement.classList.add('cd-lock');
