@@ -16,7 +16,8 @@
       }
       if (e.target === dlg || e.target.closest('.cd-x') || e.target.closest('.cd-go')) dlg.close();
     });
-    dlg.addEventListener('close', function () { document.documentElement.classList.remove('cd-lock'); });
+    dlg.addEventListener('close', function () {
+      dlg.querySelectorAll('video').forEach(function (v) { v.pause(); }); document.documentElement.classList.remove('cd-lock'); });
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-case]');

@@ -786,3 +786,4 @@ html body .pk-sup li{line-height:1.35;margin:0}
 .case-dlg .cd-tall+.cd-note{text-align:center}
 .case-dlg .cd-try{all:unset;cursor:pointer;color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px;font-style:normal}
 .case-dlg .cd-tall+.cd-note{text-align:left}
+.case-dlg .cd-video{width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;border:1.5px solid var(--ink);display:block;background:#000;margin-top:4px}
