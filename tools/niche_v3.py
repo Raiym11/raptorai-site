@@ -15,7 +15,7 @@ from kz_pages import KZ
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PUB = ROOT / "public"
 SITE = "https://www.raptorai.ru/"
-ALL = NP.NICHES + NEW + CORE + MODELS + KZ
+ALL = NP.NICHES + NEW + CORE + MODELS  # KZ (tools/kz_pages.py) - для будущего сайта на .kz, на raptorai.ru не публикуем
 PARENT = ("ai-agent-dlya-biznesa.html", "ИИ-агент для бизнеса")
 
 TOP = [(n["slug"], n["crumb"]) for n in CORE + MODELS]

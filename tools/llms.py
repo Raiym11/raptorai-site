@@ -63,7 +63,7 @@ def main():
         "## Решения по отраслям и задачам",
         "",
     ]
-    lines += [f"- [{n['crumb']}]({SITE}{n['slug']}): {first_sentence(n['desc'])}" for n in NP.NICHES + NEW + KZ]
+    lines += [f"- [{n['crumb']}]({SITE}{n['slug']}): {first_sentence(n['desc'])}" for n in NP.NICHES + NEW]
     lines += [
         "",
         "## Кейсы",
