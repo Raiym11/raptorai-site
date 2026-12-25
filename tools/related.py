@@ -12,6 +12,7 @@ SERVICES = {
     'ii-dlya-1c.html': 'ИИ для 1С',
     'ai-agent-dlya-biznesa.html': 'ИИ-агент для бизнеса',
     'avtomatizaciya-n8n.html': 'Автоматизация на n8n',
+    'avtomatizaciya-biznesa-pod-klyuch.html': 'Автоматизация бизнеса под ключ',
     'telegram-bot-s-ii.html': 'Телеграм-бот с ии',
     'ii-agent-chatgpt.html': 'ИИ-агент на ChatGPT',
     'ii-agent-claude.html': 'ИИ-агент на Claude',

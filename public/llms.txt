@@ -23,6 +23,7 @@
 - [ИИ-агент на ChatGPT](https://www.raptorai.ru/ii-agent-chatgpt.html): ИИ-агент на ChatGPT для продаж и поддержки: отвечает клиентам 24/7, понимает голосовые, передаёт заявки в CRM.
 - [ИИ-агент на Claude](https://www.raptorai.ru/ii-agent-claude.html): Агент на Claude отвечает клиентам, разбирает договоры и документы, считает продажи и собирает отчёты.
 - [ИИ-агент на Gemini](https://www.raptorai.ru/ii-agent-gemini.html): ИИ-агент на Gemini: работает с Google Таблицами, Документами и большими файлами.
+- [Автоматизация бизнеса под ключ](https://www.raptorai.ru/avtomatizaciya-biznesa-pod-klyuch.html): Автоматизация бизнеса под ключ: заявки, продажи, соцсети, документы и отчёты работают сами.
 - [ИИ-агент на YandexGPT](https://www.raptorai.ru/ii-agent-yandexgpt.html): ИИ-агент на YandexGPT и Alice AI под ключ: отвечает клиентам 24/7, работает с документами, данные хранятся в России по 152-ФЗ.
 - [ИИ-агент на GigaChat](https://www.raptorai.ru/ii-agent-gigachat.html): ИИ-агент на GigaChat от Сбера под ключ: отвечает клиентам, работает с документами и CRM, российская модель без передачи данных за рубеж.
 - [ИИ-агент на DeepSeek](https://www.raptorai.ru/ii-agent-deepseek.html): ИИ-агент на DeepSeek под ключ: умная и недорогая модель для ответов клиентам, документов и аналитики.
