@@ -19,7 +19,7 @@ def apply(files):
         m = re.search(r'<div class="footer-links">.*?</div>', s, re.S)
         if not m: continue
         L = lambda xs: ''.join(f'<a href="/{u}">{t}</a>' for u, t in xs if u != f)
-        blk = f'<!--fsvc-->{STY}<div class="footer-svc" role="navigation" aria-label="Услуги и кейсы"><b>Услуги</b>{L(SVC)}<b>Кейсы</b>{L(CASES)}<b>Компания</b><a href="/o-kompanii.html">О компании</a><a href="/ceny.html">Цены</a><a href="/kontakty.html">Контакты</a><a href="tel:+77071875018">+7 707 187 50 18</a><a href="mailto:info@raptorai.ru">info@raptorai.ru</a></div><!--/fsvc-->'
+        blk = f'<!--fsvc-->{STY}<div class="footer-svc" role="navigation" aria-label="Услуги и кейсы"><b>Услуги</b>{L(SVC)}<b>Кейсы</b>{L(CASES)}<b>Компания</b><a href="/o-kompanii.html">О компании</a><a href="/ceny.html">Цены</a><a href="/skolko-stoit-ii-agent.html">Сколько стоит ИИ-агент</a><a href="/chatgpt-ili-claude.html">Какую нейросеть выбрать</a><a href="/kontakty.html">Контакты</a><a href="tel:+77071875018">+7 707 187 50 18</a><a href="mailto:info@raptorai.ru">info@raptorai.ru</a></div><!--/fsvc-->'
         open(p, 'w', encoding='utf-8').write(s[:m.end()] + blk + s[m.end():]); n += 1
     print('footer_links: страниц', n)
 def run():

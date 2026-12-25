@@ -9,15 +9,22 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import niche_pages as NP
 from niches_new import NEW
 from core_pages import CORE
+from models_pages import MODELS
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PUB = ROOT / "public"
 SITE = "https://www.raptorai.ru/"
-ALL = NP.NICHES + NEW + CORE
+ALL = NP.NICHES + NEW + CORE + MODELS
 PARENT = ("ai-agent-dlya-biznesa.html", "ИИ-агент для бизнеса")
 
-RELATED = [(n["slug"], n["crumb"]) for n in CORE] + [(n["slug"], n["crumb"]) for n in NP.NICHES + NEW] + [
+TOP = [(n["slug"], n["crumb"]) for n in CORE + MODELS]
+RELATED = TOP[:3] + [(n["slug"], n["crumb"]) for n in NP.NICHES + NEW] + [
     ("vnedrenie-ii-v-biznes.html", "Внедрение ИИ в бизнес"), ("raptor-guard.html", "Raptor Guard")]
+
+
+def related_for(slug):
+    pool = TOP + [("vnedrenie-ii-v-biznes.html", "Внедрение ИИ в бизнес")] if slug in dict(TOP) else RELATED
+    return [r for r in pool if r[0] != slug][:9]
 
 
 TOOLS = "".join(f'<img src="assets/logos/{f}" alt="{a}" title="{a}" width="28" height="28" loading="lazy">' for f, a in (
@@ -97,7 +104,7 @@ def head(src, n):
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
     ]
     h += "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)
-    h += '<link rel="stylesheet" href="/css/niche.css?v=1">\n'
+    h += '<link rel="stylesheet" href="/css/niche.css?v=3">\n'
     if n.get("showcase"):
         h += f'<link rel="stylesheet" href="{n["showcase"]["css"]}">\n'
     return h + "</head>"
@@ -141,7 +148,12 @@ def build(n, src):
     facts = re.search(r'<div class="wrap"><ul class="facts">.*?</ul></div>', src, re.S).group(0)
     hero += facts + "</section>"
     stats = re.search(r'<section class="stats-band".*?</section>', src, re.S).group(0)
-    hero += "\n" + stats
+    stats_html = stats
+    s_short = (f'<section class="nx-ans-s" aria-label="Коротко"><div class="wrap"><div class="nx-ans">'
+               f'<p class="nx-ans-t"><b>Коротко:</b> {html.escape(n.get("answer") or n.get("short") or n["desc"])}</p>'
+               f'<ul><li><span>Цена</span>от 4 990 ₽</li><li><span>Запуск</span>3-7 дней</li>'
+               f'<li><span>Гарантия</span>30 дней</li><li><span>Оплата</span>50% / 50%</li></ul></div></div></section>')
+    hero += "\n" + s_short + "\n" + stats_html
 
     num = 1
     caps = "".join(
@@ -210,7 +222,7 @@ def build(n, src):
              f'<div class="faq">{"".join(f"<details class=\"faq-item\"><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>" for q, a in faq)}</div>'
              f'</div></section>')
     num += 1
-    rel = [r for r in RELATED if r[0] != n["slug"]][:9]
+    rel = related_for(n["slug"])
     s_rel = (f'<section class="s s-2" id="related"><div class="wrap">'
              f'{sh(num, "Другие решения", "ИИ-агенты и автоматизация под другие задачи и отрасли.")}'
              f'<div class="nx-rel">{"".join(f"<a href=\"/{u}\">{html.escape(t)}</a>" for u, t in rel)}</div></div></section>')
