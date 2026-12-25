@@ -11,15 +11,16 @@ from niches_new import NEW
 from core_pages import CORE
 from models_pages import MODELS
 from kz_pages import KZ
+from niches_w3 import W3
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PUB = ROOT / "public"
 SITE = "https://www.raptorai.ru/"
-ALL = NP.NICHES + NEW + CORE + MODELS  # KZ (tools/kz_pages.py) - для будущего сайта на .kz, на raptorai.ru не публикуем
+ALL = NP.NICHES + NEW + W3 + CORE + MODELS  # KZ (tools/kz_pages.py) - для будущего сайта на .kz, на raptorai.ru не публикуем
 PARENT = ("ai-agent-dlya-biznesa.html", "ИИ-агент для бизнеса")
 
 TOP = [(n["slug"], n["crumb"]) for n in CORE + MODELS]
-RELATED = TOP[:3] + [(n["slug"], n["crumb"]) for n in NP.NICHES + NEW] + [
+RELATED = TOP[:3] + [(n["slug"], n["crumb"]) for n in NP.NICHES + NEW + W3] + [
     ("vnedrenie-ii-v-biznes.html", "Внедрение ИИ в бизнес"), ("raptor-guard.html", "Raptor Guard")]
 
 

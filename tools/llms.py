@@ -7,7 +7,7 @@ import niche_pages as NP
 from niches_new import NEW
 from core_pages import CORE
 from models_pages import MODELS
-from kz_pages import KZ
+from niches_w3 import W3
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PUB = ROOT / "public"
@@ -63,7 +63,7 @@ def main():
         "## Решения по отраслям и задачам",
         "",
     ]
-    lines += [f"- [{n['crumb']}]({SITE}{n['slug']}): {first_sentence(n['desc'])}" for n in NP.NICHES + NEW]
+    lines += [f"- [{n['crumb']}]({SITE}{n['slug']}): {first_sentence(n['desc'])}" for n in NP.NICHES + NEW + W3]
     lines += [
         "",
         "## Кейсы",
