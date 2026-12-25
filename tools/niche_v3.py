@@ -98,6 +98,8 @@ def head(src, n):
     ]
     h += "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)
     h += '<link rel="stylesheet" href="/css/niche.css?v=1">\n'
+    if n.get("showcase"):
+        h += f'<link rel="stylesheet" href="{n["showcase"]["css"]}">\n'
     return h + "</head>"
 
 
@@ -120,6 +122,8 @@ def build(n, src):
         body_start = body_start.replace(f'href="#{a}"', f'href="/#{a}"')
     tail = src[src.index("</main>"):]
     tail = tail.replace("</body>", '<script src="/js/niche.js?v=1" defer></script>\n</body>', 1)
+    if n.get("showcase", {}).get("js"):
+        tail = tail.replace("</body>", f'<script src="{n["showcase"]["js"]}" defer></script>\n</body>', 1)
 
     who, staff = n["who"], n["staff"]
     h1 = strip_tags(n["h1"])
@@ -148,6 +152,13 @@ def build(n, src):
               f'<div class="nx-cap"><div class="nx-cap-list">{caps}</div>'
               f'<div class="nx-cap-demo nx-anim">{chat_card(n["agent_name"], "")}</div></div></div></section>')
     num += 1
+    s_show = ""
+    if n.get("showcase"):
+        sc = n["showcase"]
+        blk = (ROOT / "tools/blocks" / sc["file"]).read_text(encoding="utf-8")
+        s_show = (f'<section class="s s-2" id="primery"><div class="wrap">{sh(num, html.escape(sc["h2"]), html.escape(sc["sub"]))}</div>'
+                  f'<div class="wrap cl-wide">{blk}</div></section>')
+        num += 1
     a, b, c, d = n["ba_metric"]
     s_ba = (f'<section class="s s-2" id="compare"><div class="wrap">'
             f'{sh(num, html.escape(n.get("ba_h2", "Один вопрос: бот с кнопками и ИИ-агент")), html.escape(n.get("ba_sub", "Обычный бот отвечает по шаблону и теряет клиента. ИИ-агент понимает вопрос своими словами и доводит до результата.")))}'
@@ -207,7 +218,7 @@ def build(n, src):
     s_ct = renumber(section(src, "contact").replace('<div class="sh-n">', '<div class="sh-n">', 1), num)
     s_ct = re.sub(r'(<div class="ct-info"><div class="sh-n">)\d+', r"\g<1>%02d" % num, s_ct)
 
-    main = '<main id="main">\n' + "\n".join([hero, s_caps, s_ba, s_ex, s_cases, s_how, s_price, s_rev, s_faq, s_rel, s_ct]) + "\n"
+    main = '<main id="main">\n' + "\n".join([hero, s_caps, s_show, s_ba, s_ex, s_cases, s_how, s_price, s_rev, s_faq, s_rel, s_ct]) + "\n"
     return head(src, n) + "\n" + body_start + main + tail
 
 

@@ -8,7 +8,7 @@ SVC = [('vnedrenie-ii-v-biznes.html','Внедрение ИИ в бизнес'),
 CASES = [('case-ozon-optovye-zakazy.html','Кейс: ИИ-панель для Ozon'),('case-ii-konsultant-turfirma.html','Кейс: ИИ-консультант турфирмы'),('case-ii-analitik-reklamy.html','Кейс: ИИ-аналитик рекламы'),('case-amocrm-poryadok.html','Кейс: порядок в amoCRM'),('case-katalog.html','Кейс: агент по каталогу магазина'),('case-nakladnye-1c.html','Кейс: накладные в 1С'),('case-tehnostroy.html','Кейс: в 6 раз больше клиентов')]
 STY = ('<style>.footer-svc{display:block;width:100%;max-width:1100px;flex:1 1 100%;box-sizing:border-box;margin:18px auto 0;padding:0 16px;font-size:13px;line-height:1.6;text-align:center;opacity:.8;overflow-wrap:anywhere}'
        '.footer-svc a{display:inline-block;color:inherit;margin:4px 9px}.footer-svc b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-top:8px}</style>')
-SKIP = ('index.html', 'privacy.html', 'consent.html')
+SKIP = ('index.html', 'privacy.html', 'consent.html', 'primery-claude.html')
 def apply(files):
     n = 0
     for p in files:
