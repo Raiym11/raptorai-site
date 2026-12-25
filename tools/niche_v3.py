@@ -17,6 +17,12 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 PUB = ROOT / "public"
 SITE = "https://www.raptorai.ru/"
 ALL = NP.NICHES + NEW + W3 + CORE + MODELS  # KZ (tools/kz_pages.py) - для будущего сайта на .kz, на raptorai.ru не публикуем
+from ex4 import EX4  # 4-й уникальный пример на каждую страницу
+for _n in ALL:
+    if _n["slug"] in EX4 and len(_n["panes"]) < 4:
+        _t, _p = EX4[_n["slug"]]
+        _n["tabs"] = list(_n["tabs"]) + [_t]
+        _n["panes"] = list(_n["panes"]) + [_p]
 PARENT = ("ai-agent-dlya-biznesa.html", "ИИ-агент для бизнеса")
 
 TOP = [(n["slug"], n["crumb"]) for n in CORE + MODELS]
@@ -106,7 +112,7 @@ def head(src, n):
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
     ]
     h += "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)
-    h += '<link rel="stylesheet" href="/css/niche.css?v=3">\n'
+    h += '<link rel="stylesheet" href="/css/niche.css?v=4">\n'
     if n.get("showcase"):
         h += f'<link rel="stylesheet" href="{n["showcase"]["css"]}">\n'
     return h + "</head>"

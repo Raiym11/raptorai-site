@@ -48,7 +48,7 @@
 .nx-ba-c.ok .nx-ba-m b{color:var(--accent)}
 
 /* Примеры диалогов (на тёмном фоне) */
-.nx-ex{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.nx-ex{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
 .nx-ex-c{background:var(--ink-2);border:1px solid var(--line-dk);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px}
 .nx-ex-t{display:flex;align-items:center;gap:10px;font:600 13px/1.2 var(--f-body);color:var(--accent-dk)}
 .nx-ex-c h3{font:800 19px/1.25 var(--f-head);margin:0;color:var(--paper)}
