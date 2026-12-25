@@ -366,12 +366,34 @@ def models(src):
                  [s1, s2, s3, s4, s5], ld)
 
 
+def case_old(src, d):
+    """Старые кейсы (каталог, накладные 1С, ТехноСтрой): данные в tools/blocks/cases_old.json."""
+    chips = "".join(f"<span>{html.escape(x)}</span>" for x in d["stack"])
+    kpis = "".join(f'<div class="pg-kpi"><b>{html.escape(a)}</b><span>{html.escape(b)}</span></div>' for a, b in d["kpis"])
+    s1 = f'<section class="s" id="zadacha"><div class="wrap">{sh(1, "Что было до", html.escape(d["task"]))}</div></section>'
+    s2 = (f'<section class="s s-2" id="reshenie"><div class="wrap">{sh(2, "Что сделали", html.escape(d["solution"]))}'
+          f'<div class="pg-chips">{chips}</div></div></section>')
+    s3 = (f'<section class="s" id="rezultat"><div class="wrap">{sh(3, "Результат в цифрах", "Что изменилось после запуска.")}'
+          f'<div class="pg-kpis">{kpis}</div>'
+          f'<p class="pg-more"><a href="{d["cta"][0]}">{html.escape(d["cta"][1])}</a></p></div></section>')
+    secs = [s1, s2, s3]
+    faq = next((x for x in d["ld"] if x.get("@type") == "FAQPage"), None)
+    if faq:
+        items = "".join(f'<details class="faq-item"><summary>{html.escape(q["name"])}</summary><p>{html.escape(q["acceptedAnswer"]["text"])}</p></details>'
+                        for q in faq["mainEntity"])
+        secs.append(f'<section class="s s-2" id="faq"><div class="wrap">{sh(4, "Частые вопросы", "Коротко о проекте.")}<div class="faq">{items}</div></div></section>')
+    sub = f'<span class="pg-badge-inline">{html.escape(d["badge"])}</span>'
+    return shell(src, d["slug"], d["title"], d["desc"], "Кейс: " + d["crumb"], html.escape(d["h1"]), sub, secs, d["ld"])
+
+
 def main():
     src = (PUB / "index.html").read_text(encoding="utf-8")
     src = re.sub(r"<!--fsvc-->.*?<!--/fsvc-->", "", src, flags=re.S)
     for slug, fn in (("kontakty.html", contacts), ("o-kompanii.html", about), ("ceny.html", prices), ("vnedrenie-ii-v-biznes.html", vnedrenie), ("raptor-guard.html", guard), ("skolko-stoit-ii-agent.html", cost), ("chatgpt-ili-claude.html", models)):
         (PUB / slug).write_text(fn(src), encoding="utf-8")
         print("ok", slug)
+    for d in json.loads((ROOT / "tools/blocks/cases_old.json").read_text(encoding="utf-8")):
+        (PUB / d["slug"]).write_text(case_old(src, d), encoding="utf-8"); print("ok", d["slug"])
     for slug, idx, title, desc, rel in CASES:
         (PUB / slug).write_text(case_page(src, slug, idx, title, desc, rel), encoding="utf-8")
         print("ok", slug)
