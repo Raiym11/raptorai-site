@@ -8,15 +8,16 @@ import html, json, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import niche_pages as NP
 from niches_new import NEW
+from core_pages import CORE
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PUB = ROOT / "public"
 SITE = "https://www.raptorai.ru/"
-ALL = NP.NICHES + NEW
+ALL = NP.NICHES + NEW + CORE
 PARENT = ("ai-agent-dlya-biznesa.html", "ИИ-агент для бизнеса")
 
-RELATED = [("ai-agent-dlya-biznesa.html", "ИИ-агент для бизнеса")] + [(n["slug"], n["crumb"]) for n in ALL] + [
-    ("telegram-bot-s-ii.html", "Телеграм-бот с ии"), ("avtomatizaciya-n8n.html", "Автоматизация на n8n")]
+RELATED = [(n["slug"], n["crumb"]) for n in CORE] + [(n["slug"], n["crumb"]) for n in NP.NICHES + NEW] + [
+    ("vnedrenie-ii-v-biznes.html", "Внедрение ИИ в бизнес"), ("raptor-guard.html", "Raptor Guard")]
 
 
 TOOLS = "".join(f'<img src="assets/logos/{f}" alt="{a}" title="{a}" width="28" height="28" loading="lazy">' for f, a in (
@@ -58,6 +59,20 @@ def chat_card(name, inner, attrs=""):
             f'<div><b>{html.escape(name)}</b><small>в работе</small></div></div><div class="nx-msgs">{inner}</div></div>')
 
 
+def faqs(n):
+    have = {q for q, _ in n["faq"]}
+    return n["faq"] + [x for x in NP.FAQ_COMMON if x[0] not in have and not n.get("no_common")]
+
+
+def parent(n):
+    return n.get("parent", PARENT)
+
+
+def crumbs(n, url):
+    items = [("RaptorAI", SITE)] + ([(parent(n)[1], SITE + parent(n)[0])] if parent(n) else []) + [(n["crumb"], url)]
+    return [{"@type": "ListItem", "position": i + 1, "name": a, "item": b} for i, (a, b) in enumerate(items)]
+
+
 def head(src, n):
     h = src[:src.index("</head>")]
     h = re.sub(r'\s*<script type="application/ld\+json">.*?</script>', "", h, flags=re.S)
@@ -72,15 +87,12 @@ def head(src, n):
         h = re.sub(r'(<meta (?:property|name)="%s" content=")[^"]*' % p, r"\g<1>" + html.escape(desc), h)
     h = re.sub(r'(<meta property="og:url" content=")[^"]*', r"\g<1>" + url, h)
     h = re.sub(r'(<link rel="canonical" href=")[^"]*', r"\g<1>" + url, h)
-    faq = n["faq"] + NP.FAQ_COMMON
+    faq = faqs(n)
     ld = [
         {"@context": "https://schema.org", "@type": "Service", "name": n["name"], "serviceType": n["name"], "description": desc,
          "url": url, "provider": {"@type": "ProfessionalService", "@id": SITE + "#organization", "name": "RaptorAI", "url": SITE},
          "areaServed": ["RU", "KZ"], "offers": {"@type": "Offer", "price": "4990", "priceCurrency": "RUB", "url": url}},
-        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "RaptorAI", "item": SITE},
-            {"@type": "ListItem", "position": 2, "name": n.get("parent", PARENT)[1], "item": SITE + n.get("parent", PARENT)[0]},
-            {"@type": "ListItem", "position": 3, "name": n["crumb"], "item": url}]},
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": crumbs(n, url)},
         {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
     ]
@@ -92,6 +104,12 @@ def head(src, n):
 DEFAULTS = {"ba_metric": ("Клиент ушёл", "не дождался ответа", "Заявка", "в CRM в том же диалоге"),
             "funnel": ("Все обращения", "Целевые", "Готовы купить", "Менеджер получает только готовых"),
             "night": "Отвечает, когда менеджеры спят"}
+
+
+def crumb_html(n):
+    if parent(n):
+        return f'<a href="/{parent(n)[0]}">{parent(n)[1]}</a> / {html.escape(n["crumb"])}'
+    return f'<a href="/">RaptorAI</a> / {html.escape(n["crumb"])}'
 
 
 def build(n, src):
@@ -107,11 +125,11 @@ def build(n, src):
     h1 = strip_tags(n["h1"])
     hero_pane = n["panes"][0]
     hero = (f'<section class="hero" id="top-hero"><div class="wrap"><div class="hero-panel"><div class="hero-grid">'
-            f'<div class="hero-txt"><p class="hero-chip nx-crumb"><a href="/{n.get("parent", PARENT)[0]}">{n.get("parent", PARENT)[1]}</a> / {html.escape(n["crumb"])}</p>'
+            f'<div class="hero-txt"><p class="hero-chip nx-crumb">{crumb_html(n)}</p>'
             f'<h1>{html.escape(h1)}</h1><p class="hero-sub">{html.escape(n["sub"])}</p>'
             f'<ul class="nx-ben">{"".join(f"<li>{html.escape(b)}</li>" for b in n["benefits"])}</ul>'
             f'<div class="hero-btns"><a href="#contact" class="btn btn-ink">Получить расчёт за 1 минуту</a>'
-            f'<a href="#examples" class="btn btn-line">Примеры диалогов</a></div>'
+            f'<a href="#examples" class="btn btn-line">{html.escape(n.get("btn2", "Примеры диалогов"))}</a></div>'
             f'<p class="hero-price"><b>от 4 990 ₽</b><span>цена и срок до старта</span></p>'
             f'<div class="nx-tools"><span>Работаем с</span>{TOOLS}</div></div>'
             f'<div class="hero-vis nx-anim nx-hero-chat">{chat_card(n["agent_name"], msgs_html(hero_pane["msgs"], who))}</div>'
@@ -132,11 +150,11 @@ def build(n, src):
     num += 1
     a, b, c, d = n["ba_metric"]
     s_ba = (f'<section class="s s-2" id="compare"><div class="wrap">'
-            f'{sh(num, "Один вопрос: бот с кнопками и ИИ-агент", "Обычный бот отвечает по шаблону и теряет клиента. ИИ-агент понимает вопрос своими словами и доводит до результата.")}'
-            f'<div class="nx-ba"><div class="nx-ba-c"><h3>Бот с кнопками <em>было</em></h3>'
+            f'{sh(num, html.escape(n.get("ba_h2", "Один вопрос: бот с кнопками и ИИ-агент")), html.escape(n.get("ba_sub", "Обычный бот отвечает по шаблону и теряет клиента. ИИ-агент понимает вопрос своими словами и доводит до результата.")))}'
+            f'<div class="nx-ba"><div class="nx-ba-c"><h3>{html.escape(n.get("ba_l0", "Бот с кнопками"))} <em>было</em></h3>'
             f'<div class="nx-chat"><div class="nx-msgs" data-nx-scene="{html.escape(n["ba_s0"])}"></div></div>'
             f'<p class="nx-ba-m"><b>{html.escape(a)}</b>{html.escape(b)}</p></div>'
-            f'<div class="nx-ba-c ok"><h3>ИИ-агент RaptorAI <em>стало</em></h3>'
+            f'<div class="nx-ba-c ok"><h3>{html.escape(n.get("ba_l1", "ИИ-агент RaptorAI"))} <em>стало</em></h3>'
             f'<div class="nx-chat"><div class="nx-msgs" data-nx-scene="{html.escape(n["ba_s1"])}"></div></div>'
             f'<p class="nx-ba-m"><b>{html.escape(c)}</b>{html.escape(d)}</p></div></div></div></section>')
     num += 1
@@ -157,7 +175,7 @@ def build(n, src):
     fun = (f'<div class="nx-fun"><div><b>100%</b>{html.escape(f1)}</div><div><b>→</b>{html.escape(f2)}</div>'
            f'<div><b>→</b>{html.escape(f3)}</div><div><b>{html.escape(n["night"])}</b>{html.escape(f4)}</div></div>')
     s_ex = (f'<section class="s s-ink" id="examples"><div class="wrap">'
-            f'{sh(num, "Как это выглядит в работе", "Примеры диалогов агента и то, что получает ваша команда. Переписка показана для примера, под ваш бизнес настраиваем отдельно.")}'
+            f'{sh(num, "Как это выглядит в работе", html.escape(n.get("ex_sub", "Примеры диалогов агента и то, что получает ваша команда. Переписка показана для примера, под ваш бизнес настраиваем отдельно.")))}'
             f'<div class="nx-ex">{"".join(cards)}</div>{fun}</div></section>')
     num += 1
     s_cases = renumber(section(src, "cases"), num)
@@ -175,7 +193,7 @@ def build(n, src):
     num += 1
     s_rev = renumber(section(src, "testimonials"), num)
     num += 1
-    faq = n["faq"] + NP.FAQ_COMMON
+    faq = faqs(n)
     s_faq = (f'<section class="s" id="faq"><div class="wrap">'
              f'{sh(num, "Частые вопросы", "Коротко о том, что обычно спрашивают перед началом работы.")}'
              f'<div class="faq">{"".join(f"<details class=\"faq-item\"><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>" for q, a in faq)}</div>'

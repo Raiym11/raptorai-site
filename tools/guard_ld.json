@@ -1,0 +1,59 @@
+{
+ "@context": "https://schema.org",
+ "@type": "Service",
+ "name": "Raptor Guard - сопровождение ИИ-агентов и автоматизаций",
+ "serviceType": "Техническая поддержка и сопровождение ИИ-агентов",
+ "description": "Сопровождение ИИ-агентов и автоматизаций после запуска: контроль работы, приоритетная поддержка, доработки внутри проекта. От 3 000 ₽ в месяц.",
+ "url": "https://www.raptorai.ru/raptor-guard.html",
+ "provider": {
+  "@type": "ProfessionalService",
+  "@id": "https://www.raptorai.ru/#organization",
+  "name": "RaptorAI",
+  "url": "https://www.raptorai.ru/"
+ },
+ "areaServed": [
+  "RU",
+  "KZ"
+ ],
+ "offers": [
+  {
+   "@type": "Offer",
+   "name": "Raptor Guard Lite",
+   "price": "3000",
+   "priceCurrency": "RUB",
+   "url": "https://www.raptorai.ru/raptor-guard.html",
+   "priceSpecification": {
+    "@type": "UnitPriceSpecification",
+    "price": "3000",
+    "priceCurrency": "RUB",
+    "unitText": "месяц"
+   }
+  },
+  {
+   "@type": "Offer",
+   "name": "Raptor Guard Pro",
+   "price": "6000",
+   "priceCurrency": "RUB",
+   "url": "https://www.raptorai.ru/raptor-guard.html",
+   "priceSpecification": {
+    "@type": "UnitPriceSpecification",
+    "price": "6000",
+    "priceCurrency": "RUB",
+    "unitText": "месяц"
+   }
+  },
+  {
+   "@type": "Offer",
+   "name": "Raptor Guard Business",
+   "price": "9000",
+   "priceCurrency": "RUB",
+   "url": "https://www.raptorai.ru/raptor-guard.html",
+   "priceSpecification": {
+    "@type": "UnitPriceSpecification",
+    "price": "9000",
+    "priceCurrency": "RUB",
+    "unitText": "месяц"
+   }
+  }
+ ]
+}

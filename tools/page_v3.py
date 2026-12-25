@@ -30,7 +30,7 @@ def head(src, slug, title, desc, crumb, ld_extra):
         {"@type": "ListItem", "position": 1, "name": "RaptorAI", "item": SITE},
         {"@type": "ListItem", "position": 2, "name": crumb, "item": url}]}] + ld_extra
     h += "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)
-    h += '<link rel="stylesheet" href="/css/niche.css?v=2">\n<link rel="stylesheet" href="/css/pages.css?v=1">\n'
+    h += '<link rel="stylesheet" href="/css/niche.css?v=2">\n<link rel="stylesheet" href="/css/pages.css?v=3">\n'
     return h + "</head>"
 
 
@@ -213,10 +213,55 @@ def vnedrenie(src):
                  [s1, s2, s3, s4, s5], ld)
 
 
+def guard(src):
+    feats = [("fa-solid fa-bell", "Сбои не проходят тихо", "Сервисы меняют API, токены истекают, сайты обновляются. Мы замечаем это раньше, чем вы потеряете заявки."),
+             ("fa-solid fa-bolt", "Ответ в приоритете", "Ваши задачи идут вне очереди: пишете - мы берём в работу как можно скорее."),
+             ("fa-solid fa-gauge-high", "Система становится лучше", "Оптимизируем промпты, сценарии и расходы на ии, чтобы она работала быстрее и дешевле."),
+             ("fa-solid fa-screwdriver-wrench", "Доработки бесплатно", "Мелкие правки - всегда бесплатно. Новые доработки внутри проекта - из ежемесячного банка пакета.")]
+    cards = "".join(f'<div class="vn-card"><i class="{ic}"></i><b>{html.escape(t)}</b><span>{html.escape(d)}</span></div>' for ic, t, d in feats)
+    s1 = (f'<section class="s" id="chto"><div class="wrap">{sh(1, "Поддержка, которая не ждёт поломки", "Raptor Guard - ежемесячное сопровождение ИИ-агентов, ботов и автоматизаций, которые мы запустили.")}'
+          f'<div class="vn-grid g2">{cards}</div></div></section>')
+    tiers = [("Lite", "3 000", "2 100 ₽/мес · 25 200 ₽ за год вместо 36 000 ₽", False,
+              ["Приоритетное обслуживание: ответ как можно скорее", "Контроль за системой каждую неделю", "Мелкие правки бесплатно", "Банк на доработки 5 000 ₽ в месяц"]),
+             ("Pro", "6 000", "4 200 ₽/мес · 50 400 ₽ за год вместо 72 000 ₽", True,
+              ["Приоритетное обслуживание: ответ как можно скорее", "Контроль за системой каждые 3 дня", "Регулярная оптимизация вашей системы",
+               "Скидка 5% на следующие заказы", "Мелкие правки бесплатно", "Банк на доработки 9 000 ₽ в месяц"]),
+             ("Business", "9 000", "6 300 ₽/мес · 75 600 ₽ за год вместо 108 000 ₽", False,
+              ["Приоритетное обслуживание: ответ как можно скорее", "Контроль за системой каждый день", "Регулярная оптимизация вашей системы",
+               "Дополнительная безопасность вашей системы", "Скидка 10% на следующие заказы", "Мелкие правки бесплатно",
+               "Банк на доработки 15 000 ₽ в месяц", "Бот в Телеграме с регулярными отчётами"])]
+    tw = "".join(
+        f'<div class="pg-tier{" hot" if hot else ""}">{"<em class=\"pg-badge\">Популярный</em>" if hot else ""}<b>Raptor Guard {n}</b>'
+        f'<p class="pr">{pr} ₽<small>/ мес</small></p><p class="pg-year">За год: {html.escape(y)}</p>'
+        f'<ul class="pg-feat">{"".join(f"<li>{html.escape(x)}</li>" for x in li)}</ul>'
+        f'<a href="#contact" class="btn {"btn-ink" if hot else "btn-line"}">Подключить {n}</a></div>' for n, pr, y, hot, li in tiers)
+    s2 = (f'<section class="s s-2" id="pakety"><div class="wrap">{sh(2, "Выберите уровень защиты", "Оплата за год - скидка 30%, это почти 4 месяца сопровождения в подарок.")}'
+          f'<div class="pg-tiers">{tw}</div></div></section>')
+    s3 = (f'<section class="s" id="bank"><div class="wrap">{sh(3, "Как работает банк на доработки", "Ежемесячная сумма на новые доработки внутри вашего проекта.")}'
+          f'<div class="pg-text"><p>Например, вы хотите обновить дизайн панели аналитики: оцениваем работу и покрываем её из банка. '
+          f'Исправление ошибок и мелкие правки бесплатны и из банка не списываются.</p>'
+          f'<p>Банк не копится: неиспользованный остаток сгорает и на следующий месяц не переносится. Новые отдельные проекты '
+          f'(например, другой ИИ-агент, не связанный с текущей системой) в банк не входят - их считаем отдельно. '
+          f'Если доработка дороже банка, называем цену заранее, до начала работы.</p>'
+          f'<p>Если стоимость вашего проекта от 50 000 ₽, первый месяц Raptor Guard после сдачи - в подарок. Пакет можно сменить в любой момент.</p></div></div></section>')
+    s4 = V.renumber(V.section(src, "testimonials"), 4)
+    faq = json.loads((ROOT / "tools/core_faq.json").read_text(encoding="utf-8"))["raptor-guard.html"]
+    s5 = (f'<section class="s s-2" id="faq"><div class="wrap">{sh(5, "Частые вопросы", "Коротко о сопровождении.")}'
+          f'<div class="faq">{"".join(f"<details class=\"faq-item\"><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>" for q, a in faq)}</div></div></section>')
+    ld = [json.loads((ROOT / "tools/guard_ld.json").read_text(encoding="utf-8")),
+          {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+              {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]
+    return shell(src, "raptor-guard.html", "Raptor Guard: сопровождение ИИ-агентов и автоматизаций | RaptorAI",
+                 "Raptor Guard - сопровождение ИИ-агентов и автоматизаций после запуска: контроль, приоритетная поддержка, бесплатные доработки. От 3 000 ₽ в месяц, скидка 30% за год.",
+                 "Raptor Guard", "Raptor Guard: ваша система всегда в&nbsp;строю",
+                 "Следим за работой, чиним и улучшаем, пока вы занимаетесь бизнесом. От 3 000 ₽ в месяц, скидка 30% при оплате за год.",
+                 [s1, s2, s3, s4, s5], ld)
+
+
 def main():
     src = (PUB / "index.html").read_text(encoding="utf-8")
     src = re.sub(r"<!--fsvc-->.*?<!--/fsvc-->", "", src, flags=re.S)
-    for slug, fn in (("kontakty.html", contacts), ("o-kompanii.html", about), ("ceny.html", prices), ("vnedrenie-ii-v-biznes.html", vnedrenie)):
+    for slug, fn in (("kontakty.html", contacts), ("o-kompanii.html", about), ("ceny.html", prices), ("vnedrenie-ii-v-biznes.html", vnedrenie), ("raptor-guard.html", guard)):
         (PUB / slug).write_text(fn(src), encoding="utf-8")
         print("ok", slug)
     for slug, idx, title, desc, rel in CASES:
