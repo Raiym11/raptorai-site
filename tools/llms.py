@@ -6,10 +6,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import niche_pages as NP
 from niches_new import NEW
 from core_pages import CORE
-try:
-    from models_pages import MODELS
-except ImportError:
-    MODELS = []
+from models_pages import MODELS
+from kz_pages import KZ
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PUB = ROOT / "public"
@@ -65,7 +63,7 @@ def main():
         "## Решения по отраслям и задачам",
         "",
     ]
-    lines += [f"- [{n['crumb']}]({SITE}{n['slug']}): {first_sentence(n['desc'])}" for n in NP.NICHES + NEW]
+    lines += [f"- [{n['crumb']}]({SITE}{n['slug']}): {first_sentence(n['desc'])}" for n in NP.NICHES + NEW + KZ]
     lines += [
         "",
         "## Кейсы",

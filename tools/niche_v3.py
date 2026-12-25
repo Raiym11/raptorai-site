@@ -10,11 +10,12 @@ import niche_pages as NP
 from niches_new import NEW
 from core_pages import CORE
 from models_pages import MODELS
+from kz_pages import KZ
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PUB = ROOT / "public"
 SITE = "https://www.raptorai.ru/"
-ALL = NP.NICHES + NEW + CORE + MODELS
+ALL = NP.NICHES + NEW + CORE + MODELS + KZ
 PARENT = ("ai-agent-dlya-biznesa.html", "ИИ-агент для бизнеса")
 
 TOP = [(n["slug"], n["crumb"]) for n in CORE + MODELS]
@@ -98,7 +99,7 @@ def head(src, n):
     ld = [
         {"@context": "https://schema.org", "@type": "Service", "name": n["name"], "serviceType": n["name"], "description": desc,
          "url": url, "provider": {"@type": "ProfessionalService", "@id": SITE + "#organization", "name": "RaptorAI", "url": SITE},
-         "areaServed": ["RU", "KZ"], "offers": {"@type": "Offer", "price": "4990", "priceCurrency": "RUB", "url": url}},
+         "areaServed": n.get("area", ["RU", "KZ"]), "offers": {"@type": "Offer", "price": n.get("price_num", "4990"), "priceCurrency": n.get("currency", "RUB"), "url": url}},
         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": crumbs(n, url)},
         {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
@@ -141,7 +142,7 @@ def build(n, src):
             f'<ul class="nx-ben">{"".join(f"<li>{html.escape(b)}</li>" for b in n["benefits"])}</ul>'
             f'<div class="hero-btns"><a href="#contact" class="btn btn-ink">Получить расчёт за 1 минуту</a>'
             f'<a href="#examples" class="btn btn-line">{html.escape(n.get("btn2", "Примеры диалогов"))}</a></div>'
-            f'<p class="hero-price"><b>от 4 990 ₽</b><span>цена и срок до старта</span></p>'
+            f'<p class="hero-price"><b>{n.get("price_txt", "от 4 990 ₽")}</b><span>цена и срок до старта</span></p>'
             f'<div class="nx-tools"><span>Работаем с</span>{TOOLS}</div></div>'
             f'<div class="hero-vis nx-anim nx-hero-chat">{chat_card(n["agent_name"], msgs_html(hero_pane["msgs"], who))}</div>'
             f'</div></div></div>')
@@ -151,7 +152,7 @@ def build(n, src):
     stats_html = stats
     s_short = (f'<section class="nx-ans-s" aria-label="Коротко"><div class="wrap"><div class="nx-ans">'
                f'<p class="nx-ans-t"><b>Коротко:</b> {html.escape(n.get("answer") or n.get("short") or n["desc"])}</p>'
-               f'<ul><li><span>Цена</span>от 4 990 ₽</li><li><span>Запуск</span>3-7 дней</li>'
+               f'<ul><li><span>Цена</span>{n.get("price_txt", "от 4 990 ₽")}</li><li><span>Запуск</span>3-7 дней</li>'
                f'<li><span>Гарантия</span>30 дней</li><li><span>Оплата</span>50% / 50%</li></ul></div></div></section>')
     hero += "\n" + s_short + "\n" + stats_html
 
@@ -207,7 +208,7 @@ def build(n, src):
     num += 1
     s_price = (f'<section class="s s-2" id="price"><div class="wrap">'
                f'{sh(num, "Сколько стоит", "Цену и срок называем до начала работы и фиксируем в смете.")}'
-               f'<div class="nx-price"><div><p class="p">от 4 990 ₽<small>/ проект</small></p>'
+               f'<div class="nx-price"><div><p class="p">{n.get("price_txt", "от 4 990 ₽")}<small>/ проект</small></p>'
                f'<p>{html.escape(n.get("start") or ("Стартовый вариант: " + n["name"] + " на одном канале с вашей базой знаний."))} '
                f'Когда увидите результат, расширим систему под остальные задачи.</p>'
                f'<div class="btns"><a href="#contact" class="btn btn-ink">Получить расчёт</a><a href="/#packages" class="btn btn-line">Все пакеты</a></div></div>'
