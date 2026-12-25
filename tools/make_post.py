@@ -70,6 +70,8 @@ def main(mod_name):
         print("ok", fn, words(p["body"]), "слов", mins, "(новая)" if fn not in have else "(обновлена)")
     sched.sort(key=lambda s: s["date"])
     sched_p.write_text(json.dumps(sched, ensure_ascii=False, indent=1), encoding="utf-8")
+    import blog_v3  # перевод в оформление сайта
+    blog_v3.run([str(ROOT / "queue" / f'blog-{p["slug"]}.html') for p in mod.POSTS])
 
 
 if __name__ == "__main__":
