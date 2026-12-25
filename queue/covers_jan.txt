@@ -1,0 +1,26 @@
+Обложки январских статей. Формат 1536x1024 (3:2), фотореализм, без текста на картинке.
+Сохранить как .webp в public/assets/blog/ с именем из строки «файл». Пока обложки нет, статья выходит без картинки.
+
+1) файл: yandexgpt-ili-gigachat-1.webp (5 января)
+Photorealistic photo, modern Moscow office meeting room, a laptop on a wooden table showing two chat windows side by side, soft winter daylight from a large window with snowy city view, shallow depth of field, calm business mood, natural colors, no text, no logos.
+
+2) файл: gde-hranit-dannye-ii-agenta-1.webp (8 января)
+Photorealistic photo, clean modern server room with rows of racks and soft blue indicator lights, a businesswoman with a tablet standing in the aisle, cinematic lighting, sense of security and order, shallow depth of field, no text, no logos.
+
+3) файл: chat-bot-vkontakte-i-max-1.webp (12 января)
+Photorealistic photo, a young woman at a beauty salon reception holding a smartphone with a chat conversation on screen, warm cozy interior, soft evening light, friendly atmosphere, shallow depth of field, no readable text, no logos.
+
+4) файл: avtomatizaciya-1c-s-ii-1.webp (15 января)
+Photorealistic photo, warehouse office desk with a stack of paper invoices next to a laptop showing an accounting table, a hand holding a smartphone photographing an invoice, shelves with boxes blurred in background, natural daylight, no readable text, no logos.
+
+5) файл: ii-agent-dlya-zayavok-avito-cian-1.webp (19 января)
+Photorealistic photo, real estate agent showing a bright modern apartment to a young couple, large windows, minimalist interior, a smartphone with incoming messages in the agent's hand, warm daylight, shallow depth of field, no readable text, no logos.
+
+6) файл: okupaemost-ii-agenta-1.webp (22 января)
+Photorealistic photo, small business owner at a desk looking at a laptop with a rising chart, calculator and notebook with handwritten numbers nearby, cup of coffee, warm morning light, optimistic mood, no readable text, no logos.
+
+7) файл: deepseek-dlya-biznesa-1.webp (26 января)
+Photorealistic photo, analyst in a modern office reviewing a long document and charts on two monitors, focused expression, evening city lights through the window, cool blue and warm lamp lighting, shallow depth of field, no readable text, no logos.
+
+8) файл: avtoposting-v-socseti-s-ii-1.webp (29 января)
+Photorealistic photo, marketer at a bright desk with a laptop showing a social media content calendar grid of colorful post previews, smartphone and notepad nearby, plants in background, soft daylight, creative mood, no readable text, no logos.
