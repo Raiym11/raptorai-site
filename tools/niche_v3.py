@@ -155,7 +155,6 @@ def build(n, src):
     hero = (f'<section class="hero" id="top-hero"><div class="wrap"><div class="hero-panel"><div class="hero-grid">'
             f'<div class="hero-txt"><p class="hero-chip nx-crumb">{crumb_html(n)}</p>'
             f'<h1>{html.escape(h1)}</h1><p class="hero-sub">{html.escape(n["sub"])}</p>'
-            f'<ul class="nx-ben">{"".join(f"<li>{html.escape(b)}</li>" for b in n["benefits"])}</ul>'
             f'<div class="hero-btns"><a href="#contact" class="btn btn-ink">Получить расчёт за 1 минуту</a>'
             f'<a href="#examples" class="btn btn-line">{html.escape(n.get("btn2", "Примеры диалогов"))}</a></div>'
             f'<p class="hero-price"><b>{n.get("price_txt", "от 4 990 ₽")}</b><span>цена и срок до старта</span></p>'
