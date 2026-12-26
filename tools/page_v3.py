@@ -373,10 +373,10 @@ def case_old(src, d):
     s1 = f'<section class="s" id="zadacha"><div class="wrap">{sh(1, "Задача" if d.get("note") else "Что было до", html.escape(d["task"]))}</div></section>'
     vid = (f'<div class="pg-case cs-video"><h3>Как это выглядит в работе</h3>' + (ROOT / d["video"]).read_text(encoding="utf-8") + '</div>') if d.get("video") else ''
     shot = (f'<figure class="case-demo-fig"><img src="{d["img"][0]}" alt="{html.escape(d["img"][1])}" width="1200" height="545" loading="lazy">'
-            f'<figcaption>Демо-интерфейс (расчётная модель)</figcaption></figure>') if d.get("img") else ''
+            f'<figcaption>{"Демо-интерфейс" if d.get("kpi_title") else "Демо-интерфейс (расчётная модель)"}</figcaption></figure>') if d.get("img") else ''
     s2 = (f'<section class="s s-2" id="reshenie"><div class="wrap">{sh(2, "Как работает" if d.get("note") else "Что сделали", html.escape(d["solution"]))}'
           f'<div class="pg-chips">{chips}</div>{shot}{vid}</div></section>')
-    s3 = (f'<section class="s" id="rezultat"><div class="wrap">{sh(3, "Расчётная модель" if d.get("note") else d.get("kpi_title", "Результат в цифрах"), "Вводные и расчёт для этой ниши." if d.get("note") else d.get("kpi_sub", "Что изменилось после запуска."))}'
+    s3 = (f'<section class="s" id="rezultat"><div class="wrap">{sh(3, d.get("kpi_title") or ("Расчётная модель" if d.get("note") else "Результат в цифрах"), d.get("kpi_sub") or ("Вводные и расчёт для этой ниши." if d.get("note") else "Что изменилось после запуска."))}'
           f'<div class="pg-kpis">{kpis}</div>'
           + (f'<p class="case-note">{html.escape(d["note"])}</p>' if d.get("note") else '') +
           f'<p class="pg-more"><a href="{d["cta"][0]}">{html.escape(d["cta"][1])}</a></p></div></section>')
