@@ -17,7 +17,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 PUB = ROOT / "public"
 SITE = "https://www.raptorai.ru/"
 ALL = NP.NICHES + NEW + W3 + CORE + MODELS  # KZ (tools/kz_pages.py) - для будущего сайта на .kz, на raptorai.ru не публикуем
-from ex4 import EX4  # 4-й уникальный пример на каждую страницу
+from ex4 import EX4
+from page_cases import PAGE_CASES  # 4-й уникальный пример на каждую страницу
 for _n in ALL:
     if _n["slug"] in EX4 and len(_n["panes"]) < 4:
         _t, _p = EX4[_n["slug"]]
@@ -218,6 +219,13 @@ def build(n, src):
             f'<div class="nx-ex">{"".join(cards)}</div>{fun}</div></section>')
     num += 1
     s_cases = renumber(section(src, "cases"), num)
+    if n["slug"] in PAGE_CASES:
+        arts = re.findall(r'<article class="case".*?</article>', s_cases, re.S)
+        own = PAGE_CASES[n["slug"]]
+        keep = arts[:max(0, 4 - len(own))]
+        new = own + keep
+        new = [re.sub(r'<span class="case-n">\d+</span>', f'<span class="case-n">{i+1:02d}</span>', x, count=1) for i, x in enumerate(new)]
+        s_cases = s_cases.replace("".join(arts), "".join(new), 1)
     num += 1
     s_how = renumber(section(src, "how"), num)
     num += 1
