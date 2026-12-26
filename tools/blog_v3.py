@@ -11,7 +11,7 @@ import niche_v3 as V
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PUB, Q = ROOT / "public", ROOT / "queue"
 SITE = "https://www.raptorai.ru/"
-CSS = '<link rel="stylesheet" href="/css/niche.css?v=7">\n<link rel="stylesheet" href="/css/pages.css?v=8">\n<link rel="stylesheet" href="/css/blog.css?v=2">\n'
+CSS = '<link rel="stylesheet" href="/css/niche.css?v=7">\n<link rel="stylesheet" href="/css/pages.css?v=9">\n<link rel="stylesheet" href="/css/blog.css?v=2">\n'
 
 
 def g(p, s, default=""):

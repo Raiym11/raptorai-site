@@ -30,7 +30,7 @@ def head(src, slug, title, desc, crumb, ld_extra):
         {"@type": "ListItem", "position": 1, "name": "RaptorAI", "item": SITE},
         {"@type": "ListItem", "position": 2, "name": crumb, "item": url}]}] + ld_extra
     h += "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)
-    h += '<link rel="stylesheet" href="/css/niche.css?v=7">\n<link rel="stylesheet" href="/css/pages.css?v=8">\n'
+    h += '<link rel="stylesheet" href="/css/niche.css?v=7">\n<link rel="stylesheet" href="/css/pages.css?v=9">\n'
     return h + "</head>"
 
 
