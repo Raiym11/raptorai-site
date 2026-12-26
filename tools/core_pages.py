@@ -222,7 +222,7 @@ CORE = [
             ("fa-solid fa-microphone", "Голосовые", "Распознаёт речь и отвечает текстом.",
              "v:0:13|c:fa-solid fa-wave-square:Распознано: «А если мне не подойдёт, можно вернуть?»|b:Да, вернуть можно в течение 14 дней. Деньги возвращаем на карту."),
             ("fa-solid fa-language", "Разные языки", "Отвечает клиенту на его языке.",
-             "u:Salem, bagasy qansha?|b:Сәлеметсіз бе! Бағасы 15 000 теңгеден басталады. Толығырақ айтып берейін бе?|c:fa-solid fa-language:Ответил на казахском"),
+             "u:Hi, how much does it cost?|b:Hello! Prices start from $150. Would you like me to tell you more?|c:fa-solid fa-language:Ответил на английском"),
             ("fa-solid fa-diagram-project", "Заявка в CRM", "Передаёт заявку с резюме диалога.",
              "u:Записывайте, Светлана, +7 905 777-00-11|b:Спасибо, Светлана! Менеджер позвонит сегодня.|c:fa-solid fa-diagram-project:Сделка в CRM с резюме"),
         ],
