@@ -121,7 +121,7 @@ def head(src, n):
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
     ]
     h += "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)
-    h += '<link rel="stylesheet" href="/css/niche.css?v=5">\n'
+    h += '<link rel="stylesheet" href="/css/niche.css?v=6">\n'
     if n.get("showcase"):
         h += f'<link rel="stylesheet" href="{n["showcase"]["css"]}">\n'
     return h + "</head>"
