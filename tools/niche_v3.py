@@ -227,6 +227,8 @@ def build(n, src):
         new = own + rest[:max(0, 4 - len(own))]
         new = [re.sub(r'<span class="case-n">\d+</span>', f'<span class="case-n">{i+1:02d}</span>', x, count=1) for i, x in enumerate(new)]
         s_cases = s_cases.replace("".join(arts), "".join(new), 1)
+        for _a, _b in pc.get("replace", []):
+            s_cases = s_cases.replace(_a, _b)
         if pc.get("demo"):
             s_cases = s_cases.replace("<h2>Реальные результаты</h2>", "<h2>Примеры решений и демо-сценарии</h2>", 1)
             s_cases = s_cases.replace("Примеры систем, которые мы построили и которые работают прямо сейчас.",
