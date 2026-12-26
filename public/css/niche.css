@@ -113,3 +113,9 @@ html body .hero .nx-hero-chat{min-height:0}
 .nx-ans li{font:800 17px/1.2 var(--f-head);white-space:nowrap}
 .nx-ans li span{display:block;font:600 11.5px/1.4 var(--f-body);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 @media (max-width:900px){.nx-ans{grid-template-columns:1fr;padding:18px}.nx-ans ul{grid-template-columns:repeat(2,auto);justify-content:start}}
+
+.nx-hero-img{display:flex;align-items:center;justify-content:center}
+.nx-hero-img img{width:100%;max-width:520px;height:auto;filter:drop-shadow(0 34px 40px rgba(20,60,70,.18));animation:nxFloat 6s ease-in-out infinite;will-change:transform}
+@keyframes nxFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(-1.2deg)}}
+@media (prefers-reduced-motion:reduce){.nx-hero-img img{animation:none}}
+@media (max-width:900px){.nx-hero-img img{max-width:360px;margin:8px auto 0}}

@@ -30,6 +30,15 @@ RELATED = TOP[:3] + [(n["slug"], n["crumb"]) for n in NP.NICHES + NEW + W3] + [
     ("vnedrenie-ii-v-biznes.html", "Внедрение ИИ в бизнес"), ("raptor-guard.html", "Raptor Guard")]
 
 
+def hero_vis(n, hero_pane, who):
+    """Картинка в hero, если файл уже лежит в public/assets/hero/<slug>.webp, иначе чат-карточка."""
+    img = ROOT / "public/assets/hero" / n["slug"].replace(".html", ".webp")
+    if img.exists():
+        return (f'<div class="hero-vis nx-hero-img"><img src="assets/hero/{img.name}" alt="{html.escape(n["name"])} - RaptorAI" '
+                f'width="1200" height="1200" fetchpriority="high" decoding="async"></div>')
+    return f'<div class="hero-vis nx-anim nx-hero-chat">{chat_card(n["agent_name"], msgs_html(hero_pane["msgs"], who))}</div>'
+
+
 def related_for(slug):
     pool = TOP + [("vnedrenie-ii-v-biznes.html", "Внедрение ИИ в бизнес")] if slug in dict(TOP) else RELATED
     return [r for r in pool if r[0] != slug][:9]
@@ -112,7 +121,7 @@ def head(src, n):
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
     ]
     h += "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)
-    h += '<link rel="stylesheet" href="/css/niche.css?v=4">\n'
+    h += '<link rel="stylesheet" href="/css/niche.css?v=5">\n'
     if n.get("showcase"):
         h += f'<link rel="stylesheet" href="{n["showcase"]["css"]}">\n'
     return h + "</head>"
@@ -151,7 +160,7 @@ def build(n, src):
             f'<a href="#examples" class="btn btn-line">{html.escape(n.get("btn2", "Примеры диалогов"))}</a></div>'
             f'<p class="hero-price"><b>{n.get("price_txt", "от 4 990 ₽")}</b><span>цена и срок до старта</span></p>'
             f'<div class="nx-tools"><span>Работаем с</span>{TOOLS}</div></div>'
-            f'<div class="hero-vis nx-anim nx-hero-chat">{chat_card(n["agent_name"], msgs_html(hero_pane["msgs"], who))}</div>'
+            f'{hero_vis(n, hero_pane, who)}'
             f'</div></div></div>')
     facts = re.search(r'<div class="wrap"><ul class="facts">.*?</ul></div>', src, re.S).group(0)
     hero += facts + "</section>"
