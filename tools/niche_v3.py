@@ -121,7 +121,7 @@ def head(src, n):
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
     ]
     h += "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)
-    h += '<link rel="stylesheet" href="/css/niche.css?v=6">\n'
+    h += '<link rel="stylesheet" href="/css/niche.css?v=7">\n'
     if n.get("showcase"):
         h += f'<link rel="stylesheet" href="{n["showcase"]["css"]}">\n'
     return h + "</head>"
@@ -145,7 +145,7 @@ def build(n, src):
     for a in ("services", "packages", "pain", "calc", "companies"):
         body_start = body_start.replace(f'href="#{a}"', f'href="/#{a}"')
     tail = src[src.index("</main>"):]
-    tail = tail.replace("</body>", '<script src="/js/niche.js?v=1" defer></script>\n</body>', 1)
+    tail = tail.replace("</body>", '<script src="/js/niche.js?v=2" defer></script>\n</body>', 1)
     if n.get("showcase", {}).get("js"):
         tail = tail.replace("</body>", f'<script src="{n["showcase"]["js"]}" defer></script>\n</body>', 1)
 

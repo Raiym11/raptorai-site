@@ -30,7 +30,7 @@ def head(src, slug, title, desc, crumb, ld_extra):
         {"@type": "ListItem", "position": 1, "name": "RaptorAI", "item": SITE},
         {"@type": "ListItem", "position": 2, "name": crumb, "item": url}]}] + ld_extra
     h += "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)
-    h += '<link rel="stylesheet" href="/css/niche.css?v=6">\n<link rel="stylesheet" href="/css/pages.css?v=4">\n'
+    h += '<link rel="stylesheet" href="/css/niche.css?v=7">\n<link rel="stylesheet" href="/css/pages.css?v=4">\n'
     return h + "</head>"
 
 
@@ -39,7 +39,7 @@ def shell(src, slug, title, desc, crumb, hero_h1, hero_sub, sections, ld_extra=(
     for a in ("services", "packages", "pain", "calc", "companies", "cases", "how", "testimonials", "faq"):
         body_start = body_start.replace(f'href="#{a}"', f'href="/#{a}"')
     tail = src[src.index("</main>"):]
-    tail = tail.replace("</body>", '<script src="/js/niche.js?v=1" defer></script>\n</body>', 1)
+    tail = tail.replace("</body>", '<script src="/js/niche.js?v=2" defer></script>\n</body>', 1)
     hero = (f'<section class="hero pg-hero" id="top-hero"><div class="wrap"><div class="hero-panel pg-panel">'
             f'<p class="hero-chip nx-crumb"><a href="/">RaptorAI</a> / {html.escape(crumb)}</p>'
             f'<h1>{hero_h1}</h1><p class="hero-sub">{hero_sub}</p></div></div></section>')
