@@ -220,12 +220,16 @@ def build(n, src):
     num += 1
     s_cases = renumber(section(src, "cases"), num)
     if n["slug"] in PAGE_CASES:
+        pc = PAGE_CASES[n["slug"]]
         arts = re.findall(r'<article class="case".*?</article>', s_cases, re.S)
-        own = PAGE_CASES[n["slug"]]
-        keep = arts[:max(0, 4 - len(own))]
-        new = own + keep
+        own = pc["cards"]
+        new = own + arts[:max(0, 4 - len(own))]
         new = [re.sub(r'<span class="case-n">\d+</span>', f'<span class="case-n">{i+1:02d}</span>', x, count=1) for i, x in enumerate(new)]
         s_cases = s_cases.replace("".join(arts), "".join(new), 1)
+        if pc.get("demo"):
+            s_cases = s_cases.replace("<h2>Реальные результаты</h2>", "<h2>Примеры решений и демо-сценарии</h2>", 1)
+            s_cases = s_cases.replace("Примеры систем, которые мы построили и которые работают прямо сейчас.",
+                                      "Реальные проекты и демо-сценарии с расчётом: как это может работать в вашем бизнесе.", 1)
     num += 1
     s_how = renumber(section(src, "how"), num)
     num += 1

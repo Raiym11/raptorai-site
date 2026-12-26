@@ -370,11 +370,14 @@ def case_old(src, d):
     """Старые кейсы (каталог, накладные 1С, ТехноСтрой): данные в tools/blocks/cases_old.json."""
     chips = "".join(f"<span>{html.escape(x)}</span>" for x in d["stack"])
     kpis = "".join(f'<div class="pg-kpi"><b>{html.escape(a)}</b><span>{html.escape(b)}</span></div>' for a, b in d["kpis"])
-    s1 = f'<section class="s" id="zadacha"><div class="wrap">{sh(1, "Что было до", html.escape(d["task"]))}</div></section>'
-    s2 = (f'<section class="s s-2" id="reshenie"><div class="wrap">{sh(2, "Что сделали", html.escape(d["solution"]))}'
-          f'<div class="pg-chips">{chips}</div></div></section>')
-    s3 = (f'<section class="s" id="rezultat"><div class="wrap">{sh(3, "Результат в цифрах", "Что изменилось после запуска.")}'
+    s1 = f'<section class="s" id="zadacha"><div class="wrap">{sh(1, "Задача" if d.get("note") else "Что было до", html.escape(d["task"]))}</div></section>'
+    shot = (f'<figure class="case-demo-fig"><img src="{d["img"][0]}" alt="{html.escape(d["img"][1])}" width="1200" height="545" loading="lazy">'
+            f'<figcaption>Демо-интерфейс (расчётная модель)</figcaption></figure>') if d.get("img") else ''
+    s2 = (f'<section class="s s-2" id="reshenie"><div class="wrap">{sh(2, "Как работает" if d.get("note") else "Что сделали", html.escape(d["solution"]))}'
+          f'<div class="pg-chips">{chips}</div>{shot}</div></section>')
+    s3 = (f'<section class="s" id="rezultat"><div class="wrap">{sh(3, "Расчётная модель" if d.get("note") else "Результат в цифрах", "Вводные и расчёт для этой ниши." if d.get("note") else "Что изменилось после запуска.")}'
           f'<div class="pg-kpis">{kpis}</div>'
+          + (f'<p class="case-note">{html.escape(d["note"])}</p>' if d.get("note") else '') +
           f'<p class="pg-more"><a href="{d["cta"][0]}">{html.escape(d["cta"][1])}</a></p></div></section>')
     secs = [s1, s2, s3]
     faq = next((x for x in d["ld"] if x.get("@type") == "FAQPage"), None)
