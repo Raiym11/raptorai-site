@@ -30,7 +30,7 @@ def head(src, slug, title, desc, crumb, ld_extra):
         {"@type": "ListItem", "position": 1, "name": "RaptorAI", "item": SITE},
         {"@type": "ListItem", "position": 2, "name": crumb, "item": url}]}] + ld_extra
     h += "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)
-    h += '<link rel="stylesheet" href="/css/niche.css?v=7">\n<link rel="stylesheet" href="/css/pages.css?v=7">\n'
+    h += '<link rel="stylesheet" href="/css/niche.css?v=7">\n<link rel="stylesheet" href="/css/pages.css?v=8">\n'
     return h + "</head>"
 
 
@@ -375,7 +375,7 @@ def case_old(src, d):
             f'<figcaption>Демо-интерфейс (расчётная модель)</figcaption></figure>') if d.get("img") else ''
     s2 = (f'<section class="s s-2" id="reshenie"><div class="wrap">{sh(2, "Как работает" if d.get("note") else "Что сделали", html.escape(d["solution"]))}'
           f'<div class="pg-chips">{chips}</div>{shot}</div></section>')
-    s3 = (f'<section class="s" id="rezultat"><div class="wrap">{sh(3, "Расчётная модель" if d.get("note") else "Результат в цифрах", "Вводные и расчёт для этой ниши." if d.get("note") else "Что изменилось после запуска.")}'
+    s3 = (f'<section class="s" id="rezultat"><div class="wrap">{sh(3, "Расчётная модель" if d.get("note") else d.get("kpi_title", "Результат в цифрах"), "Вводные и расчёт для этой ниши." if d.get("note") else d.get("kpi_sub", "Что изменилось после запуска."))}'
           f'<div class="pg-kpis">{kpis}</div>'
           + (f'<p class="case-note">{html.escape(d["note"])}</p>' if d.get("note") else '') +
           f'<p class="pg-more"><a href="{d["cta"][0]}">{html.escape(d["cta"][1])}</a></p></div></section>')

@@ -223,7 +223,8 @@ def build(n, src):
         pc = PAGE_CASES[n["slug"]]
         arts = re.findall(r'<article class="case".*?</article>', s_cases, re.S)
         own = pc["cards"]
-        new = own + arts[:max(0, 4 - len(own))]
+        rest = [x for x in arts if not any(k in x for k in pc.get("drop", []))]
+        new = own + rest[:max(0, 4 - len(own))]
         new = [re.sub(r'<span class="case-n">\d+</span>', f'<span class="case-n">{i+1:02d}</span>', x, count=1) for i, x in enumerate(new)]
         s_cases = s_cases.replace("".join(arts), "".join(new), 1)
         if pc.get("demo"):
