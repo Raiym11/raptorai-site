@@ -463,6 +463,7 @@
    }
   ],
   "kpi_title": "Что получила школа",
-  "kpi_sub": "Коротко о результате."
+  "kpi_sub": "Коротко о результате.",
+  "video": "tools/blocks/player_shkola.html"
  }
 ]

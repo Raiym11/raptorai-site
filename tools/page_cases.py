@@ -1,14 +1,16 @@
 """Свои кейсы для отдельных страниц услуг: карточка встаёт первой в блоке кейсов.
 demo=True - демо-кейс/расчётная модель: бейдж, сноска, секция называется «Примеры решений и демо-сценарии»."""
 import html
+from pathlib import Path
+PLAYER_SHKOLA = (Path(__file__).parent / "blocks/player_shkola.html").read_text(encoding="utf-8")
 
 NOTE = "Демонстрационный пример и расчётная модель для данной ниши. Итоговые показатели зависят от продукта, региона и воронки продаж."
 
-def card(img, title, text, task, how, result, link, demo=False):
+def card(img, title, text, task, how, result, link, demo=False, video=None):
     badge = '<span class="case-badge">Демо-кейс · расчётная модель</span>' if demo else ''
     note = f'<p class="case-note">{html.escape(NOTE)}</p>' if demo else ''
     det = (f'<div class="case-det" hidden data-wide>{badge}<h4>Задача</h4><p>{html.escape(task)}</p>'
-           f'<h4>Как работает</h4><p>{html.escape(how)}</p><h4>{"Расчёт" if demo else "Результат"}</h4><p>{html.escape(result)}</p>{note}'
+           f'<h4>Как работает</h4><p>{html.escape(how)}</p>{video or ""}<h4>{"Расчёт" if demo else "Результат"}</h4><p>{html.escape(result)}</p>{note}'
            f'<p class="case-link-p"><a href="/{link}">Открыть кейс отдельной страницей →</a></p></div>')
     return (f'<article class="case{" case-demo" if demo else ""}"><div class="cm" aria-hidden="true"><img class="cm-svg" src="assets/{img}" width="420" height="190" alt="" loading="lazy"></div>'
             f'<span class="case-n">01</span>{badge}<h3>{html.escape(title)}</h3><p>{html.escape(text)}</p>{note}{det}'
@@ -30,6 +32,6 @@ PAGE_CASES = {
         "Школе нужно было собирать ответы учеников и распределять их по 6 категориям, а ответы должны оставаться закрытыми.",
         "Телеграм-бот принимает голосовое, распознаёт речь, ChatGPT анализирует ответ и определяет категорию. В конце месяца бот сам собирает итоги.",
         "Ответы сортируются сами и попадают в закрытую таблицу, посторонние их не видят. Раз в месяц бот присылает готовый отчёт-вердикт. Отчётности и ручной рутины стало меньше на 45%.",
-        "case-telegram-bot-golosovye-shkola.html")],
+        "case-telegram-bot-golosovye-shkola.html", video=PLAYER_SHKOLA)],
       "drop": ["Ozon"]},
 }

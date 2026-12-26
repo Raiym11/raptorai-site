@@ -30,7 +30,7 @@ def head(src, slug, title, desc, crumb, ld_extra):
         {"@type": "ListItem", "position": 1, "name": "RaptorAI", "item": SITE},
         {"@type": "ListItem", "position": 2, "name": crumb, "item": url}]}] + ld_extra
     h += "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)
-    h += '<link rel="stylesheet" href="/css/niche.css?v=7">\n<link rel="stylesheet" href="/css/pages.css?v=9">\n'
+    h += '<link rel="stylesheet" href="/css/niche.css?v=7">\n<link rel="stylesheet" href="/css/pages.css?v=10">\n'
     return h + "</head>"
 
 
@@ -371,10 +371,11 @@ def case_old(src, d):
     chips = "".join(f"<span>{html.escape(x)}</span>" for x in d["stack"])
     kpis = "".join(f'<div class="pg-kpi"><b>{html.escape(a)}</b><span>{html.escape(b)}</span></div>' for a, b in d["kpis"])
     s1 = f'<section class="s" id="zadacha"><div class="wrap">{sh(1, "Задача" if d.get("note") else "Что было до", html.escape(d["task"]))}</div></section>'
+    vid = (f'<div class="pg-case cs-video"><h3>Как это выглядит в работе</h3>' + (ROOT / d["video"]).read_text(encoding="utf-8") + '</div>') if d.get("video") else ''
     shot = (f'<figure class="case-demo-fig"><img src="{d["img"][0]}" alt="{html.escape(d["img"][1])}" width="1200" height="545" loading="lazy">'
             f'<figcaption>Демо-интерфейс (расчётная модель)</figcaption></figure>') if d.get("img") else ''
     s2 = (f'<section class="s s-2" id="reshenie"><div class="wrap">{sh(2, "Как работает" if d.get("note") else "Что сделали", html.escape(d["solution"]))}'
-          f'<div class="pg-chips">{chips}</div>{shot}</div></section>')
+          f'<div class="pg-chips">{chips}</div>{shot}{vid}</div></section>')
     s3 = (f'<section class="s" id="rezultat"><div class="wrap">{sh(3, "Расчётная модель" if d.get("note") else d.get("kpi_title", "Результат в цифрах"), "Вводные и расчёт для этой ниши." if d.get("note") else d.get("kpi_sub", "Что изменилось после запуска."))}'
           f'<div class="pg-kpis">{kpis}</div>'
           + (f'<p class="case-note">{html.escape(d["note"])}</p>' if d.get("note") else '') +
