@@ -30,7 +30,7 @@ def head(src, slug, title, desc, crumb, ld_extra):
         {"@type": "ListItem", "position": 1, "name": "RaptorAI", "item": SITE},
         {"@type": "ListItem", "position": 2, "name": crumb, "item": url}]}] + ld_extra
     h += "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)
-    h += '<link rel="stylesheet" href="/css/niche.css?v=7">\n<link rel="stylesheet" href="/css/pages.css?v=4">\n'
+    h += '<link rel="stylesheet" href="/css/niche.css?v=7">\n<link rel="stylesheet" href="/css/pages.css?v=6">\n'
     return h + "</head>"
 
 
@@ -380,6 +380,15 @@ def case_old(src, d):
           + (f'<p class="case-note">{html.escape(d["note"])}</p>' if d.get("note") else '') +
           f'<p class="pg-more"><a href="{d["cta"][0]}">{html.escape(d["cta"][1])}</a></p></div></section>')
     secs = [s1, s2, s3]
+    if d.get("steps"):
+        st = "".join(f'<div class="cs-step"><span class="cs-step-n">{i+1:02d}</span><i class="{ic}" aria-hidden="true"></i><h3>{html.escape(t)}</h3><p>{html.escape(x)}</p></div>'
+                     for i, (ic, t, x) in enumerate(d["steps"]))
+        secs[1] = secs[1].replace('<div class="pg-chips">', f'<div class="cs-steps">{st}</div><div class="pg-chips">', 1)
+    if d.get("cover"):
+        src_, alt_, w_, h_ = d["cover"]
+        badge_ = f'<span class="cs-cover-badge">{html.escape(d["badge"])}</span>' if d.get("note") else ''
+        fig_ = f'<figure class="cs-cover"><img src="{src_}" alt="{html.escape(alt_)}" width="{w_}" height="{h_}" fetchpriority="high">{badge_}</figure>'
+        secs[0] = secs[0].replace('<div class="wrap">', '<div class="wrap">' + fig_, 1)
     faq = next((x for x in d["ld"] if x.get("@type") == "FAQPage"), None)
     if faq:
         items = "".join(f'<details class="faq-item"><summary>{html.escape(q["name"])}</summary><p>{html.escape(q["acceptedAnswer"]["text"])}</p></details>'
