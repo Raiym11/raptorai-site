@@ -16,7 +16,7 @@ def card(img, title, text, task, how, result, link, demo=False):
 
 PAGE_CASES = {
     "ii-agent-chatgpt.html": {"demo": True, "cards": [card(
-        "case-gpt-astra-demo.webp",
+        "case-gpt-astra-direct.webp",
         "Яндекс Директ на GPT‑6 Astra: сценарий для образовательной компании",
         "При бюджете 300 000 ₽ расчётный объём заявок - до 2 млн ₽ (расчётная окупаемость x6,7).",
         "Образовательной компании нужны заявки из Яндекс Директа, а ручная настройка рекламы отнимает много времени.",
