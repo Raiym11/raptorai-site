@@ -141,11 +141,11 @@
   function plural(n) { var a = n % 10, b = n % 100; return a === 1 && b !== 11 ? 'подключение' : (a >= 2 && a <= 4 && (b < 12 || b > 14) ? 'подключения' : 'подключений'); }
   function pack(mode, n, cx, start) {
     var k = cx ? 2 : (mode === 'n8n' ? (n <= 3 ? 0 : n <= 6 ? 1 : 2) : (n <= 1 ? 0 : n <= 4 ? 1 : 2));
-    return { k: k, name: ['Старт', 'Бизнес', 'Под ключ'][k], price: [start || '4 990', '25 000', '50 000'][k] };
+    return { k: k, name: ['Старт', 'Бизнес', 'Под ключ'][k], price: [start || '15 000', '50 000', '150 000'][k] };
   }
   function resHtml(mode, n, cx, start) {
     var p = pack(mode, n, cx, start);
-    return { p: p, html: cx ? 'Есть сложное подключение → пакет <b>«Под ключ»</b>, от <b>50 000 ₽</b>. Точную цену называем в смете до старта.'
+    return { p: p, html: cx ? 'Есть сложное подключение → пакет <b>«Под ключ»</b>, от <b>150 000 ₽</b>. Точную цену называем в смете до старта.'
       : '<b class="bx-flip bx-num">' + n + '</b> ' + plural(n) + ' → пакет <b>«' + p.name + '»</b>, от <b>' + p.price + ' ₽</b>' };
   }
   $$('[data-bx="calc"]').forEach(function (box) {

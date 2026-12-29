@@ -410,7 +410,7 @@ if (isNewYearPeriod) applyNewYearTheme();
     $('r-rev').textContent=fmt(rev); $('r-man').textContent=fmt(man);
     $('r-total').textContent=fmt(total);
     var back=total/2; $('r-back').textContent=fmt(back)+' ₽';
-    var days=back>0?Math.ceil(50000/back*30):0;
+    var days=back>0?Math.ceil(150000/back*30):0;
     $('r-pay').textContent= back<=0?'' : days<=30 ? 'может окупиться меньше чем за месяц' : 'может окупиться примерно за ' + Math.ceil(days/30) + ' мес.';
   }
   ids.forEach(function(k){ var el=$('c-'+k); if(el) el.addEventListener('input',function(){ if(!calcUsed){calcUsed=true; goal('calc_use');} calc(); }); });
