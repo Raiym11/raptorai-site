@@ -900,5 +900,5 @@ html body footer.ft .ft-cases b{grid-column:1/-1}
 @media(min-width:821px){html body footer.ft .ft-in{grid-template-columns:1fr 1fr 2.2fr 1.3fr}}
 @media(max-width:820px){html body footer.ft .ft-cases{grid-template-columns:1fr}}
 /* Логотип в шапке крупнее */
-html body .nav .nav-logo img{height:66px;margin:-14px 0 -14px -6px}
-@media(max-width:820px){html body .nav .nav-logo img{height:52px;margin:-8px 0 -8px -4px}}
+html body .nav .nav-logo img{height:52px;margin:-7px 0 -7px -3px}
+@media(max-width:820px){html body .nav .nav-logo img{height:45px;margin:-4px 0 -4px -2px}}
