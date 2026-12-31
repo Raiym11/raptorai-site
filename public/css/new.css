@@ -892,3 +892,10 @@ html body .tk-banner .btn-paper{background:#fff;color:#07124a;box-shadow:0 10px 
 @media(max-width:700px){html body .tk-banner .tk-li{grid-template-columns:1fr}html body .tk-banner .tk-r{flex-direction:column;align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){.tk-c{animation:none}}
 
+
+/* Подвал: ровные колонки */
+.ft-stack{display:flex;flex-direction:column;gap:22px}
+html body footer.ft .ft-cases{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;align-content:start}
+html body footer.ft .ft-cases b{grid-column:1/-1}
+@media(min-width:821px){html body footer.ft .ft-in{grid-template-columns:1fr 1fr 2.2fr 1.3fr}}
+@media(max-width:820px){html body footer.ft .ft-cases{grid-template-columns:1fr}}
