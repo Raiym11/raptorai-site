@@ -278,6 +278,8 @@ for(i=0;i<txt.length;i++){c=txt[i];
  if(/[0-9]/.test(c)){var d=document.createElement('span');d.className='dg';d.setAttribute('aria-hidden','true');var g=document.createElement('span');g.className='dgi';g.dataset.t=c;g.dataset.k=k++;var h='';for(var n=0;n<20;n++)h+='<i>'+(n%10)+'</i>';g.innerHTML=h;d.appendChild(g);el.appendChild(d);}
  else{var s=document.createElement('span');s.className='sx'+(/[а-яё₽]/i.test(c)?' u':'');s.setAttribute('aria-hidden','true');s.textContent=c;el.appendChild(s);}}
 });
+function fit(){nums.forEach(function(el){[].forEach.call(el.querySelectorAll('.dg'),function(d){var m=document.createElement('span');m.textContent=d.firstChild.dataset.t;m.style.cssText='position:absolute;visibility:hidden;white-space:pre;font-variant-numeric:proportional-nums';el.appendChild(m);var w=m.getBoundingClientRect().width;m.remove();if(w)d.style.width=w+'px';});});}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 function go(){nums.forEach(function(el){[].forEach.call(el.querySelectorAll('.dgi'),function(g){var t=+g.dataset.t,k=+g.dataset.k;g.style.transitionDelay=(k*0.12)+'s';g.style.transform='translateY(calc(-1.1em * '+(10+t)+'))';});});st.classList.add('go');}
 if(rm){nums.forEach(function(el){[].forEach.call(el.querySelectorAll('.dgi'),function(g){g.style.transition='none';g.style.transform='translateY(calc(-1.1em * '+(10+ +g.dataset.t)+'))';});});st.classList.add('go');}
 else if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();go();}},{threshold:.5});o.observe(st);}else go();})();
