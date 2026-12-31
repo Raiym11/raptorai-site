@@ -1,3 +1,40 @@
+// ===== Источник заявки: откуда пришёл человек (первый и последний заход) =====
+(function(){
+  if (window.raSource) return;
+  function label(p, ref){
+    var s=(p.utm_source||'').toLowerCase(), m=(p.utm_medium||'').toLowerCase(), r=(ref||'').toLowerCase();
+    if (p.yclid || (/yandex|direct/.test(s) && /cpc|ppc|paid|direct/.test(m))) return 'Яндекс Директ';
+    if (p.gclid) return 'Google Реклама';
+    if (/instagram|insta|ig$/.test(s) || /instagram\.com/.test(r)) return /cpc|paid|ads/.test(m)||p.fbclid ? 'Инстаграм реклама' : 'Инстаграм';
+    if (p.fbclid || /facebook/.test(s) || /facebook\.com/.test(r)) return 'Facebook';
+    if (/telegram|tg/.test(s) || /t\.me|telegram/.test(r)) return 'Телеграм';
+    if (/astanahub/.test(s) || /astanahub/.test(r)) return 'Astana Hub';
+    if (/threads/.test(s) || /threads\.net/.test(r)) return 'Threads';
+    if (/tiktok/.test(s) || /tiktok/.test(r)) return 'ТикТок';
+    if (/vc\.ru/.test(r) || /vc/.test(s)) return 'vc.ru';
+    if (s) return s + (m ? ' / ' + m : '');
+    if (/yandex\.|ya\.ru/.test(r)) return 'Яндекс поиск';
+    if (/google\./.test(r)) return 'Google поиск';
+    if (/bing\.|duckduckgo|mail\.ru|rambler/.test(r)) return 'Другой поиск';
+    if (/chatgpt|openai|perplexity|claude\.ai|gemini|alice|neuro/.test(r)) return 'Нейросеть (ответ ии)';
+    if (r && r.indexOf(location.hostname) < 0) return 'Ссылка: ' + r.replace(/^https?:\/\//,'').split('/')[0];
+    return 'Прямой заход';
+  }
+  var keys=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','yclid','gclid','fbclid'];
+  var q=new URLSearchParams(location.search), p={}, has=false;
+  keys.forEach(function(k){ var v=q.get(k); if(v){ p[k]=v.slice(0,120); has=true; } });
+  var ref=document.referrer||'', external=ref && ref.indexOf(location.hostname)<0;
+  var now={ src: label(p, ref), utm: p, ref: ref.slice(0,200), land: location.pathname, ts: new Date().toISOString() };
+  var first=null, last=null;
+  try { first=JSON.parse(localStorage.getItem('ra_src_first')||'null'); last=JSON.parse(localStorage.getItem('ra_src_last')||'null'); } catch(e){}
+  if (!first) { first=now; try{ localStorage.setItem('ra_src_first', JSON.stringify(now)); }catch(e){} }
+  if (has || external || !last) { last=now; try{ localStorage.setItem('ra_src_last', JSON.stringify(now)); }catch(e){} }
+  window.raSource=function(){
+    var t = last.src === first.src ? last.src : last.src + ' (впервые: ' + first.src + ')';
+    return { lead_source: t, source_first: first, source_last: last };
+  };
+})();
+
 // MOBILE NAV
 function toggleMobileNav() {
   document.getElementById('nav-hamburger').classList.toggle('open');
@@ -158,7 +195,7 @@ async function submitForm() {
       headers: {
         'Content-Type': 'application/json'
       },
-      body: JSON.stringify({ name, email, phone, telegram, contact, task, biz: qz.biz || '', goal: qz.goal || '', budget: qz.budget || '', hot: hot, calc_loss: qz.calc_loss || 0, captcha_token: captchaToken, consent: true, consent_version: '2026-11-30', page: location.href, submitted_at: new Date().toISOString() })
+      body: JSON.stringify({ name, email, phone, telegram, contact, task, biz: qz.biz || '', goal: qz.goal || '', budget: qz.budget || '', hot: hot, calc_loss: qz.calc_loss || 0, captcha_token: captchaToken, consent: true, consent_version: '2026-11-30', page: location.href + ' | Источник: ' + (window.raSource ? window.raSource().lead_source : ''), lead_source: window.raSource ? window.raSource().lead_source : '', source_detail: window.raSource ? window.raSource() : null, submitted_at: new Date().toISOString() })
     });
     if (!response.ok) throw new Error('Request failed with status ' + response.status);
     try { localStorage.setItem('raptorai_form_ts', String(Date.now())); } catch (e) { /* ignore */ }
