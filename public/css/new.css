@@ -864,3 +864,4 @@ html body .pk-sup .pk-sup-h{gap:8px}
 @keyframes hvFloat{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(.8%,-3%) rotate(1.2deg)}50%{transform:translate(0,-5%) rotate(0)}75%{transform:translate(-.8%,-2.5%) rotate(-1.2deg)}}
 @media(max-width:1024px){.hero-vis .hv{max-width:460px;margin:0 auto}}
 @media(prefers-reduced-motion:reduce){.hero-vis .hv .hv-base,.hero-vis .hv .hv-c{animation:none;opacity:1;filter:none;transform:none}.hv-iris{animation:none;opacity:.85}.hv-iris::before,.hv-iris::after{animation:none}}
+@media(min-width:1025px){.hero-vis .hv{width:118%;max-width:none;margin:-40px -14% -40px -4%}}
