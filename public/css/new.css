@@ -905,3 +905,17 @@ html body .nav .nav-logo img{height:52px;margin:-7px 0 -7px -3px}
 
 /* Иллюстрация без вырезки: фон картинки совпадает с фоном страницы */
 .nx-hero-flat img{filter:none;-webkit-mask:radial-gradient(closest-side,#000 78%,transparent 100%);mask:radial-gradient(closest-side,#000 82%,transparent 100%);max-width:600px}
+/* Карточка «ИИ-агент для бизнеса»: баннер в стиле «Под ключ» */
+html body .svc-feat{position:relative;overflow:hidden;padding:36px 40px;border-radius:28px;color:#fff;
+ background:radial-gradient(90% 80% at 85% 15%,rgba(70,100,190,.35) 0%,rgba(70,100,190,0) 60%),linear-gradient(135deg,#0b1430 0%,#13224f 55%,#1c2f66 100%);
+ box-shadow:0 24px 50px -30px rgba(11,20,48,.55)}
+html body .svc-feat:hover{background:radial-gradient(90% 80% at 85% 15%,rgba(70,100,190,.45) 0%,rgba(70,100,190,0) 60%),linear-gradient(135deg,#0b1430 0%,#13224f 55%,#1c2f66 100%);transform:translateY(-3px)}
+html body .svc-feat>*{position:relative;z-index:1;max-width:60%}
+html body .svc-feat .hit{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:999px;padding:7px 14px;font-size:13px}
+html body .svc-feat b{font-size:clamp(30px,3vw,44px)}
+html body .svc-feat .svc-d{color:rgba(220,228,245,.75)}
+html body .svc-feat .svc-more{align-self:flex-start;background:#fff;color:#07124a;padding:12px 22px;border-radius:999px;font-weight:700;box-shadow:0 10px 24px -10px rgba(0,0,0,.4)}
+html body .svc-feat .sf-vis{position:absolute;right:-10px;top:50%;width:44%;max-width:none;aspect-ratio:1;transform:translateY(-50%);z-index:0;pointer-events:none;-webkit-mask:radial-gradient(closest-side,#000 70%,transparent 100%);mask:radial-gradient(closest-side,#000 70%,transparent 100%)}
+html body .svc-feat .sf-vis img{width:100%;height:100%;animation:nxFloat 6s ease-in-out infinite}
+@media(max-width:820px){html body .svc-feat>*{max-width:100%}html body .svc-feat .sf-vis{position:relative;right:auto;top:auto;transform:none;width:70%;margin:-10px auto -20px;order:-1}}
+@media(prefers-reduced-motion:reduce){html body .svc-feat .sf-vis img{animation:none}}
