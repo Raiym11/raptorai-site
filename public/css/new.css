@@ -1004,3 +1004,81 @@ html body img,html body picture,html body svg{-webkit-user-drag:none;user-drag:n
 /* чат не выходит за экран при зуме */
 @media(min-width:1280px){html body #chat-panel{max-height:calc(100vh / 1.1 - 130px)!important}}
 @media(min-width:1700px){html body #chat-panel{max-height:calc(100vh / 1.2 - 130px)!important}}
+
+/* ===== Чат как на raptorai.kz: светлый, компактный ===== */
+/* кнопка чата в фирменном цвете */
+html body #chat-launcher{background:linear-gradient(135deg,#2f6bff 0%,#03d9fb 100%)!important;border:0!important;box-shadow:0 10px 26px -8px rgba(47,107,255,.65)!important;color:#fff!important}
+html body #chat-launcher i,html body #chat-launcher svg{color:#fff!important;fill:none}
+html body #chat-launcher .unread-dot{background:#ff4d4d!important;border-color:#fff!important}
+/* ===== Светлый чат ===== */
+html body #chat-panel{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:1px solid #DCE1E8!important;box-shadow:0 24px 60px -18px rgba(15,30,70,.28)!important;color:#1a2230!important}
+html body #chat-panel::before{display:none!important}
+html body #chat-panel .chat-header{background:linear-gradient(135deg,#2f6bff 0%,#03d9fb 100%)!important;border-bottom:0!important;color:#fff!important}
+html body #chat-panel .chat-header .name{color:#fff!important}
+html body #chat-panel .chat-header .status{color:rgba(255,255,255,.85)!important}
+html body #chat-panel .chat-avatar{background:#fff!important;color:#2f6bff!important;box-shadow:none!important}
+html body #chat-panel .chat-close,html body #chat-panel .chat-close i{color:#fff!important;background:rgba(255,255,255,.18)!important}
+html body #chat-panel .chat-body{background:#F5F7FA!important}
+html body #chat-panel .chat-msg{box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body #chat-panel .chat-msg.bot{background:#fff!important;color:#1a2230!important;border:1px solid #E3E7EE!important}
+html body #chat-panel .chat-msg.user{background:linear-gradient(135deg,#2f6bff,#1f8fff)!important;color:#fff!important;border:0!important}
+html body #chat-panel .chat-msg-time{color:#8a94a6!important}
+html body #chat-panel .chat-msg.user .chat-msg-time{color:rgba(255,255,255,.75)!important}
+html body #chat-panel .chat-typing,html body #chat-panel .chat-typing *{background-color:#fff;color:#8a94a6}
+html body #chat-panel #chat-gate{background:#fff!important;color:#1a2230!important}
+html body #chat-panel #chat-gate p,html body #chat-panel .gate-consent{color:#4a5568!important}
+html body #chat-panel #chat-gate a,html body #chat-panel .chat-legal a{color:#2f6bff!important}
+html body #chat-panel #chat-gate input[type=text],html body #chat-panel #chat-gate input[type=email]{background:#F5F7FA!important;border:1px solid #DCE1E8!important;color:#1a2230!important}
+html body #chat-panel #chat-gate button{background:linear-gradient(135deg,#2f6bff,#03d9fb)!important;color:#fff!important;border:0!important}
+html body #chat-panel .chat-input-row{background:#fff!important;border-top:1px solid #E3E7EE!important}
+html body #chat-panel #chat-text-input{background:#F5F7FA!important;border:1px solid #DCE1E8!important;color:#1a2230!important}
+html body #chat-panel #chat-text-input::placeholder{color:#8a94a6!important}
+html body #chat-panel .chat-icon-btn,html body #chat-panel .chat-icon-btn i{color:#6b7587!important;background:transparent!important}
+html body #chat-panel .chat-send-btn{background:linear-gradient(135deg,#2f6bff,#03d9fb)!important;color:#fff!important;border:0!important}
+html body #chat-panel .chat-send-btn:disabled{background:#E3E7EE!important;color:#9aa3b2!important}
+html body #chat-panel .chat-send-btn i{color:inherit!important}
+html body #chat-panel .chat-legal{background:#fff!important;color:#8a94a6!important}
+html body #chat-panel .chat-cta-btn{background:linear-gradient(135deg,#2f6bff,#03d9fb)!important;color:#fff!important}
+/* мягкий градиент чата */
+html body #chat-launcher,html body #chat-panel .chat-header,html body #chat-panel #chat-gate button,html body #chat-panel .chat-send-btn:not(:disabled),html body #chat-panel .chat-cta-btn{background:linear-gradient(135deg,#2f6bff 0%,#4d8dff 100%)!important}
+html body #chat-panel .chat-msg.user{background:#2f6bff!important}
+html body #chat-launcher{box-shadow:0 8px 22px -8px rgba(47,107,255,.5)!important}
+/* спокойный чат без яркой заливки */
+html body #chat-panel .chat-header{background:#fff!important;border-bottom:1px solid #E3E7EE!important}
+html body #chat-panel .chat-header .name{color:#1a2230!important}
+html body #chat-panel .chat-header .status{color:#6b7587!important}
+html body #chat-panel .chat-avatar{background:#EAF0FF!important;color:#3558D4!important}
+html body #chat-panel .chat-close,html body #chat-panel .chat-close i{color:#6b7587!important;background:#F1F3F7!important}
+html body #chat-panel .chat-msg.user{background:#E8EFFF!important;color:#1a2230!important}
+html body #chat-panel .chat-msg.user .chat-msg-time{color:#7c88a0!important}
+html body #chat-launcher,html body #chat-panel #chat-gate button,html body #chat-panel .chat-send-btn:not(:disabled),html body #chat-panel .chat-cta-btn{background:#3E63DD!important;background-image:none!important}
+html body #chat-launcher{box-shadow:0 6px 16px -6px rgba(30,50,110,.35)!important}
+/* аватар - голова раптора, компактные сообщения, высокий чат */
+html body #chat-panel .chat-avatar{font-size:0!important;color:transparent!important;background:#EAF0FF url(/assets/logos/raptor-head.png) center/64% no-repeat!important;animation:none!important}
+html body #chat-panel{height:min(760px,calc(100vh - 130px))!important;max-height:none!important}
+@media(min-width:1280px){html body #chat-panel{height:min(700px,calc(100vh / 1.1 - 130px))!important}}
+@media(min-width:1700px){html body #chat-panel{height:min(700px,calc(100vh / 1.2 - 130px))!important}}
+html body #chat-panel .chat-body{padding:14px 14px!important;gap:8px!important}
+html body #chat-panel .chat-msg{font-size:13.5px!important;line-height:1.42!important;padding:8px 12px!important;border-radius:14px!important;max-width:86%!important}
+html body #chat-panel .chat-msg.bot{border-bottom-left-radius:5px!important}
+html body #chat-panel .chat-msg.user{border-bottom-right-radius:5px!important}
+html body #chat-panel .chat-msg-time{font-size:10.5px!important;margin-top:2px!important}
+html body #chat-panel .chat-header{padding-top:12px!important;padding-bottom:12px!important}
+html body #chat-panel .chat-msg-time{display:inline-block!important;float:right!important;margin:5px 0 0 10px!important;line-height:1!important}
+html body #chat-panel .chat-msg::after{content:"";display:block;clear:both}
+html body #chat-panel .chat-avatar{background:#EAF0FF url(/assets/logos/chat-bot.png) center 55%/88% no-repeat!important}
+html body #chat-panel .chat-avatar{background-color:#11161F!important}
+html body #chat-panel .chat-header{align-items:center!important}
+html body #chat-panel .chat-header-info{display:flex;flex-direction:column;justify-content:center;padding-top:4px}
+/* кнопка «Получить расчёт» в чате - как раньше, без прыжков */
+html body #chat-panel .chat-cta-btn{background:#3E63DD!important;background-image:none!important;color:#fff!important;border:0!important;border-radius:14px!important;padding:11px 20px!important;box-shadow:none!important;transform:none!important}
+html body #chat-panel .chat-cta-btn:hover{background:#3558D4!important;transform:none!important;box-shadow:none!important}
+/* меню «Копировать» в светлом стиле чата */
+html body .rai-ctx{background:#fff!important;border:1px solid #DCE1E8!important;box-shadow:0 12px 32px -10px rgba(15,30,70,.25)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:12px!important;min-width:150px!important}
+html body .rai-ctx button{color:#1a2230!important;font-weight:600!important}
+html body .rai-ctx button:hover,html body .rai-ctx button:focus-visible{background:#EEF2FF!important;color:#1a2230!important}
+html body .rai-ctx svg{stroke:#3E63DD!important}
+html body .rai-ctx.ok button{color:#3E63DD!important}
+/* цифры без лишних отступов (как на raptorai.kz) */
+html body output,html body .calc-big,html body .calc-big span,html body .calc-split b,html body .calc-fix em,html body .sx,html body .smeta td{font-variant-numeric:normal!important;font-feature-settings:normal!important}
+html body #calc .calc-big{white-space:nowrap;overflow:visible;max-width:100%}
