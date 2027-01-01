@@ -223,3 +223,6 @@ html body #pakety .gd-ent-card .pr{margin:26px 0 8px}
 html body #pakety .gd-ent-card .pg-year{margin-bottom:22px}
 html body #pakety .gd-ent-card .gd-hr{margin:24px 0}
 html body #pakety .gd-ent-card .pg-feat{gap:14px}
+/* пункты в карточках: больше воздуха */
+html body #pakety .pg-feat{gap:14px}
+html body #pakety .gd-ent-card .pg-feat{gap:16px}
