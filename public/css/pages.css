@@ -190,3 +190,24 @@ html body .gd-dark .pg-feat li:before{left:0;top:1px;width:18px;height:18px;bord
  background:#2f6bff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
 html body .gd-dark .pg-badge{top:-13px;left:50%;right:auto;transform:translateX(-50%);background:#fff;color:#07124a;padding:5px 14px;white-space:nowrap}
 .gd-dark .gd-ent{border:1px solid rgba(120,170,255,.35)}
+/* Raptor Guard: компактнее, чтобы пакеты помещались в экран при 100% */
+@media(min-width:1025px){
+ #pakety .pg-tiers,#pakety .gd-ent{max-width:1060px;margin-left:auto;margin-right:auto}
+ #pakety>.wrap>.sh{margin-bottom:26px}
+ #pakety>.wrap>.sh h2{font-size:clamp(30px,3vw,44px)}
+ #pakety .gd-sw{margin-bottom:14px}
+ #pakety .gd-sw button{padding:10px 22px;font-size:14px}
+ #pakety .gd-sw.gd-sm button{padding:7px 16px;font-size:13px}
+ #pakety .gd-bill{margin-bottom:22px}
+ html body #pakety .pg-tier{padding:22px 22px 20px;border-radius:22px}
+ #pakety .pg-tier>b{font-size:18px}
+ #pakety .gd-d{font-size:13px;margin-top:4px}
+ html body #pakety .pg-tier .pr{font-size:34px;margin:14px 0 4px}
+ #pakety .pg-year{min-height:0;font-size:12px;margin-bottom:14px}
+ html body #pakety .pg-tier .btn{padding:11px 18px;font-size:15px}
+ #pakety .gd-hr{margin:16px 0}
+ html body #pakety .pg-feat{gap:8px}
+ html body #pakety .pg-feat li{font-size:14px;line-height:1.4;padding-left:26px}
+ html body #pakety .pg-feat li:before{width:16px;height:16px;background-size:10px}
+ html body #pakety .pg-tier.hot{transform:translateY(-8px)}
+}
