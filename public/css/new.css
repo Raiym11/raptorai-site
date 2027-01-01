@@ -968,3 +968,30 @@ html body #packages .pk-badge{top:-13px;left:50%;right:auto;transform:translateX
 html body #packages .pk-card.is-pick{box-shadow:0 0 0 2px #03d9fb,0 30px 70px -30px rgba(47,107,255,.85)}
 html body #packages .pk-card.is-dim{opacity:.75}
 @media(max-width:1024px){html body #packages .pk-card.pk-hot{transform:none}}
+/* Раздел «Сколько стоит»: тёмный фон как у Raptor Guard */
+html body #packages{background:radial-gradient(60% 45% at 50% 0%,rgba(40,90,220,.38) 0%,rgba(40,90,220,0) 70%),radial-gradient(50% 40% at 50% 62%,rgba(40,90,220,.22) 0%,rgba(40,90,220,0) 70%),linear-gradient(180deg,#070d22 0%,#0b1430 100%);color:#fff;border-radius:32px}
+html body #packages .sh h2{color:#fff}
+html body #packages .sh p{color:rgba(220,228,245,.72)}
+html body #packages .sh .sh-n{color:#03d9fb}
+html body #packages .pkc{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px)}
+html body #packages .pkc-h b{color:#fff}
+html body #packages .pkc-h span{color:rgba(220,228,245,.65)}
+html body #packages .pkc-sw{border-color:rgba(255,255,255,.16);color:rgba(235,240,252,.9)}
+html body #packages .pkc-sw:hover{border-color:rgba(120,170,255,.7)}
+html body #packages .pkc-sw i{border-color:rgba(255,255,255,.7)}
+html body #packages .pkc-sw input:checked+i{background:#2f6bff;border-color:#2f6bff}
+html body #packages .pkc-sw input:checked+i::after{border-color:#fff}
+html body #packages .pkc-sw:has(input:checked){border-color:rgba(120,170,255,.7);background:rgba(47,107,255,.12)}
+html body #packages .pkc-res{color:rgba(235,240,252,.9)}
+html body #packages .pkc-res b{color:#fff}
+html body #packages .pk-after{color:rgba(220,228,245,.65)}
+html body #packages .pk-after .guar{color:#fff}
+html body #packages .pk-sup{border-top-color:rgba(255,255,255,.18);color:#fff}
+html body #packages .pk-sup li{color:rgba(220,228,245,.7)}
+html body #packages .pk-sup .pk-sup-p{color:rgba(220,228,245,.8)}
+html body #packages .pk-sup .pk-sup-p a{color:#03d9fb!important;-webkit-text-fill-color:#03d9fb!important}
+html body #packages .smeta{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12);color:#fff}
+html body #packages .smeta p,html body #packages .smeta-sub,html body #packages .smeta-note{color:rgba(220,228,245,.7)}
+html body #packages .smeta th,html body #packages .smeta td{border-bottom-color:rgba(255,255,255,.1);color:rgba(235,240,252,.9)}
+html body #packages .smeta-m{color:rgba(235,240,252,.85)}
+@media(max-width:1024px){html body #packages{border-radius:22px}}
