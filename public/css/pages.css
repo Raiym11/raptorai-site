@@ -211,3 +211,9 @@ html body .gd-dark .pg-badge{top:-13px;left:50%;right:auto;transform:translateX(
  html body #pakety .pg-feat li:before{width:16px;height:16px;background-size:10px}
  html body #pakety .pg-tier.hot{transform:translateY(-8px)}
 }
+/* Enterprise: вертикальная карточка как у пакетов */
+html body #pakety .gd-ent-one{display:grid;grid-template-columns:minmax(0,360px);justify-content:center;max-width:none}
+html body #pakety .gd-ent-card{transform:none}
+html body #pakety .gd-ent-card .pr{font-size:30px}
+@media(min-width:1025px){html body #pakety .gd-ent-one{margin-top:18px}}
+html body #pakety .gd-ent-one{margin-top:30px}
