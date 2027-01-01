@@ -997,3 +997,10 @@ html body #packages .smeta-m{color:rgba(235,240,252,.85)}
 @media(max-width:1024px){html body #packages{border-radius:22px}}
 /* защита картинок от сохранения */
 html body img,html body picture,html body svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+
+/* чуть крупнее на больших экранах: при 100% в браузере выглядит как 110% (как на raptorai.kz) */
+@media(min-width:1280px){html{zoom:1.1}}
+@media(min-width:1700px){html{zoom:1.2}}
+/* чат не выходит за экран при зуме */
+@media(min-width:1280px){html body #chat-panel{max-height:calc(100vh / 1.1 - 130px)!important}}
+@media(min-width:1700px){html body #chat-panel{max-height:calc(100vh / 1.2 - 130px)!important}}

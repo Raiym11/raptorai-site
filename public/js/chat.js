@@ -386,8 +386,9 @@ else { const lg = document.getElementById('chat-legal'); if (lg) lg.style.displa
     hide();
     menu.style.left = '0px'; menu.style.top = '0px';
     var w = menu.offsetWidth, h = menu.offsetHeight;
-    var x = Math.min(e.clientX, window.innerWidth - w - 8);
-    var y = Math.min(e.clientY, window.innerHeight - h - 8);
+    var z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+    var x = Math.min(e.clientX / z, window.innerWidth / z - w - 8);
+    var y = Math.min(e.clientY / z, window.innerHeight / z - h - 8);
     menu.style.left = Math.max(8, x) + 'px';
     menu.style.top = Math.max(8, y) + 'px';
     requestAnimationFrame(function () { menu.classList.add('on'); btn.focus({ preventScroll: true }); });
