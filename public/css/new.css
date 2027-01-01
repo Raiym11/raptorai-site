@@ -1082,3 +1082,7 @@ html body .rai-ctx.ok button{color:#3E63DD!important}
 /* цифры без лишних отступов (как на raptorai.kz) */
 html body output,html body .calc-big,html body .calc-big span,html body .calc-split b,html body .calc-fix em,html body .sx,html body .smeta td{font-variant-numeric:normal!important;font-feature-settings:normal!important}
 html body #calc .calc-big{white-space:nowrap;overflow:visible;max-width:100%}
+/* условия для крупных задач - карточками (как на raptorai.kz) */
+html body #companies .co{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;border-top:0}
+html body #companies .co-c,html body #companies .co-c:nth-child(3n+2),html body #companies .co-c:nth-child(3n),html body #companies .co-c:nth-child(even){border:1px solid var(--line-dk);border-radius:20px;padding:32px;background:var(--ink-2)}
+@media(max-width:760px){html body #companies .co{grid-template-columns:1fr}html body #companies .co-c,html body #companies .co-c:nth-child(even){padding:24px}}
