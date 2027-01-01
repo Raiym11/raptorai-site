@@ -931,3 +931,40 @@ html body .svc-feat .sf-vis img{width:100%;height:100%;animation:nxFloat 6s ease
 
 /* отступ между номером раздела и заголовком на мобильных */
 @media(max-width:1024px){html body .sh .sh-n{display:block;margin-bottom:12px}}
+
+/* Пакеты на главной: стиль как у Raptor Guard (тёмные карточки), компактно */
+html body #packages .pk-grid{gap:22px;align-items:stretch}
+@media(min-width:1025px){html body #packages .pk-grid{max-width:1060px;margin-left:auto;margin-right:auto}}
+html body #packages .pk-card{display:flex;flex-direction:column;padding:24px 22px 20px;border-radius:22px;color:#fff;
+ border:1px solid rgba(255,255,255,.12);background:linear-gradient(180deg,#16204a 0%,#0c1533 100%);
+ box-shadow:0 24px 50px -32px rgba(11,20,48,.7),inset 0 1px 0 rgba(255,255,255,.08)}
+html body #packages .pk-card.pk-hot{border-color:rgba(120,170,255,.55);
+ background:linear-gradient(180deg,#2f6bff 0%,#1d3fa8 45%,#101c4e 100%);
+ box-shadow:0 30px 70px -30px rgba(47,107,255,.85),inset 0 1px 0 rgba(255,255,255,.25)}
+@media(min-width:1025px){html body #packages .pk-card.pk-hot{transform:translateY(-8px)}}
+html body #packages .pk-card>*{margin:0}
+html body #packages .pk-name{order:1;color:#fff;font:800 20px/1.1 var(--f-head)}
+html body #packages .pk-for{order:2;margin-top:6px;color:rgba(220,228,245,.7);font-size:13.5px;line-height:1.45;min-height:0}
+html body #packages .pk-price{order:3;margin-top:16px;color:#fff;font:800 36px/1 var(--f-head);letter-spacing:-.02em;white-space:nowrap}
+html body #packages .pk-price small{font:600 14px/1 var(--f-body);color:rgba(220,228,245,.6);letter-spacing:0}
+html body #packages .pk-term{order:4;margin-top:8px;color:rgba(220,228,245,.6);font-size:13px;font-weight:600}
+html body #packages .pk-card .btn{order:5;margin-top:16px;width:100%;min-height:0;padding:12px 18px;font-size:15px;border-radius:999px;
+ background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.22);box-shadow:none}
+html body #packages .pk-card .btn:hover{background:rgba(255,255,255,.18)}
+html body #packages .pk-card.pk-hot .btn{background:#fff;color:#07124a;border-color:#fff;box-shadow:0 10px 24px -12px rgba(0,0,0,.6)}
+html body #packages .pk-card ul{order:6;margin-top:18px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);display:grid;gap:12px;margin-bottom:0}
+html body #packages .pk-card li{padding-left:28px;font-size:14px;line-height:1.4;color:rgba(235,240,255,.92)}
+html body #packages .pk-card li::before{left:0;top:1px;width:17px;height:17px;border-radius:50%;
+ background:#2f6bff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/11px no-repeat}
+html body #packages .pk-card.pk-hot li::before{background-color:rgba(255,255,255,.22)}
+html body #packages .pk-card li.lg{padding-left:28px}
+html body #packages .pk-card li.lg::before{display:none}
+html body #packages .pk-card li.lg img{left:0;top:-1px;width:19px;height:19px;border-radius:5px}
+html body #packages .pk-card li .lg-link{color:#fff!important;text-decoration-color:#03d9fb}
+html body #packages .pk-ex{order:7;margin-top:auto;padding-top:16px;border-top:1px dashed rgba(255,255,255,.14);color:rgba(220,228,245,.65);font-size:13px;line-height:1.45}
+html body #packages .pk-card ul+.pk-term+.btn+.pk-ex,html body #packages .pk-ex{margin-top:18px}
+html body #packages .pk-ex b{color:#fff}
+html body #packages .pk-badge{top:-13px;left:50%;right:auto;transform:translateX(-50%);background:#fff;color:#07124a;padding:5px 14px;border-radius:999px;font-size:12px;white-space:nowrap}
+html body #packages .pk-card.is-pick{box-shadow:0 0 0 2px #03d9fb,0 30px 70px -30px rgba(47,107,255,.85)}
+html body #packages .pk-card.is-dim{opacity:.75}
+@media(max-width:1024px){html body #packages .pk-card.pk-hot{transform:none}}
