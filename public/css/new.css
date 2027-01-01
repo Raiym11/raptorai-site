@@ -995,3 +995,5 @@ html body #packages .smeta p,html body #packages .smeta-sub,html body #packages 
 html body #packages .smeta th,html body #packages .smeta td{border-bottom-color:rgba(255,255,255,.1);color:rgba(235,240,252,.9)}
 html body #packages .smeta-m{color:rgba(235,240,252,.85)}
 @media(max-width:1024px){html body #packages{border-radius:22px}}
+/* защита картинок от сохранения */
+html body img,html body picture,html body svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
