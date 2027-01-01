@@ -217,3 +217,9 @@ html body #pakety .gd-ent-card{transform:none}
 html body #pakety .gd-ent-card .pr{font-size:30px}
 @media(min-width:1025px){html body #pakety .gd-ent-one{margin-top:18px}}
 html body #pakety .gd-ent-one{margin-top:30px}
+html body #pakety .gd-ent-one{grid-template-columns:minmax(0,340px)}
+html body #pakety .gd-ent-card{min-height:540px;padding-top:30px}
+html body #pakety .gd-ent-card .pr{margin:26px 0 8px}
+html body #pakety .gd-ent-card .pg-year{margin-bottom:22px}
+html body #pakety .gd-ent-card .gd-hr{margin:24px 0}
+html body #pakety .gd-ent-card .pg-feat{gap:14px}
